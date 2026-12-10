@@ -62,7 +62,7 @@ const groups=['双减','电子烟','助贷'];
 const overview=[{"name":"双减","label":"双减意见公布","date":"2021-07-24","head":"有公司取消原定财报，有公司先交代怎么退出","why":"新东方、好未来取消了原定财报和电话会，高途仍报业绩但暂停短期指引。有道公开了转让申请，51Talk出售内地业务，新东方在线则在停止学科培训后开始试做直播电商。","refs":["EDU-03","TAL-03","GOTU-02","DAO-02","COE-01","EAST-02"]},{"name":"电子烟","label":"电子烟管理办法公布","date":"2022-03-11","head":"雾芯谈业绩，劲嘉交代牌照进度","why":"雾芯的实际收入和利润低于此前预测。思摩尔分开披露内销和出口，劲嘉从说明会谈申领许可证，到中报确认两家子公司拿到许可。","refs":["RLX-01","RLX-02","SMOORE-04","JINJIA-01","JINJIA-05"]},{"name":"助贷","label":"商业银行互联网助贷新规公布","date":"2025-04-03","head":"有公司下调指引，也有公司直接收紧放贷","why":"信也下调全年收入预期，嘉银下调全年撮合额预期。维信金科披露新规后收紧信贷，宜人智科四季度收入低于预期，并提到服务费下降和主动压降撮合规模。","refs":["FINV-05","JFIN-07","VFIN-01","YRD-02","YRD-03"]}];
 const short={Q:'量化披露',S:'具体说明',G:'原则表述',D:'公司明确表示暂不提供',F:'没有相关披露',V:'没有相关披露',A:'不适用'};
 const labels=[['overview','总览'],['policies','三个政策'],['compare','披露对比'],['companies','公司披露']];
-const state={screen:'overview',industry:'双减',company:'EDU',topic:0,compareIndustry:'全部',compare:'要点',case:'策略',companyTopic:'all'};
+const state={screen:'overview',industry:'双减',company:'EDU',topic:0,compareIndustry:'全部',compareTopic:'regulators',compare:'要点',case:'策略',companyTopic:'all'};
 const find=(co,date,id)=>D.records.find(r=>r.company_id===co&&r.disclosure_date===date&&r.subcategory_id===id)?.record_id;
 const tag=k=>'<span class="pill '+k+'" title="'+e(D.levels[k]||'')+'">'+e(short[k]||k)+'</span>';
 const refs=ids=>'<div class="proof-links">'+[...new Set(ids)].filter(Boolean).map(id=>R[id]?'<a href="#'+e(id)+'" title="'+e(R[id].document_title)+'">'+e(C[R[id].company_id].name.split(' ')[0]+' '+R[id].disclosure_date)+'</a>':S[id]?link(S[id].source_url,id):'').join('')+'</div>';
@@ -125,9 +125,16 @@ function comparisonCell(cell){
 }
 function comparative(){
  const cols=state.compareIndustry==='全部'?groups:[state.compareIndustry];
- return head('披露对比','双减 '+companiesIn('双减').length+' 家、电子烟 '+companiesIn('电子烟').length+' 家、助贷 '+companiesIn('助贷').length+' 家。点表格里的项目看公司当时怎么说。')+
- pills('compare',['要点','完整行业矩阵','逐家公司'],state.compare)+(state.compare==='要点'?table(['比较问题','双减','电子烟','助贷'],compared.map(([topic,...cells])=>[e(companyTopics.find(t=>t.id===topic)?.title||topic),...cells.map(comparisonCell)]),'summary-table'):
- state.compare==='逐家公司'?pills('compare-industry',['全部',...groups],state.compareIndustry)+matrix(Object.values(C).filter(c=>cols.includes(c.industry)).map(x=>x.id),D.framework.map(x=>[x.id,x.name]),true):matrix(groups,D.framework.map(x=>[x.id,x.name])));
+ const heading=head('披露对比','双减 '+companiesIn('双减').length+' 家、电子烟 '+companiesIn('电子烟').length+' 家、助贷 '+companiesIn('助贷').length+' 家。');
+ const tabs=pills('compare',['要点','逐家公司'],state.compare);
+ if(state.compare==='要点'){
+  return heading+tabs+table(['比较问题',...groups],compared.map(([topic,...cells])=>[e(companyTopics.find(t=>t.id===topic)?.title||topic),...cells.map(comparisonCell)]),'summary-table');
+ }
+ const topic=companyTopics.find(t=>t.id===state.compareTopic);
+ const topicTabs='<div class="seg" role="group" aria-label="披露主题">'+companyTopics.map(t=>'<button type="button" data-compare-topic="'+e(t.id)+'" aria-pressed="'+(t===topic)+'">'+e(t.title)+'</button>').join('')+'</div>';
+ const companies=Object.values(C).filter(c=>cols.includes(c.industry)).map(c=>c.id);
+ const rows=topic.ids.map(id=>[id,F[id].name]);
+ return heading+tabs+topicTabs+pills('compare-industry',['全部',...groups],state.compareIndustry)+matrix(companies,rows,true);
 }
 const outcomeDates={"EDU-03":"2021-08-02","TAL-07":"截至 2026-10-22","RLX-01":"2021年第二季度","RLX-05":"2021年第四季度 / 2022年第四季度","SMOORE-02":"2022财年","FINV-01":"2025-11-19 / 2025财年","FINV-05":"2025财年","FINV-12":"截至 2026-12-08","LX-03":"2024及2025财年","JFIN-02":"2025年11月 / 2025财年","JFIN-04":"2025年11月","JFIN-06":"2025年第四季度","JFIN-07":"2025财年","XYF-03":"2025年第四季度","RLX-11":"2022年10月","GOTU-07":"2021年第二季度 / 2021年9月","QFIN-11":"2025年11月","LX-13":"2025年11月","EDU-14":"2021-07-25","EDU-15":"2021-07-24","EDU-16":"2021年11月","EDU-17":"2022-04-26","TAL-10":"2021-07-25","GOTU-17":"2022年第二季度","RLX-17":"2022年第三季度","QFIN-16":"2025年第三季度","QFIN-19":"2026年第三季度电话会","QFIN-20":"2026年第二季度","QFIN-22":"2026年第三季度","QFIN-23":"截至 2026-12-08","FINV-17":"2025年11月","DAO-04":"2022年2月","COE-01":"2022-06-30","YRD-01":"2026-03-19","YRD-02":"2026-03-19"};
 function record(r,inline=false){
@@ -262,6 +269,7 @@ document.addEventListener('click',async ev=>{
  if(d.industry){location.hash='policies/'+encodeURIComponent(d.industry);return}
  if(d.compare)state.compare=d.compare;
  if(d.compareIndustry)state.compareIndustry=d.compareIndustry;
+ if(d.compareTopic)state.compareTopic=d.compareTopic;
  if(d.case)state.case=d.case;
  if(d.topic)state.topic=Number(d.topic)-1;
  render();
