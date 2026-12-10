@@ -101,10 +101,10 @@ function nav(){
 const companiesIn=group=>Object.values(C).filter(c=>c.industry===group);
 const companyLinks=group=>companiesIn(group).map(c=>'<a href="#companies/'+c.id+'">'+e(c.name.split(' ')[0])+'</a>').join('');
 function home(){
- return '<div class="hero"><div class="hero-text"><div class="eyebrow">上市公司披露研究</div><h1>新规出台前后，<br>公司都说了什么？</h1><p>看双减、电子烟和助贷新规出台前后，上市公司发了哪些公告、怎么回答投资者，以及实际业绩有没有达到预期。共收录 '+Object.keys(C).length+' 家上市公司。</p></div><aside class="hero-track"><div class="eyebrow">主要政策公布日期</div>'+overview.map(x=>'<a href="#policies/'+encodeURIComponent(x.name)+'"><time>'+x.date+'</time><strong>'+e(x.label)+'</strong><span aria-hidden="true">↗</span></a>').join('')+'</aside></div><section class="full"><div class="section-heading"><h2>新规出台后，公司怎么回应？</h2><a href="#compare">并排比较 →</a></div><div class="story">'+overview.map(x=>'<article><div><span class="pill">'+x.name+' · '+companiesIn(x.name).length+' 家</span></div><h3>'+e(x.head)+'</h3><p>'+e(x.why)+'</p><div class="actions" aria-label="'+e(x.name+'公司名单')+'">'+companyLinks(x.name)+'</div></article>').join('')+'</div></section><section class="full"><div class="section-heading"><h2>按问题查资料</h2></div>'+table(['你要看的问题','入口'],[
- ['监管具体规定了什么？','<a href="#policies">政策时间线与政府原文</a>'],
- ['这家公司的说法怎么变的？','<a href="#companies">选公司，按主题查看当时的说法</a>'],
- ['想查财报或电话会原文？','<a href="#companies/EDU/materials">从公司页打开原始资料</a>']
+ return '<div class="hero"><div class="hero-text"><div class="eyebrow">上市公司披露研究</div><h1>新规出台前后，<br>公司都说了什么？</h1><p>看双减、电子烟和助贷新规出台前后，上市公司发了哪些公告、怎么回答投资者，以及实际业绩有没有达到预期。共收录 '+Object.keys(C).length+' 家上市公司。</p></div><aside class="hero-track"><div class="eyebrow">主要政策公布日期</div>'+overview.map(x=>'<a href="#policies/'+encodeURIComponent(x.name)+'"><time>'+x.date+'</time><strong>'+e(x.label)+'</strong><span aria-hidden="true">↗</span></a>').join('')+'</aside></div><section class="full"><div class="section-heading"><h2>新规出台后，公司怎么回应？</h2><a href="#compare">并排比较 →</a></div><div class="story">'+overview.map(x=>'<article><div><span class="pill">'+x.name+' · '+companiesIn(x.name).length+' 家</span></div><h3>'+e(x.head)+'</h3><p>'+e(x.why)+'</p><div class="actions" aria-label="'+e(x.name+'公司名单')+'">'+companyLinks(x.name)+'</div></article>').join('')+'</div></section><section class="full"><div class="section-heading"><h2>三个标签怎么用</h2></div>'+table(['想看什么','点哪个标签'],[
+ ['想看政策具体规定了什么、什么时候公布和生效，以及政策原文。','<a href="#policies">三个政策</a>'],
+ ['想对比三项政策下公司的做法，或并排看各家公司披露了哪些事项。','<a href="#compare">披露对比</a>'],
+ ['想看某家公司的完整时间线，或按主题查它当时怎么说。公告、财报和电话会资料也在公司页。','<a href="#companies">公司披露</a>']
  ],'compact')+'</section>';
 }
 function policies(){
