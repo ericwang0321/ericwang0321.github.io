@@ -53,8 +53,7 @@ table.grouped-matrix td:first-child{position:static;min-width:98px;background:in
 @media(max-width:720px){.grouped-matrix{--theme-width:78px}.grouped-matrix .matrix-item,.grouped-matrix thead th:nth-child(2){min-width:100px;max-width:115px}}
 </style>
 <style>
-.policy-adverse-event .event>summary,.policy-adverse-record{background:#fff0dc;border-left:3px solid #bd601c}
-.policy-adverse-label{display:inline-block;color:#803a11;font-size:12px;font-weight:700;margin-top:5px}
+.policy-keyword{color:#a62531;background:transparent;font-weight:750}
 </style>
 <style>
 .company-layout>div{min-width:0}.company-prices{margin-top:20px;min-width:0}
@@ -76,17 +75,8 @@ table.grouped-matrix td:first-child{position:static;min-width:98px;background:in
 @media(max-width:600px){.price-toolbar{grid-template-columns:1fr 1fr}.price-toolbar div:first-child{grid-column:1/-1}}
 </style>
 <style>
- .company-layout{--rail-width:52px;grid-template-columns:var(--rail-width) minmax(0,1fr);gap:14px}
-.company-drawer{position:sticky;top:80px;height:calc(100dvh - 92px);align-self:start;z-index:6;border:1px solid #c1d3c2;border-radius:9px;background:#e0eee0;box-sizing:border-box}
-#company-drawer-toggle{display:grid;place-items:center;width:100%;height:50px;cursor:pointer;background:transparent;border:0;border-bottom:1px solid #c1d3c2;color:#254b3e;border-radius:8px 8px 0 0}
-#company-drawer-toggle:hover,#company-drawer-toggle:focus-visible{background:#ccdfce}
-#company-drawer-toggle svg{width:22px;height:22px}
-.company-drawer .company-list{position:absolute;display:grid;align-content:start;top:-1px;left:100%;width:190px;height:calc(100% + 2px);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;transform:translateX(-8px);transition:opacity .16s,transform .16s;background:#fff;border:1px solid #c1d3c2;border-radius:0 9px 9px 0;padding:10px;box-shadow:5px 6px 20px #19382c20}
-.company-drawer .company-list h3{display:block}
-.company-drawer.is-open .company-list,.company-drawer.is-hovered:not(.is-dismissed) .company-list{visibility:visible;opacity:1;transform:translateX(0)}
-.company-drawer.is-open,.company-drawer.is-hovered:not(.is-dismissed){border-radius:9px 0 0 9px}
-@media(min-width:1100px){.company-layout:has(.company-drawer.is-open){grid-template-columns:242px minmax(0,1fr)}.company-drawer{width:var(--rail-width)}}
-@media(max-width:720px){.company-layout{--rail-width:38px;gap:8px}.company-drawer{top:112px;height:calc(100dvh - 124px)}#company-drawer-toggle{height:44px}}
+ .company-list{position:sticky;top:80px;max-height:calc(100dvh - 92px);overflow:auto;overscroll-behavior:contain}
+@media(max-width:720px){.company-list{position:static;max-height:none}}
 .price-scroll svg{touch-action:pan-x pan-y}
 #price-crosshair line{stroke:#557168;stroke-dasharray:3 3}
 #price-crosshair circle{fill:#fff;stroke:#187560;stroke-width:2}
@@ -190,6 +180,15 @@ function comparative(){
 }
 const outcomeDates={"EDU-03":"2021-08-02","TAL-07":"截至 2026-10-22","RLX-01":"2021年第二季度","RLX-05":"2021年第四季度 / 2022年第四季度","SMOORE-02":"2022财年","FINV-01":"2025-11-19 / 2025财年","FINV-05":"2025财年","FINV-12":"截至 2026-12-08","LX-03":"2024及2025财年","JFIN-02":"2025年11月 / 2025财年","JFIN-04":"2025年11月","JFIN-06":"2025年第四季度","JFIN-07":"2025财年","XYF-03":"2025年第四季度","RLX-11":"2022年10月","GOTU-07":"2021年第二季度 / 2021年9月","QFIN-11":"2025年11月","LX-13":"2025年11月","EDU-14":"2021-07-25","EDU-15":"2021-07-24","EDU-16":"2021年11月","EDU-17":"2022-04-26","TAL-10":"2021-07-25","GOTU-17":"2022年第二季度","RLX-17":"2022年第三季度","QFIN-16":"2025年第三季度","QFIN-19":"2026年第三季度电话会","QFIN-20":"2026年第二季度","QFIN-22":"2026年第三季度","QFIN-23":"截至 2026-12-08","FINV-17":"2025年11月","DAO-04":"2022年2月","COE-01":"2022-06-30","YRD-01":"2026-03-19","YRD-02":"2026-03-19"};
 const adversePolicyRecords=new Set(["EDU-03","EDU-04","EDU-05","EDU-06","EDU-08","EDU-11","EDU-12","EDU-16","TAL-02","TAL-03","TAL-04","TAL-05","GOTU-02","GOTU-03","GOTU-04","GOTU-15","GOTU-16","RLX-04","RLX-06","RLX-10","RLX-14","RLX-16","RLX-18","SMOORE-04","SMOORE-09","FINV-05","FINV-06","QFIN-12","QFIN-13","LX-07","LX-14","LX-15","JFIN-07","JFIN-13","XYF-08","XYF-10","DAO-03","DAO-05","COE-01","COE-03","EAST-01","VFIN-01","VFIN-02","YRD-03","YRD-07"]);
+const adversePhrases=/取消(?:原定|原订)?(?:季度财报发布(?:、电话会及直播)?|董事会会议(?:及业绩发布)?|财报(?:发布|电话会)|[^，。；]{0,18}业绩发布|[^，。；]{0,10}电话会)|暂停[^，。；]{0,17}(?:指引|门店|扩店|新品|新产品)|(?:未给|没有|不给|不发|不再提供|不提供|下调|撤回)[^，。；]{0,20}(?:指引|预期|目标|区间|范围)|停止[^，。；]{0,24}(?:培训|辅导|服务|撮合)|退出(?:成本|[^，。；]{0,15}(?:业务|培训|辅导))|终止(?:经营|业务)|(?:出售|转让)[^，。；]{0,23}(?:业务|培训)|重大不利影响|退租[^，。；]{0,8}费用|(?:无形资产)?减值|收入(?:同比)?下降|净收入[^，。；]{0,22}低于|(?:服务费率?|毛利率|利润率|占比)[^，。；]{0,15}(?:下降|降至|下滑)|(?:收紧|缩减|减少|压降)[^，。；]{0,22}(?:放贷|投放|撮合|贷款|授信|信贷)|难以维持[^，。；]{0,15}|停止K-9学科培训/g;
+function highlightPolicyText(text){
+ let html='',cursor=0;
+ for(const match of text.matchAll(adversePhrases)){
+  html+=e(text.slice(cursor,match.index))+'<mark class="policy-keyword">'+e(match[0])+'</mark>';
+  cursor=match.index+match[0].length;
+ }
+ return html+e(text.slice(cursor));
+}
 function record(r,inline=false,highlight=false){
  const company=C[r.company_id];
  const name=company.name.split(' ')[0];
@@ -199,7 +198,7 @@ function record(r,inline=false,highlight=false){
  const outcomeDate=outcomeDates[r.record_id];
  const outcome=r.subsequent_outcome?.trim()?(outcomeDate?'<aside class="later-outcome"><strong>'+e(outcomeDate)+'</strong><p>'+e(r.subsequent_outcome)+'</p></aside>':'<p>'+e(r.subsequent_outcome)+'</p>'):'';
  const english=r.original_english?'<details><summary>英文原文与中文概要</summary><blockquote>'+e(r.original_english)+'</blockquote><p>'+e(r.chinese_translation)+'</p><button data-copy="'+r.record_id+'" class="b copy">复制英文原文</button></details>':'';
- return '<article class="record'+(highlight?' policy-adverse-record':'')+'" '+(inline?'':'id="'+r.record_id+'"')+'>'+meta+(highlight?'<span class="policy-adverse-label">政策相关负面事项</span>':'')+(r.analyst_question?'<div class="qna"><small>分析师问题</small><p>'+e(r.analyst_question)+'</p></div>':'')+'<h4>'+e(r.disclosed_information)+'</h4>'+fields.filter(x=>x[1]).map(([k,v])=>'<p><small>'+e(k)+'　</small>'+e(v)+'</p>').join('')+english+outcome+'<div class="source">'+sourceLink(r)+' <small>'+e(r.verification_status)+'</small>'+(inline?' · <a href="#'+r.record_id+'">去公司页看这条记录</a>':'')+'</div></article>';
+ return '<article class="record" '+(inline?'':'id="'+r.record_id+'"')+'>'+meta+(r.analyst_question?'<div class="qna"><small>分析师问题</small><p>'+e(r.analyst_question)+'</p></div>':'')+'<h4>'+(highlight?highlightPolicyText(r.disclosed_information):e(r.disclosed_information))+'</h4>'+fields.filter(x=>x[1]).map(([k,v])=>'<p><small>'+e(k)+'　</small>'+e(v)+'</p>').join('')+english+outcome+'<div class="source">'+sourceLink(r)+' <small>'+e(r.verification_status)+'</small>'+(inline?' · <a href="#'+r.record_id+'">去公司页看这条记录</a>':'')+'</div></article>';
 }
 function companyTimeline(c,rs){
  const events=new Map();
@@ -217,8 +216,7 @@ function companyTimeline(c,rs){
    return '<li class="timeline-policy'+(main?' timeline-policy-main':'')+'"><div class="timeline-date"><time datetime="'+e(p.date)+'">'+e(p.date)+'</time>'+'</div><details class="event"><summary><span><small>'+(main?'主要政策公布 · 上方为公布前，下方从公布当天起':'政策 · '+e(p.kind))+'</small><strong>'+e(p.title)+'</strong></span></summary><div class="timeline-policy-detail"><p>'+e(p.description)+'</p>'+link(p.source_url,'查看政策原文')+'</div></details></li>';
   }
   const r=item.records[0];
-  const adverseTitle=item.records.some(x=>adversePolicyRecords.has(x.record_id))&&/取消|停止|终止|退出成本|转让|出售|暂停.*指引/.test(r.document_title)&&!/业绩说明会|季度业绩及|年报/.test(r.document_title);
-  return '<li class="timeline-company'+(adverseTitle?' policy-adverse-event':'')+'"><div class="timeline-date"><time datetime="'+e(item.date)+'">'+e(item.date)+'</time>'+'</div><details class="event"><summary><span><small>公司披露 · '+e(r.document_type)+'</small><strong>'+e(r.document_title)+'</strong>'+(adverseTitle?'<span class="policy-adverse-label">政策相关负面事项</span>':'')+'</span></summary>'+item.records.map(x=>record(x,false,adversePolicyRecords.has(x.record_id))).join('')+'</details></li>';
+  return '<li class="timeline-company"><div class="timeline-date"><time datetime="'+e(item.date)+'">'+e(item.date)+'</time>'+'</div><details class="event"><summary><span><small>公司披露 · '+e(r.document_type)+'</small><strong>'+(item.records.some(x=>adversePolicyRecords.has(x.record_id))?highlightPolicyText(r.document_title):e(r.document_title))+'</strong>'+'</span></summary>'+item.records.map(x=>record(x,false,adversePolicyRecords.has(x.record_id))).join('')+'</details></li>';
  }).join('')+'</ol>';
 }
 const companyTopics=[
@@ -366,7 +364,7 @@ function company(){
  const topic=tabs.find(t=>t.id===state.companyTopic)||all;
  const selected=topic.id==='all'?rr:rr.filter(r=>topic.ids.includes(r.subcategory_id));
  const body=selected.length?'<p class="theme-summary">'+e(companyThemeSummaries[c.id][topic.id])+'</p>'+companyTimeline(c,selected):empty('没有找到公司披露。');
- return head('公司披露','选一家公司，按日期看政策变化和公司的回应。')+'<div class="company-layout"><aside class="company-drawer"><button type="button" id="company-drawer-toggle" aria-controls="company-drawer-list" aria-expanded="false" aria-label="公司名单" title="公司名单"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m4-11h5m-5 4h5"/></svg></button><div id="company-drawer-list" class="company-list" aria-label="选择公司">'+list+'</div></aside><div><div class="company-head"><h2>'+e(c.name)+' <span class="pill">'+e(c.ticker)+'</span></h2><p>'+e(c.model)+'</p><p>'+e(c.exposure)+'</p><div class="company-intro"><h3>这段时间发生了什么</h3><p>'+e(companyIntroductions[c.id][0])+'</p>'+refs(companyIntroductions[c.id][1])+'</div><div class="actions"><a href="#companies/'+c.id+'/materials">查看财报、电话会和公告</a></div></div>'+
+ return head('公司披露','选一家公司，按日期看政策变化和公司的回应。')+'<div class="company-layout"><aside class="company-list" aria-label="选择公司">'+list+'</aside><div><div class="company-head"><h2>'+e(c.name)+' <span class="pill">'+e(c.ticker)+'</span></h2><p>'+e(c.model)+'</p><p>'+e(c.exposure)+'</p><div class="company-intro"><h3>这段时间发生了什么</h3><p>'+e(companyIntroductions[c.id][0])+'</p>'+refs(companyIntroductions[c.id][1])+'</div><div class="actions"><a href="#companies/'+c.id+'/materials">查看财报、电话会和公告</a></div></div>'+
  companyPriceChart(c)+'<section class="company-themes"><h2>政策与公司披露时间线</h2><div class="seg">'+tabs.map(t=>'<button data-company-topic="'+t.id+'" aria-pressed="'+(t.id===topic.id)+'">'+e(t.title)+'</button>').join('')+'</div><div class="well"><h3>'+e(topic.title)+'</h3>'+body+'</div></section>'+materials(c)+'</div></div>';
 }
 function cases(){
@@ -392,28 +390,7 @@ const renderers={overview:home,policies,compare:comparative,companies:company,ca
 function render(){
  nav();
  $('views').innerHTML=renderers[state.screen]();
- if(state.screen==='companies'){
-  selectPricePoint(0);
-  const drawer=document.querySelector('.company-drawer');
-  const toggle=$('company-drawer-toggle');
-  drawer.addEventListener('pointerenter',event=>{
-   if(event.pointerType==='mouse'&&matchMedia('(min-width:721px)').matches){
-    drawer.classList.add('is-hovered');
-    toggle.setAttribute('aria-expanded','true');
-   }
-  });
-  drawer.addEventListener('pointerleave',()=>{
-   drawer.classList.remove('is-hovered','is-dismissed');
-   toggle.setAttribute('aria-expanded',String(drawer.classList.contains('is-open')));
-  });
-  drawer.addEventListener('keydown',event=>{
-   if(event.key==='Escape'){
-    drawer.classList.remove('is-open','is-hovered');
-    toggle.setAttribute('aria-expanded','false');
-    toggle.focus();
-   }
-  });
- }
+ if(state.screen==='companies')selectPricePoint(0);
 }
 function fromHash(){
  const [a,b,view]=location.hash.slice(1).split('/');
@@ -454,14 +431,6 @@ document.addEventListener('click',async ev=>{
  if(b.id==='close')return $('dialog').close();
  if(b.id==='print')return window.print();
  if(d.copy){try{await copy(R[d.copy].original_english);b.textContent='已复制'}catch{b.textContent='请选择引文后复制'}return}
- if(b.id==='company-drawer-toggle'){
-  const drawer=b.closest('.company-drawer');
-  const open=!(drawer.classList.contains('is-open')||(drawer.classList.contains('is-hovered')&&!drawer.classList.contains('is-dismissed')));
-  drawer.classList.toggle('is-open',open);
-  drawer.classList.toggle('is-dismissed',!open);
-  b.setAttribute('aria-expanded',String(open));
-  return;
- }
  if(d.pricePoint!==undefined)return;
  if(d.cell)return showCell(d.cell,Number(d.n));
  if(d.company){location.hash='companies/'+d.company;return}
