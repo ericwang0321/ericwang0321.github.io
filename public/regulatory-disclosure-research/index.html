@@ -75,6 +75,21 @@ table.grouped-matrix td:first-child{position:static;min-width:98px;background:in
 .price-note{line-height:1.6}
 @media(max-width:600px){.price-toolbar{grid-template-columns:1fr 1fr}.price-toolbar div:first-child{grid-column:1/-1}}
 </style>
+<style>
+.company-layout{grid-template-columns:42px minmax(0,1fr);gap:14px}
+.company-drawer{position:sticky;top:80px;align-self:start;z-index:5}
+#company-drawer-toggle{font:inherit;font-weight:700;font-size:13px;color:#254b3e;background:#edf3eb;border:1px solid #b8cfbc;border-radius:6px;padding:8px;cursor:pointer}
+@media(min-width:721px){#company-drawer-toggle{writing-mode:vertical-rl;min-height:96px;width:42px}.company-drawer .company-list{position:absolute;top:0;left:42px;width:180px;max-height:calc(100dvh - 95px);overflow:auto}}
+.company-drawer .company-list{visibility:hidden;opacity:0;transform:translateX(-10px);transition:opacity .16s,transform .16s;background:#fff;border:1px solid #c8d6ca;border-radius:6px;padding:8px;box-shadow:0 6px 24px #19382c20}
+.company-drawer.is-open .company-list,.company-drawer.is-hovered:not(.is-dismissed) .company-list{visibility:visible;opacity:1;transform:translateX(0)}
+.price-scroll svg{touch-action:pan-x pan-y}
+#price-crosshair line{stroke:#557168;stroke-dasharray:3 3}
+#price-crosshair circle{fill:#fff;stroke:#187560;stroke-width:2}
+.price-up{color:#167044}.price-down{color:#b02c38}
+.price-scrubber{display:flex;align-items:center;gap:8px;font-size:12px;color:#435850;margin-top:6px}
+.price-scrubber input{flex:1;min-width:0;accent-color:#187560}
+@media(max-width:720px){.company-layout{grid-template-columns:minmax(0,1fr)}.company-drawer{position:relative;top:auto}.company-drawer .company-list{display:none;position:absolute;left:0;top:100%;width:min(230px,90vw);max-height:55dvh;overflow:auto}.company-drawer.is-open .company-list{display:grid}.company-drawer .company-list h3{display:block}}
+</style>
 </head>
 <body>
 <a class="skip sr" href="#main">跳至正文</a>
@@ -260,23 +275,65 @@ function companyPriceChart(company){
   return '<g class="price-marker" tabindex="0" role="button" aria-label="'+e(p.date+' '+p.label)+'" data-price-point="'+i+'" data-price-marker="'+i+'" transform="translate('+xx+',0)"><title>'+e(p.date+' '+p.label)+'</title><line x1="0" x2="0" y1="'+markY+'" y2="'+yy+'"/><circle cx="0" cy="'+yy+'" r="4"/><circle class="price-number-dot" cx="0" cy="'+markY+'" r="10"/><text text-anchor="middle" y="'+(markY+4)+'">'+(i+1)+'</text></g>';
  }).join('');
  const buttons=points.map((p,i)=>'<button type="button" data-price-point="'+i+'" aria-pressed="false">'+(i+1)+' · '+e(p.date.slice(2))+' '+e(p.label)+'</button>').join('');
- return '<section id="company-prices" class="well company-prices" aria-labelledby="prices-title"><div class="price-header"><h2 id="prices-title">关键事件与股价</h2><span>'+e(data.symbol+' · '+data.currency)+'</span></div><div class="price-scroll" tabindex="0" aria-label="股价图，可横向滚动"><svg viewBox="0 0 980 255" role="group" aria-label="每日收盘价及关键事件"><g class="price-grid">'+grid+axis+'</g><path class="price-line" d="'+path+'"/>'+markers+'</svg></div><div class="price-events" role="group" aria-label="选择关键事件">'+buttons+'</div><div id="price-toolbar" class="price-toolbar" aria-live="polite"></div><p class="price-note">按当地交易日的收盘价计算。休市日顺延至下一交易日；盘后公告所在交易日的涨跌可能早于公告。事件间涨跌按两条事件对应交易日的收盘价比较。<a href="https://finance.yahoo.com/quote/'+encodeURIComponent(data.symbol)+'/history/" target="_blank" rel="noopener noreferrer">Yahoo Finance 行情</a></p></section>';
+ return '<section id="company-prices" class="well company-prices" aria-labelledby="prices-title"><div class="price-header"><h2 id="prices-title">关键事件与股价</h2><span>'+e(data.symbol+' · '+data.currency)+'</span></div><div class="price-scroll" tabindex="0" aria-label="股价图，可横向滚动"><svg viewBox="0 0 980 255" data-low="'+low+'" data-high="'+high+'" role="group" aria-label="每日收盘价及关键事件"><rect width="880" height="204" x="68" y="18" fill="transparent"/><g class="price-grid">'+grid+axis+'</g><path class="price-line" d="'+path+'"/>'+markers+'<g id="price-crosshair" visibility="hidden" pointer-events="none"><line y1="18" y2="218"/><circle r="5"/></g></svg></div><label class="price-scrubber">选择交易日<input id="price-day-slider" type="range" min="0" max="'+(prices.length-1)+'" value="0"></label><div class="price-events" role="group" aria-label="选择关键事件">'+buttons+'</div><div id="price-toolbar" class="price-toolbar" aria-live="polite"></div><p class="price-note">按当地交易日的收盘价计算。休市日顺延至下一交易日；盘后公告所在交易日的涨跌可能早于公告。事件间涨跌按两条事件对应交易日的收盘价比较。<a href="https://finance.yahoo.com/quote/'+encodeURIComponent(data.symbol)+'/history/" target="_blank" rel="noopener noreferrer">Yahoo Finance 行情</a></p></section>';
 }
 function selectPricePoint(index){
- const panel=$('company-prices');
- if(!panel)return;
  const data=priceHistory[state.company];
- const points=pricePoints(data),p=points[index];
- if(!p)return;
- const previous=points[index-1];
- const period=priceChange(p.close,previous?.close);
+ if(!$('company-prices')||!data)return;
+ const point=pricePoints(data)[index];
+ if(point)showPriceDay(point.i,index);
+}
+function showPriceDay(dayIndex,eventIndex){
+ const panel=$('company-prices');
+ const data=priceHistory[state.company];
+ if(!panel||!data?.prices[dayIndex])return;
+ const points=pricePoints(data);
+ const event=points[eventIndex];
+ const previous=event?points[eventIndex-1]:points.findLast(p=>p.i<dayIndex);
+ const [day,close]=data.prices[dayIndex];
+ const base=data.prices[dayIndex-1]?.[1];
+ const amount=(baseline)=>'<b class="'+(baseline==null||close===baseline?'':close>baseline?'price-up':'price-down')+'">'+e(priceChange(close,baseline))+'</b>';
  panel.querySelectorAll('[data-price-point]').forEach(el=>{
-  const active=Number(el.dataset.pricePoint)===index;
+  const active=Number(el.dataset.pricePoint)===eventIndex;
   el.classList.toggle('is-active',active);
   el.setAttribute('aria-pressed',String(active));
  });
- $('price-toolbar').innerHTML='<div><strong>'+e(p.date+' · '+p.label)+'</strong><small>对应交易日 '+e(p.day)+' · 收盘 '+priceNumber(p.close)+' '+e(data.currency)+'</small></div><div><small>当日涨跌</small><b>'+e(p.daily)+'</b></div><div><small>较上一事件</small><b>'+e(period)+'</b>'+(previous?'<small>'+e(previous.date+' · '+previous.label)+(previous.day===p.day?'（同一交易日）':'')+'</small>':'')+'</div>';
+ const svg=panel.querySelector('svg'),cross=$('price-crosshair');
+ const start=dateValue(data.prices[0][0]),end=dateValue(data.prices.at(-1)[0]);
+ const xx=68+(dateValue(day)-start)/(end-start)*880;
+ const yy=218-(close-Number(svg.dataset.low))/(Number(svg.dataset.high)-Number(svg.dataset.low)||1)*186;
+ cross.setAttribute('transform','translate('+xx+',0)');
+ cross.querySelector('circle').setAttribute('cy',yy);
+ cross.setAttribute('visibility','visible');
+ const slider=$('price-day-slider');
+ slider.value=dayIndex;
+ slider.setAttribute('aria-valuetext',day+' · '+priceNumber(close)+' '+data.currency);
+ $('price-toolbar').innerHTML='<div><strong>'+e(event?event.date+' · '+event.label:day)+'</strong><small>'+(event?'对应交易日 '+e(day)+' · ':'')+'收盘 '+priceNumber(close)+' '+e(data.currency)+'</small></div><div><small>当日涨跌</small>'+amount(base)+'</div><div><small>较上一事件</small>'+amount(previous?.close)+(previous?'<small>'+e(previous.date+' · '+previous.label)+(previous.day===day?'（同一交易日）':'')+'</small>':'')+'</div>';
 }
+function trackPricePointer(event){
+ const svg=event.target.closest('#company-prices svg');
+ if(!svg||event.target.closest('[data-price-point]'))return;
+ const data=priceHistory[state.company];
+ const pos=new DOMPoint(event.clientX,event.clientY).matrixTransform(svg.getScreenCTM().inverse());
+ if(pos.x<68||pos.x>948||pos.y<0||pos.y>232)return;
+ const dates=data.prices;
+ const start=dateValue(dates[0][0]),end=dateValue(dates.at(-1)[0]);
+ const target=start+(pos.x-68)/880*(end-start);
+ let lo=0,hi=dates.length-1;
+ while(lo<hi){
+  const mid=(lo+hi)>>1;
+  if(dateValue(dates[mid][0])<target)lo=mid+1;
+  else hi=mid;
+ }
+ const i=lo>0&&target-dateValue(dates[lo-1][0])<=dateValue(dates[lo][0])-target?lo-1:lo;
+ if(Number($('price-day-slider').value)!==i||svg.querySelector('.price-marker.is-active'))showPriceDay(i);
+}
+document.addEventListener('pointermove',event=>{
+ if(event.pointerType==='mouse'||event.pointerType==='pen')trackPricePointer(event);
+});
+document.addEventListener('input',event=>{
+ if(event.target.id==='price-day-slider')showPriceDay(Number(event.target.value));
+});
 document.addEventListener('pointerover',ev=>{
  if(ev.pointerType==='touch')return;
  const point=ev.target.closest('#company-prices [data-price-point]');
@@ -289,6 +346,7 @@ document.addEventListener('focusin',ev=>{
 document.addEventListener('click',ev=>{
  const point=ev.target.closest('#company-prices [data-price-point]');
  if(point)selectPricePoint(Number(point.dataset.pricePoint));
+ else trackPricePointer(ev);
 });
 function company(){
  const c=C[state.company];
@@ -299,7 +357,7 @@ function company(){
  const topic=tabs.find(t=>t.id===state.companyTopic)||all;
  const selected=topic.id==='all'?rr:rr.filter(r=>topic.ids.includes(r.subcategory_id));
  const body=selected.length?'<p class="theme-summary">'+e(companyThemeSummaries[c.id][topic.id])+'</p>'+companyTimeline(c,selected):empty('没有找到公司披露。');
- return head('公司披露','选一家公司，按日期看政策变化和公司的回应。')+'<div class="company-layout"><aside class="company-list" aria-label="选择公司">'+list+'</aside><div><div class="company-head"><h2>'+e(c.name)+' <span class="pill">'+e(c.ticker)+'</span></h2><p>'+e(c.model)+'</p><p>'+e(c.exposure)+'</p><div class="company-intro"><h3>这段时间发生了什么</h3><p>'+e(companyIntroductions[c.id][0])+'</p>'+refs(companyIntroductions[c.id][1])+'</div><div class="actions"><a href="#companies/'+c.id+'/materials">查看财报、电话会和公告</a></div></div>'+
+ return head('公司披露','选一家公司，按日期看政策变化和公司的回应。')+'<div class="company-layout"><aside class="company-drawer"><button type="button" id="company-drawer-toggle" aria-controls="company-drawer-list" aria-expanded="false">公司名单</button><div id="company-drawer-list" class="company-list" aria-label="选择公司">'+list+'</div></aside><div><div class="company-head"><h2>'+e(c.name)+' <span class="pill">'+e(c.ticker)+'</span></h2><p>'+e(c.model)+'</p><p>'+e(c.exposure)+'</p><div class="company-intro"><h3>这段时间发生了什么</h3><p>'+e(companyIntroductions[c.id][0])+'</p>'+refs(companyIntroductions[c.id][1])+'</div><div class="actions"><a href="#companies/'+c.id+'/materials">查看财报、电话会和公告</a></div></div>'+
  companyPriceChart(c)+'<section class="company-themes"><h2>政策与公司披露时间线</h2><div class="seg">'+tabs.map(t=>'<button data-company-topic="'+t.id+'" aria-pressed="'+(t.id===topic.id)+'">'+e(t.title)+'</button>').join('')+'</div><div class="well"><h3>'+e(topic.title)+'</h3>'+body+'</div></section>'+materials(c)+'</div></div>';
 }
 function cases(){
@@ -325,7 +383,28 @@ const renderers={overview:home,policies,compare:comparative,companies:company,ca
 function render(){
  nav();
  $('views').innerHTML=renderers[state.screen]();
- if(state.screen==='companies')selectPricePoint(0);
+ if(state.screen==='companies'){
+  selectPricePoint(0);
+  const drawer=document.querySelector('.company-drawer');
+  const toggle=$('company-drawer-toggle');
+  drawer.addEventListener('pointerenter',event=>{
+   if(event.pointerType==='mouse'&&matchMedia('(min-width:721px)').matches){
+    drawer.classList.add('is-hovered');
+    toggle.setAttribute('aria-expanded','true');
+   }
+  });
+  drawer.addEventListener('pointerleave',()=>{
+   drawer.classList.remove('is-hovered','is-dismissed');
+   toggle.setAttribute('aria-expanded',String(drawer.classList.contains('is-open')));
+  });
+  drawer.addEventListener('keydown',event=>{
+   if(event.key==='Escape'){
+    drawer.classList.remove('is-open','is-hovered');
+    toggle.setAttribute('aria-expanded','false');
+    toggle.focus();
+   }
+  });
+ }
 }
 function fromHash(){
  const [a,b,view]=location.hash.slice(1).split('/');
@@ -366,6 +445,14 @@ document.addEventListener('click',async ev=>{
  if(b.id==='close')return $('dialog').close();
  if(b.id==='print')return window.print();
  if(d.copy){try{await copy(R[d.copy].original_english);b.textContent='已复制'}catch{b.textContent='请选择引文后复制'}return}
+ if(b.id==='company-drawer-toggle'){
+  const drawer=b.closest('.company-drawer');
+  const open=!(drawer.classList.contains('is-open')||(drawer.classList.contains('is-hovered')&&!drawer.classList.contains('is-dismissed')));
+  drawer.classList.toggle('is-open',open);
+  drawer.classList.toggle('is-dismissed',!open);
+  b.setAttribute('aria-expanded',String(open));
+  return;
+ }
  if(d.pricePoint!==undefined)return;
  if(d.cell)return showCell(d.cell,Number(d.n));
  if(d.company){location.hash='companies/'+d.company;return}
