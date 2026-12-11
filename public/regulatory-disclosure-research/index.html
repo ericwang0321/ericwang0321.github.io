@@ -52,6 +52,10 @@ table.grouped-matrix td:first-child{position:static;min-width:98px;background:in
 .grouped-matrix tbody+tbody tr:first-child>*{border-top:2px solid #b5c6ba}
 @media(max-width:720px){.grouped-matrix{--theme-width:78px}.grouped-matrix .matrix-item,.grouped-matrix thead th:nth-child(2){min-width:100px;max-width:115px}}
 </style>
+<style>
+.policy-adverse-event .event>summary,.policy-adverse-record{background:#fff0dc;border-left:3px solid #bd601c}
+.policy-adverse-label{display:inline-block;color:#803a11;font-size:12px;font-weight:700;margin-top:5px}
+</style>
 </head>
 <body>
 <a class="skip sr" href="#main">跳至正文</a>
@@ -150,7 +154,8 @@ function comparative(){
  return heading+tabs+pills('compare-industry',['全部',...groups],state.compareIndustry)+companyMatrix(companies);
 }
 const outcomeDates={"EDU-03":"2021-08-02","TAL-07":"截至 2026-10-22","RLX-01":"2021年第二季度","RLX-05":"2021年第四季度 / 2022年第四季度","SMOORE-02":"2022财年","FINV-01":"2025-11-19 / 2025财年","FINV-05":"2025财年","FINV-12":"截至 2026-12-08","LX-03":"2024及2025财年","JFIN-02":"2025年11月 / 2025财年","JFIN-04":"2025年11月","JFIN-06":"2025年第四季度","JFIN-07":"2025财年","XYF-03":"2025年第四季度","RLX-11":"2022年10月","GOTU-07":"2021年第二季度 / 2021年9月","QFIN-11":"2025年11月","LX-13":"2025年11月","EDU-14":"2021-07-25","EDU-15":"2021-07-24","EDU-16":"2021年11月","EDU-17":"2022-04-26","TAL-10":"2021-07-25","GOTU-17":"2022年第二季度","RLX-17":"2022年第三季度","QFIN-16":"2025年第三季度","QFIN-19":"2026年第三季度电话会","QFIN-20":"2026年第二季度","QFIN-22":"2026年第三季度","QFIN-23":"截至 2026-12-08","FINV-17":"2025年11月","DAO-04":"2022年2月","COE-01":"2022-06-30","YRD-01":"2026-03-19","YRD-02":"2026-03-19"};
-function record(r,inline=false){
+const adversePolicyRecords=new Set(["EDU-03","EDU-04","EDU-05","EDU-06","EDU-08","EDU-11","EDU-12","EDU-16","TAL-02","TAL-03","TAL-04","TAL-05","GOTU-02","GOTU-03","GOTU-04","GOTU-15","GOTU-16","RLX-04","RLX-06","RLX-10","RLX-14","RLX-16","RLX-18","SMOORE-04","SMOORE-09","FINV-05","FINV-06","QFIN-12","QFIN-13","LX-07","LX-14","LX-15","JFIN-07","JFIN-13","XYF-08","XYF-10","DAO-03","DAO-05","COE-01","COE-03","EAST-01","VFIN-01","VFIN-02","YRD-03","YRD-07"]);
+function record(r,inline=false,highlight=false){
  const company=C[r.company_id];
  const name=company.name.split(' ')[0];
  const companyLabel=name===company.ticker?name:name+'（'+company.ticker+'）';
@@ -159,7 +164,7 @@ function record(r,inline=false){
  const outcomeDate=outcomeDates[r.record_id];
  const outcome=r.subsequent_outcome?.trim()?(outcomeDate?'<aside class="later-outcome"><strong>'+e(outcomeDate)+'</strong><p>'+e(r.subsequent_outcome)+'</p></aside>':'<p>'+e(r.subsequent_outcome)+'</p>'):'';
  const english=r.original_english?'<details><summary>英文原文与中文概要</summary><blockquote>'+e(r.original_english)+'</blockquote><p>'+e(r.chinese_translation)+'</p><button data-copy="'+r.record_id+'" class="b copy">复制英文原文</button></details>':'';
- return '<article class="record" '+(inline?'':'id="'+r.record_id+'"')+'>'+meta+(r.analyst_question?'<div class="qna"><small>分析师问题</small><p>'+e(r.analyst_question)+'</p></div>':'')+'<h4>'+e(r.disclosed_information)+'</h4>'+fields.filter(x=>x[1]).map(([k,v])=>'<p><small>'+e(k)+'　</small>'+e(v)+'</p>').join('')+english+outcome+'<div class="source">'+sourceLink(r)+' <small>'+e(r.verification_status)+'</small>'+(inline?' · <a href="#'+r.record_id+'">去公司页看这条记录</a>':'')+'</div></article>';
+ return '<article class="record'+(highlight?' policy-adverse-record':'')+'" '+(inline?'':'id="'+r.record_id+'"')+'>'+meta+(highlight?'<span class="policy-adverse-label">政策相关负面事项</span>':'')+(r.analyst_question?'<div class="qna"><small>分析师问题</small><p>'+e(r.analyst_question)+'</p></div>':'')+'<h4>'+e(r.disclosed_information)+'</h4>'+fields.filter(x=>x[1]).map(([k,v])=>'<p><small>'+e(k)+'　</small>'+e(v)+'</p>').join('')+english+outcome+'<div class="source">'+sourceLink(r)+' <small>'+e(r.verification_status)+'</small>'+(inline?' · <a href="#'+r.record_id+'">去公司页看这条记录</a>':'')+'</div></article>';
 }
 function companyTimeline(c,rs){
  const events=new Map();
@@ -177,7 +182,8 @@ function companyTimeline(c,rs){
    return '<li class="timeline-policy'+(main?' timeline-policy-main':'')+'"><div class="timeline-date"><time datetime="'+e(p.date)+'">'+e(p.date)+'</time>'+'</div><details class="event"><summary><span><small>'+(main?'主要政策公布 · 上方为公布前，下方从公布当天起':'政策 · '+e(p.kind))+'</small><strong>'+e(p.title)+'</strong></span></summary><div class="timeline-policy-detail"><p>'+e(p.description)+'</p>'+link(p.source_url,'查看政策原文')+'</div></details></li>';
   }
   const r=item.records[0];
-  return '<li class="timeline-company"><div class="timeline-date"><time datetime="'+e(item.date)+'">'+e(item.date)+'</time>'+'</div><details class="event"><summary><span><small>公司披露 · '+e(r.document_type)+'</small><strong>'+e(r.document_title)+'</strong></span></summary>'+item.records.map(x=>record(x)).join('')+'</details></li>';
+  const adverseTitle=item.records.some(x=>adversePolicyRecords.has(x.record_id))&&/取消|停止|终止|退出成本|转让|出售|暂停.*指引/.test(r.document_title)&&!/业绩说明会|季度业绩及|年报/.test(r.document_title);
+  return '<li class="timeline-company'+(adverseTitle?' policy-adverse-event':'')+'"><div class="timeline-date"><time datetime="'+e(item.date)+'">'+e(item.date)+'</time>'+'</div><details class="event"><summary><span><small>公司披露 · '+e(r.document_type)+'</small><strong>'+e(r.document_title)+'</strong>'+(adverseTitle?'<span class="policy-adverse-label">政策相关负面事项</span>':'')+'</span></summary>'+item.records.map(x=>record(x,false,adversePolicyRecords.has(x.record_id))).join('')+'</details></li>';
  }).join('')+'</ol>';
 }
 const companyTopics=[
