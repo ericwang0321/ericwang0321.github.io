@@ -275,7 +275,7 @@ function companyPriceChart(company){
   return '<g class="price-marker" tabindex="0" role="button" aria-label="'+e(p.date+' '+p.label)+'" data-price-point="'+i+'" data-price-marker="'+i+'" transform="translate('+xx+',0)"><title>'+e(p.date+' '+p.label)+'</title><line x1="0" x2="0" y1="'+markY+'" y2="'+yy+'"/><circle cx="0" cy="'+yy+'" r="4"/><circle class="price-number-dot" cx="0" cy="'+markY+'" r="10"/><text text-anchor="middle" y="'+(markY+4)+'">'+(i+1)+'</text></g>';
  }).join('');
  const buttons=points.map((p,i)=>'<button type="button" data-price-point="'+i+'" aria-pressed="false">'+(i+1)+' · '+e(p.date.slice(2))+' '+e(p.label)+'</button>').join('');
- return '<section id="company-prices" class="well company-prices" aria-labelledby="prices-title"><div class="price-header"><h2 id="prices-title">关键事件与股价</h2><span>'+e(data.symbol+' · '+data.currency)+'</span></div><div class="price-scroll" tabindex="0" aria-label="股价图，可横向滚动"><svg viewBox="0 0 980 255" data-low="'+low+'" data-high="'+high+'" role="group" aria-label="每日收盘价及关键事件"><rect width="880" height="204" x="68" y="18" fill="transparent"/><g class="price-grid">'+grid+axis+'</g><path class="price-line" d="'+path+'"/>'+markers+'<g id="price-crosshair" visibility="hidden" pointer-events="none"><line y1="18" y2="218"/><circle r="5"/></g></svg></div><label class="price-scrubber">选择交易日<input id="price-day-slider" type="range" min="0" max="'+(prices.length-1)+'" value="0"></label><div class="price-events" role="group" aria-label="选择关键事件">'+buttons+'</div><div id="price-toolbar" class="price-toolbar" aria-live="polite"></div><p class="price-note">按当地交易日的收盘价计算。休市日顺延至下一交易日；盘后公告所在交易日的涨跌可能早于公告。事件间涨跌按两条事件对应交易日的收盘价比较。<a href="https://finance.yahoo.com/quote/'+encodeURIComponent(data.symbol)+'/history/" target="_blank" rel="noopener noreferrer">Yahoo Finance 行情</a></p></section>';
+ return '<section id="company-prices" class="well company-prices" aria-labelledby="prices-title"><div class="price-header"><h2 id="prices-title">关键事件与股价</h2><span>'+e(data.symbol+' · '+data.currency)+'</span></div><div class="price-scroll" tabindex="0" aria-label="股价图，可横向滚动"><svg viewBox="0 0 980 255" data-low="'+low+'" data-high="'+high+'" role="group" aria-label="每日收盘价及关键事件"><rect width="880" height="204" x="68" y="18" fill="transparent"/><g class="price-grid">'+grid+axis+'</g><path class="price-line" d="'+path+'"/>'+markers+'<g id="price-crosshair" visibility="hidden" pointer-events="none"><line y1="18" y2="218"/><circle r="5"/></g></svg></div><label class="price-scrubber">选择交易日<input id="price-day-slider" type="range" min="0" max="'+(prices.length-1)+'" value="0"></label><div class="price-events" role="group" aria-label="选择关键事件">'+buttons+'</div><div id="price-toolbar" class="price-toolbar" aria-live="polite"></div><p class="price-note">股价按上市地交易日显示。政策遇休市，显示下一交易日收盘相对前一交易日收盘的涨跌。盘后公告当天的涨跌发生在公告前。<a href="https://finance.yahoo.com/quote/'+encodeURIComponent(data.symbol)+'/history/" target="_blank" rel="noopener noreferrer">Yahoo Finance 行情</a></p></section>';
 }
 function selectPricePoint(index){
  const data=priceHistory[state.company];
@@ -291,7 +291,9 @@ function showPriceDay(dayIndex,eventIndex){
  const event=points[eventIndex];
  const previous=event?points[eventIndex-1]:points.findLast(p=>p.i<dayIndex);
  const [day,close]=data.prices[dayIndex];
- const base=data.prices[dayIndex-1]?.[1];
+ const priorDay=data.prices[dayIndex-1];
+ const base=priorDay?.[1];
+ const marketTime=data.symbol.endsWith('.HK')?'香港时间':data.symbol.endsWith('.SZ')?'北京时间':'美东时间';
  const amount=(baseline)=>'<b class="'+(baseline==null||close===baseline?'':close>baseline?'price-up':'price-down')+'">'+e(priceChange(close,baseline))+'</b>';
  panel.querySelectorAll('[data-price-point]').forEach(el=>{
   const active=Number(el.dataset.pricePoint)===eventIndex;
@@ -308,7 +310,7 @@ function showPriceDay(dayIndex,eventIndex){
  const slider=$('price-day-slider');
  slider.value=dayIndex;
  slider.setAttribute('aria-valuetext',day+' · '+priceNumber(close)+' '+data.currency);
- $('price-toolbar').innerHTML='<div><strong>'+e(event?event.date+' · '+event.label:day)+'</strong><small>'+(event?'对应交易日 '+e(day)+' · ':'')+'收盘 '+priceNumber(close)+' '+e(data.currency)+'</small></div><div><small>当日涨跌</small>'+amount(base)+'</div><div><small>较上一事件</small>'+amount(previous?.close)+(previous?'<small>'+e(previous.date+' · '+previous.label)+(previous.day===day?'（同一交易日）':'')+'</small>':'')+'</div>';
+ $('price-toolbar').innerHTML='<div><strong>'+e(event?event.date+' · '+event.label:day)+'</strong><small>'+(event&&!event.id?'政策日期：北京时间 · ':'')+e('行情：'+marketTime)+'</small><small>'+e(day)+' 收盘 '+priceNumber(close)+' '+e(data.currency)+'</small></div><div><small>当日涨跌</small>'+amount(base)+(priorDay?'<small>较 '+e(priorDay[0])+' 收盘 '+priceNumber(base)+'</small>':'')+'</div><div><small>较上一事件</small>'+amount(previous?.close)+(previous?'<small>'+e(previous.date+' · '+previous.label)+(previous.day===day?'（同一交易日）':'')+'</small>':'')+'</div>';
 }
 function trackPricePointer(event){
  const svg=event.target.closest('#company-prices svg');
