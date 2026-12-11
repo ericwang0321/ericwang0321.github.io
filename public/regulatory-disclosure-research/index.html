@@ -105,6 +105,12 @@ table.grouped-matrix td:first-child{position:static;min-width:98px;background:in
 .report-companies a,.report-calendar a{font-size:12px;white-space:nowrap}
 @media(max-width:600px){.report-calendar{padding:12px}.report-calendar li{grid-template-columns:91px 1fr}.report-calendar li>span:last-child{grid-column:1/-1}.report-stage header{padding:12px}.report-companies th:first-child{width:66px}.report-companies th,.report-companies td{padding:8px 6px}.report-meta{display:block}}
 </style>
+<style>
+.peer-chart{line-height:1.55}.peer-context{padding:12px 15px;background:#eaf2ec;border-radius:6px}.peer-legend,.peer-outside{list-style:none;padding:0}
+.peer-legend{display:flex;flex-wrap:wrap;gap:7px 15px;margin:0 0 10px}.peer-legend li,.peer-outside li,.peer-events li{display:block;border:0;padding:0}
+.peer-legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px;background:var(--peer-color)}.peer-legend small,.peer-note{color:#526861}.peer-note{font-size:12px}.peer-plot{overflow-x:auto}.peer-plot svg{display:block;width:100%;min-width:590px}.peer-grid line{stroke:#dce5dd}.peer-grid text{fill:#455950;font-size:12px}.peer-marker line{stroke:#9e655c;stroke-dasharray:3 4}.peer-marker circle{fill:#8e4037}.peer-marker text{fill:white;font-size:10px;font-weight:700}.peer-events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}.peer-events b{display:inline-grid;place-items:center;background:#8e4037;color:#fff;border-radius:50%;width:19px;height:19px;font-size:11px}.peer-outside{margin:4px 0 12px}.peer-outside li+li{margin-top:5px}.peer-chart h3{margin:15px 0 4px;font-size:15px}
+@media(max-width:670px){.peer-events{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <a class="skip sr" href="#main">跳至正文</a>
@@ -423,7 +429,7 @@ const reportStages={
   ['2022-10-01','国标实施，随后开征消费税','2022-10-01',null,'10 月过渡期结束，11 月起征收电子烟消费税。']
  ],
  '助贷':[
-  ['','公布前：原有业务和业绩指引','2025-01-01','2025-04-03','原有规则已要求银行自主风控及管理合作机构。这里保留后来用来对照的公司原始指引。'],
+  ['','公布前：原有业务和业绩指引','2025-01-01','2025-04-03','2017 年现金贷整顿已限制核心风控外包及无资质增信。此处列的是 2025 年专项新规前可用于对照的公司披露。'],
   ['2025-04-03','银行互联网助贷新规公布','2025-04-03','2025-10-01','新规要求银行总行统一管理合作机构，并将增信服务费纳入借款人综合融资成本。'],
   ['2025-10-01','新规生效，公司披露执行变化','2025-10-01','2026-03-15','观察银行合作、定价、撮合量和业绩指引如何变化。'],
   ['2026-03-15','融资成本披露细则公布','2026-03-15','2026-08-01','融资成本披露要求进一步明确。此阶段也集中公布了 2025 年第四季度和全年业绩。'],
@@ -464,14 +470,52 @@ function reportDisclosure(r){
  const result=r.previous_statement&&r.subcategory_id===10?' '+e(r.previous_statement):'';
  return '<li><span class="report-meta">'+e(r.disclosure_date)+' · '+e(reportSource(r))+'</span> '+text+result+' '+link(r.source_url,'原文')+'</li>';
 }
+const cashLoan2017={date:'2017-12-01',title:'《关于规范整顿“现金贷”业务的通知》发布，约束银行与第三方合作放贷',kind:'早期助贷监管',source_url:'https://www.xinhuanet.com/politics/2017-12/01/c_1122045769.htm'};
+const peerMilestones={
+ '双减':{'2021-07-23':'文件流传、媒体报道','2021-07-24':'双减意见正式公布','2021-08-18':'北京公布配套措施','2021-09-09':'非营利登记通知'},
+ '电子烟':{'2021-03-22':'条例修订征求意见','2021-11-26':'条例修订公布','2021-12-02':'管理办法草案','2022-03-11':'管理办法公布','2022-04-08':'国标发布','2022-05-01':'管理办法施行','2022-06-15':'交易平台上线','2022-10-01':'过渡期结束、国标实施','2022-10-25':'消费税公告','2022-11-01':'消费税开始征收'},
+ '助贷':{'2025-04-03':'银行互联网助贷新规公布','2025-10-01':'银行互联网助贷新规施行','2026-03-15':'综合融资成本明示规定公布'}
+};
+const peerColors=['#12685c','#a13049','#2054a5','#8b570c','#633698','#2b748e','#49546a'];
+function policyPriceComparison(name,companies,dates){
+ const series=companies.map(c=>({company:c,...priceHistory[c.id]}));
+ const common=series[0].prices.map(([date])=>date).filter(date=>series.every(x=>x.prices.some(([day])=>day===date)));
+ const startDay=common[0],endDay=common.at(-1);
+ const curves=series.map(x=>{
+  const base=x.prices.find(([date])=>date===startDay)[1];
+  return {...x,indexed:x.prices.filter(([date])=>date>=startDay&&date<=endDay).map(([date,close])=>[date,100*close/base])};
+ });
+ const start=dateValue(startDay),end=dateValue(endDay);
+ const top=Math.ceil(Math.max(100,...curves.flatMap(x=>x.indexed.map(p=>p[1])))/25)*25;
+ const x=day=>68+(dateValue(day)-start)/(end-start)*878;
+ const y=value=>265-value/top*192;
+ const ticks=Array.from({length:5},(_,i)=>{
+  const yy=y(top*i/4),date=new Date(start+(end-start)*i/4).toISOString().slice(0,10);
+  return '<line x1="68" x2="946" y1="'+yy+'" y2="'+yy+'"/><text x="59" y="'+(yy+4)+'" text-anchor="end">'+(top*i/4)+'</text><text x="'+x(date)+'" y="290" text-anchor="'+(i===0?'start':i===4?'end':'middle')+'">'+date.slice(0,7)+'</text>';
+ }).join('');
+ const milestones=dates.filter(d=>d.date in peerMilestones[name]&&d.date>=startDay&&d.date<=endDay);
+ const marks=milestones.map((d,i)=>{
+  const xx=x(d.date), yy=23+(i%3)*19, caption=peerMilestones[name][d.date];
+  return '<g class="peer-marker"><title>'+e(d.date+' '+caption)+'</title><line x1="'+xx+'" x2="'+xx+'" y1="'+yy+'" y2="265"/><circle cx="'+xx+'" cy="'+yy+'" r="9"/><text x="'+xx+'" y="'+(yy+4)+'" text-anchor="middle">'+(i+1)+'</text></g>';
+ }).join('');
+ const paths=curves.map((s,i)=>'<path fill="none" stroke="'+peerColors[i]+'" stroke-dasharray="'+(i>=4?'5 2':'none')+'" stroke-width="2" vector-effect="non-scaling-stroke" d="'+s.indexed.map(([date,value],j)=>(j?'L':'M')+x(date).toFixed(2)+','+y(value).toFixed(2)).join(' ')+'"/>').join('');
+ const legend=curves.map((s,i)=>{
+  const caption=s.company.name.split(' ')[0];
+  return '<li><i style="--peer-color:'+peerColors[i]+'"></i>'+e(caption)+' <small>'+e(s.symbol)+'</small></li>';
+ }).join('');
+ const eventKey=milestones.map((d,i)=>'<li><b>'+(i+1)+'</b><time datetime="'+e(d.date)+'">'+e(d.date)+'</time> '+e(peerMilestones[name][d.date])+' '+link(d.source_url,d===pressReport?'报道':'来源')+'</li>').join('');
+ const outside=dates.filter(d=>d.date<startDay||d.date>endDay).map(d=>'<li><time datetime="'+e(d.date)+'">'+e(d.date)+'</time> '+e(d.title)+' '+link(d.source_url,d===cashLoan2017?'报道':'来源')+'</li>').join('');
+ return '<section class="report-calendar peer-chart"><h2>政策节点与公司股价</h2><ul class="peer-legend">'+legend+'</ul><div class="peer-plot" tabindex="0" role="region" aria-label="股价走势图"><svg viewBox="0 0 970 302" role="img" aria-label="'+e(name)+'各公司归一化收盘价走势"><g class="peer-grid">'+ticks+'</g>'+marks+paths+'</svg></div><p class="peer-note">'+e(startDay+' 至 '+endDay)+'。各公司首日收盘价设为 100，采用各自市场的交易日期。图中日期标记是政策或报道日期。</p><ol class="peer-events">'+eventKey+'</ol>'+(outside?'<h3>图示区间之外的监管节点</h3><ul class="peer-outside">'+outside+'</ul>':'')+'<p class="peer-note">行情来源：'+curves.map(s=>link('https://finance.yahoo.com/quote/'+encodeURIComponent(s.symbol)+'/history/',s.symbol)).join(' · ')+'</p></section>';
+}
 function policyReport(){
  const name=state.industry;
  const companies=companiesIn(name);
  const stageRows=D.records.filter(r=>r.industry===name&&reportRecordIds.has(r.record_id));
  const dates=D.policies.filter(p=>p.industry===name);
+ if(name==='助贷')dates.push(cashLoan2017);
+ if(name==='电子烟')dates.push({date:'2022-11-01',title:'电子烟消费税开始征收',kind:'生效',source_url:dates.find(d=>d.date==='2022-10-25').source_url});
  if(name==='双减')dates.push(pressReport,{date:'2021-08-18',title:'北京公布双减配套措施',kind:'地方配套',source_url:R['EDU-11'].source_url});
  dates.sort((a,b)=>a.date.localeCompare(b.date));
- const calendar=dates.map(item=>'<li><time datetime="'+e(item.date)+'">'+e(item.date)+'</time><span class="report-calendar-kind">'+e(item.kind)+'</span><span>'+e(item.title)+' '+link(item.source_url,'原文')+'</span></li>').join('');
  const sections=reportStages[name].map(([date,title,start,end,lead])=>{
   const rows=companies.map(c=>{
    const items=stageRows.filter(r=>r.company_id===c.id&&r.disclosure_date>=start&&(!end||r.disclosure_date<end)).sort((a,b)=>a.disclosure_date.localeCompare(b.disclosure_date));
@@ -479,7 +523,7 @@ function policyReport(){
   }).join('');
   return '<section class="report-stage"><header>'+(date?'<time datetime="'+e(date)+'">'+e(date)+'</time>':'')+'<h2>'+e(title)+'</h2><p>'+e(lead)+'</p></header><table class="report-companies"><thead><tr><th scope="col">公司</th><th scope="col">这段时间说了什么、做了什么</th></tr></thead><tbody>'+rows+'</tbody></table></section>';
  }).join('');
- return '<article class="policy-report">'+head(name,'按关键日期看政策怎么变、公司怎么回应。')+'<section class="report-calendar"><h2>政策与新闻时间表</h2><ol>'+calendar+'</ol></section><div class="report-stages">'+sections+'</div></article>';
+ return '<article class="policy-report">'+head(name,'按关键日期看政策怎么变、公司怎么回应。')+(name==='助贷'?'<p class="peer-context">2017 年现金贷整顿已经约束助贷合作。2020 年出台商业银行互联网贷款监管框架，2025 年再发布商业银行互联网助贷专项新规。 '+link(cashLoan2017.source_url,'2017 年报道')+' · '+link('https://www.nfra.gov.cn/cn/view/pages/ItemDetail.html?docId=1203726','2025 年监管说明')+'</p>':'')+policyPriceComparison(name,companies,dates)+'<div class="report-stages">'+sections+'</div></article>';
 }
 
 const renderers={overview:policyReport,policies:policyReport,compare:comparative,companies:company,cases};
