@@ -84,6 +84,27 @@ table.grouped-matrix td:first-child{position:static;min-width:98px;background:in
 .price-scrubber{display:flex;align-items:center;gap:8px;font-size:12px;color:#435850;margin-top:6px}
 .price-scrubber input{flex:1;min-width:0;accent-color:#187560}
 </style>
+<style>
+.policy-report{max-width:1080px;margin:auto}
+.report-calendar{background:#fff;border:1px solid var(--line);padding:18px 22px;border-radius:9px}
+.report-calendar h2{font-size:20px;margin:0 0 10px}
+.report-calendar ol,.report-companies ul{padding:0;margin:0;list-style:none}
+.report-calendar li{display:grid;grid-template-columns:104px 128px 1fr;gap:9px;padding:7px 0;border-top:1px solid var(--line)}
+.report-calendar time,.report-stage time{color:#285847;font-weight:700;font-variant-numeric:tabular-nums}
+.report-calendar-kind,.report-meta,.report-missing{color:#536961}
+.report-stage{margin:25px 0;border:1px solid var(--line);border-radius:9px;background:#fff;overflow:hidden}
+.report-stage header{background:#edf3ed;padding:16px 20px}
+.report-stage h2{margin:3px 0;font-size:20px}
+.report-stage header p{margin:4px 0 0}
+.report-companies{width:100%;table-layout:fixed;border-collapse:collapse}
+.report-companies th:first-child{width:112px}
+.report-companies th,.report-companies td{padding:10px 14px;vertical-align:top;text-align:left}
+.report-companies tbody th{color:#294f43;background:#f7faf7}
+.report-companies li+li{margin-top:5px}
+.report-meta{font-size:12px;font-weight:700;white-space:nowrap}
+.report-companies a,.report-calendar a{font-size:12px;white-space:nowrap}
+@media(max-width:600px){.report-calendar{padding:12px}.report-calendar li{grid-template-columns:91px 1fr}.report-calendar li>span:last-child{grid-column:1/-1}.report-stage header{padding:12px}.report-companies th:first-child{width:66px}.report-companies th,.report-companies td{padding:8px 6px}.report-meta{display:block}}
+</style>
 </head>
 <body>
 <a class="skip sr" href="#main">跳至正文</a>
@@ -128,7 +149,7 @@ const head=(t,p,sub='')=>'<div class="page-title">'+(sub?'<div class="eyebrow">'
 const sourceLink=r=>link(r.source_url,r.source_page||r.document_title);
 const empty=s=>'<div class="empty">'+e(s)+'</div>';
 function nav(){
- $('nav').innerHTML=labels.map(([key,l])=>'<a href="#'+key+'" '+(state.screen===key?'aria-current="page"':'')+'>'+l+'</a>').join('');
+ $('nav').innerHTML=groups.map(name=>'<a href="#policies/'+encodeURIComponent(name)+'" '+(state.industry===name&&(state.screen==='policies'||state.screen==='overview')?'aria-current="page"':'')+'>'+e(name)+'</a>').join('');
  $('foot').textContent=Object.keys(C).length+' 家公司 · '+D.records.length+' 条披露证据 · '+D.sources.length+' 项来源';
 }
 const companiesIn=group=>Object.values(C).filter(c=>c.industry===group);
@@ -386,7 +407,82 @@ function cases(){
  return head('策略及后果','看看公司的预测后来准不准，股价怎么走，相关诉讼有什么进展。')+
  pills('case',['策略','指引与结果','股价与法律','重点问答'],state.case)+b;
 }
-const renderers={overview:home,policies,compare:comparative,companies:company,cases};
+const pressReport={date:'2021-07-23',title:'双减文件流传，媒体报道学科培训将不得营利',kind:'媒体报道',source_url:'https://www.yahoo.com/news/china-bars-profit-tutoring-core-160358633.html'};
+const reportStages={
+ '双减':[
+  ['2021-07-23','正式公布前：媒体报道与公司回应','2021-01-01','2021-07-24','7 月 23 日，媒体报道了学科培训不得营利等要求。公司开始回应。'],
+  ['2021-07-24','双减意见公布','2021-07-24','2021-08-18','义务教育学科类培训机构须登记为非营利机构，并受到培训时间和融资限制。'],
+  ['2021-08-18','地方细则和非营利登记','2021-08-18','2021-10-25','北京公布配套措施。9 月三部门要求相关机构在年底前完成非营利登记。'],
+  ['2021-10-25','公司公布退出与转型安排','2021-10-25','2023-01-01','各公司陆续披露停课、业务转让和退出成本，以及接下来准备做什么。'],
+  ['2023-10-15','后续处罚办法施行','2023-01-01',null,'教育部细化校外培训行政处罚的适用情形和程序。下方也列出公司后续披露的转型或诉讼进展。']
+ ],
+ '电子烟':[
+  ['2021-03-22','监管草案征求意见','2021-01-01','2021-11-26','拟将电子烟参照卷烟管理。观察公司如何看待监管风险、是否继续给出指引。'],
+  ['2021-11-26','条例修订与管理办法草案','2021-11-26','2022-03-11','电子烟被纳入烟草专卖监管框架，随后公布管理办法征求意见稿。'],
+  ['2022-03-11','管理办法公布，进入过渡期','2022-03-11','2022-10-01','3 月公布办法，4 月发布国标，5 月办法施行，6 月全国交易平台上线。'],
+  ['2022-10-01','国标实施，随后开征消费税','2022-10-01',null,'10 月过渡期结束，11 月起征收电子烟消费税。']
+ ],
+ '助贷':[
+  ['','公布前：原有业务和业绩指引','2025-01-01','2025-04-03','原有规则已要求银行自主风控及管理合作机构。这里保留后来用来对照的公司原始指引。'],
+  ['2025-04-03','银行互联网助贷新规公布','2025-04-03','2025-10-01','新规要求银行总行统一管理合作机构，并将增信服务费纳入借款人综合融资成本。'],
+  ['2025-10-01','新规生效，公司披露执行变化','2025-10-01','2026-03-15','观察银行合作、定价、撮合量和业绩指引如何变化。'],
+  ['2026-03-15','融资成本披露细则公布','2026-03-15','2026-08-01','融资成本披露要求进一步明确。此阶段也集中公布了 2025 年第四季度和全年业绩。'],
+  ['2026-08-01','融资成本明示与营销规则陆续施行','2026-08-01',null,'融资成本明示规定 8 月施行，金融产品网络营销办法 9 月底施行。']
+ ]
+};
+const reportRecordIds=new Set(`
+EDU-13 EDU-15 EDU-16 EDU-03 EDU-05 EDU-11 EDU-12 EDU-06 EDU-08 EDU-20 EDU-10
+TAL-10 TAL-08 TAL-09 TAL-02 TAL-12 TAL-04 TAL-05 TAL-07
+GOTU-11 GOTU-12 GOTU-02 GOTU-08 GOTU-09 GOTU-04 GOTU-15 GOTU-16 GOTU-17 GOTU-21
+DAO-01 DAO-02 DAO-03 DAO-04 DAO-05
+COE-01 COE-03 COE-02
+EAST-05 EAST-01 EAST-02
+RLX-12 RLX-01 RLX-02 RLX-04 RLX-06 RLX-07 RLX-13 RLX-15 RLX-16 RLX-18 RLX-10 RLX-14 RLX-19 RLX-11
+SMOORE-02 SMOORE-03 SMOORE-09 SMOORE-04 SMOORE-05 SMOORE-11
+JINJIA-01 JINJIA-05 JINJIA-08
+QFIN-16 QFIN-17 QFIN-18 QFIN-03 QFIN-07 QFIN-08 QFIN-12 QFIN-13
+FINV-01 FINV-02 FINV-05 FINV-06 FINV-10 FINV-12 FINV-14 FINV-15 FINV-16
+LX-13 LX-14 LX-03 LX-05 LX-07 LX-08 LX-11 LX-12
+JFIN-02 JFIN-04 JFIN-06 JFIN-07 JFIN-09 JFIN-13 JFIN-14
+XYF-03 XYF-10 XYF-11 XYF-07 XYF-08 XYF-13
+VFIN-03 VFIN-01 VFIN-04
+YRD-01 YRD-02 YRD-04 YRD-03
+`.trim().split(/\s+/));
+function reportSource(r){
+ const type=r.document_type;
+ if(/电话会|业绩说明会|Q&A/i.test(type))return /业绩说明会/.test(type)?'业绩说明会':'电话会';
+ if(/法院|诉讼|court/i.test(type))return '法院文件';
+ if(/20-F|年报|年度报告/i.test(type))return '年报';
+ if(/中报|半年度|中期/.test(type))return '中报';
+ if(/6-K/i.test(type))return '6-K';
+ if(/财报|业绩/.test(type))return '财报';
+ return '公司公告';
+}
+function reportDisclosure(r){
+ const adverse=adversePolicyRecords.has(r.record_id);
+ const text=adverse?highlightPolicyText(r.disclosed_information):e(r.disclosed_information);
+ const result=r.previous_statement&&r.subcategory_id===10?' '+e(r.previous_statement):'';
+ return '<li><span class="report-meta">'+e(r.disclosure_date)+' · '+e(reportSource(r))+'</span> '+text+result+' '+link(r.source_url,'原文')+'</li>';
+}
+function policyReport(){
+ const name=state.industry;
+ const companies=companiesIn(name);
+ const stageRows=D.records.filter(r=>r.industry===name&&reportRecordIds.has(r.record_id));
+ const dates=D.policies.filter(p=>p.industry===name);
+ if(name==='双减')dates.push(pressReport,{date:'2021-08-18',title:'北京公布双减配套措施',kind:'地方配套',source_url:R['EDU-11'].source_url});
+ dates.sort((a,b)=>a.date.localeCompare(b.date));
+ const calendar=dates.map(item=>'<li><time datetime="'+e(item.date)+'">'+e(item.date)+'</time><span class="report-calendar-kind">'+e(item.kind)+'</span><span>'+e(item.title)+' '+link(item.source_url,'原文')+'</span></li>').join('');
+ const sections=reportStages[name].map(([date,title,start,end,lead])=>{
+  const rows=companies.map(c=>{
+   const items=stageRows.filter(r=>r.company_id===c.id&&r.disclosure_date>=start&&(!end||r.disclosure_date<end)).sort((a,b)=>a.disclosure_date.localeCompare(b.disclosure_date));
+   return '<tr><th scope="row">'+e(c.name.split(' ')[0])+'</th><td>'+(items.length?'<ul>'+items.map(reportDisclosure).join('')+'</ul>':'<span class="report-missing">没有相关披露</span>')+'</td></tr>';
+  }).join('');
+  return '<section class="report-stage"><header>'+(date?'<time datetime="'+e(date)+'">'+e(date)+'</time>':'')+'<h2>'+e(title)+'</h2><p>'+e(lead)+'</p></header><table class="report-companies"><thead><tr><th scope="col">公司</th><th scope="col">这段时间说了什么、做了什么</th></tr></thead><tbody>'+rows+'</tbody></table></section>';
+ }).join('');
+ return '<article class="policy-report">'+head(name,'按关键日期看政策怎么变、公司怎么回应。')+'<section class="report-calendar"><h2>政策与新闻时间表</h2><ol>'+calendar+'</ol></section><div class="report-stages">'+sections+'</div></article>';
+}
+
+const renderers={overview:policyReport,policies:policyReport,compare:comparative,companies:company,cases};
 function render(){
  nav();
  $('views').innerHTML=renderers[state.screen]();
