@@ -18,6 +18,7 @@ dialog{border:1px solid #a4bdb0;border-radius:10px;padding:21px;max-height:85vh;
 @media(max-width:1080px){.top-inner{gap:15px;padding:0 23px}main{padding:24px 23px 45px}.nav a{padding:0 9px}.hero-text{padding:32px}.hero-track{padding:24px}}
 @media(max-width:720px){.top-inner{display:block;padding:12px 15px 0}.brand{padding:2px 0 7px}.nav{margin:0 -5px;flex-wrap:wrap;gap:0}.nav a{padding:7px 8px;font-size:12px}main{padding:14px 12px 25px}.hero,.columns,.company-layout,.story{grid-template-columns:1fr}.hero-track{border-top:1px solid #ffffff18;border-left:none}.hero-text,.hero-track{padding:24px 20px}.story article+article{border-left:none;border-top:1px solid var(--line)}.company-list{display:flex;overflow:auto;gap:5px;position:relative}.company-list h3{display:none}.company-list button{white-space:nowrap}.timeline li{grid-template-columns:100px 1fr;gap:8px}.event summary{grid-template-columns:88px 1fr auto}.bottom{display:block}.section-heading h2{font-size:21px}.scroller table:not(.summary-table){min-width:590px}}
 @media print{@page{size:A4 landscape;margin:12mm}.topbar,.filter,.actions,dialog,.skip,.seg,button.copy,.bottom{display:none!important}main{padding:0}.hero{min-height:auto;background:#fff;color:#000;border:1px solid #ddd}.hero p,.hero .eyebrow,.hero-track a,.hero-track time,.hero-track .eyebrow{color:#234437}.hero-track{background:#fff}.hero-text,.hero-track{padding:15px}table{font-size:9pt}.scroller{overflow:visible}.record,.well,.story article{break-inside:avoid}th,td{padding:5px}*{print-color-adjust:exact}}
+.peer-grid .peer-base-line{stroke:#587668;stroke-dasharray:5 4}
 </style>
 <style>
 @media(max-width:720px){
@@ -864,6 +865,7 @@ const peerSelection = new Map();
 let peerChart, peerContext;
 const peerLeft = 68, peerWidth = 878, peerBottom = 265;
 const dayString = time => new Date(time).toISOString().slice(0, 10);
+const peerIndexedClose=(series,day,close)=>series.baseDay&&day>=series.baseDay?100*(close/series.baseClose):null;
 
 function policyPriceComparison(name, companies, dates) {
  peerContext = {name, companies, dates};
@@ -871,26 +873,28 @@ function policyPriceComparison(name, companies, dates) {
  const allSeries=companies.map((company,i)=>{
   const market=policyPrices[company.id];
   const first=market.prices.findIndex(([day])=>day>=startDay);
-  return {company,color:peerColors[i],...market,
+  const [baseDay,baseClose]=market.prices.find(([day])=>day>=startDay&&!market.noTrades.has(day))??[];
+  return {company,color:peerColors[i],...market,baseDay,baseClose,
    prices:market.prices.slice(Math.max(0,first-1)),
    caption:company.name.split(' ')[0]};
  });
  const selected = peerSelection.get(name) ?? new Set(companies.map(c => c.id));
  peerSelection.set(name, selected);
  const series = allSeries.filter(s => selected.has(s.company.id));
- const legend = allSeries.map(s => '<label><input type="checkbox" data-peer-company="'+s.company.id+'"'+(selected.has(s.company.id)?' checked':'')+'><i style="--peer-color:'+s.color+'"></i>'+e(s.caption)+' <small>'+e(s.symbol+' · '+s.currency)+'</small></label>').join('');
- const header='<section class="report-calendar peer-chart" id="policy-prices"><h2 tabindex="-1">政策节点与公司股价</h2><p class="chart-gestures">滚轮缩放，拖动平移，双击复位。</p>'+
+ const legend = allSeries.map(s => '<label><input type="checkbox" data-peer-company="'+s.company.id+'"'+(selected.has(s.company.id)?' checked':'')+'><i style="--peer-color:'+s.color+'"></i>'+e(s.caption)+' <small>'+e(s.symbol+(s.baseDay!==startDay&&s.baseDay?' · '+s.baseDay+' 起':''))+'</small></label>').join('');
+ const header='<section class="report-calendar peer-chart" id="policy-prices"><h2 tabindex="-1">政策节点与股价走势（起点 100）</h2><p class="chart-gestures">滚轮缩放，拖动平移，双击复位。</p>'+
   '<div class="peer-controls"><div class="peer-legend" role="group" aria-label="选择公司">'+legend+'</div><div class="peer-actions"><button type="button" data-peer-all>全选</button><button type="button" data-peer-clear>清空</button></div></div>';
  const days = [...new Set(allSeries.flatMap(s => s.prices.map(([day]) => day)))].filter(day=>day>=startDay).sort();
  series.forEach(s => {
   s.rows = new Map(s.prices.map(([day, close], j) => [day, {
-   day, close, prior: s.prices[j - 1]?.[1], later: s.prices[j + 5]?.[1]
+   day, close, indexed: peerIndexedClose(s,day,close),
+   prior: s.prices[j - 1]?.[1], later: s.prices[j + 5]?.[1]
   }]));
  });
  const window = timeWindow('peer',startDay,endDay);
  const [start,end] = window.range;
  const visibleDays = days.filter(day => dateValue(day)>=start && dateValue(day)<=end);
- const values = allSeries.flatMap(s => s.prices.map(([,close]) => close));
+ const values = [100,...allSeries.flatMap(s => s.prices.map(([day,close])=>peerIndexedClose(s,day,close))).filter(value=>value!=null)];
  const gridValues = [0.1,0.2,0.5,1,2,5,10,20,50,100,200,500,1000,2000];
  const lower = gridValues.findLast(value => value <= Math.min(...values)) ?? Math.min(...values);
  const upper = gridValues.find(value => value >= Math.max(...values)) ?? Math.max(...values);
@@ -902,7 +906,7 @@ function policyPriceComparison(name, companies, dates) {
 
  const verticalTicks=gridValues.filter(value=>value>=lower&&value<=upper).map(value=>{
   const yy=y(value);
-  return '<line x1="68" x2="946" y1="'+yy+'" y2="'+yy+'"/><text x="59" y="'+(yy+4)+'" text-anchor="end">'+value+'</text>';
+  return '<line'+(value===100?' class="peer-base-line"':'')+' x1="68" x2="946" y1="'+yy+'" y2="'+yy+'"/><text x="59" y="'+(yy+4)+'" text-anchor="end">'+value+'</text>';
  }).join('');
  const horizontalTicks=Array.from({length:5},(_,i)=>{
   const date=dayString(start+(end-start)*i/4);
@@ -921,7 +925,7 @@ function policyPriceComparison(name, companies, dates) {
  }).join('');
  const paths = series.map(s => {
   const i = allSeries.findIndex(item => item.company.id === s.company.id);
-  const path = visibleDays.filter(day => s.rows.has(day)).map((day, j) => (j?'L':'M')+x(day).toFixed(2)+','+y(s.rows.get(day).close).toFixed(2)).join(' ');
+  const path = visibleDays.filter(day => s.rows.get(day)?.indexed!=null).map((day, j) => (j?'L':'M')+x(day).toFixed(2)+','+y(s.rows.get(day).indexed).toFixed(2)).join(' ');
   return '<path data-peer-line="'+s.company.id+'" fill="none" stroke="'+s.color+'" stroke-dasharray="'+(i>=4?'5 2':'none')+'" stroke-width="1.55" vector-effect="non-scaling-stroke" d="'+path+'"/>';
  }).join('');
  const eventKey=milestones.map((d,i)=>{
@@ -930,9 +934,9 @@ function policyPriceComparison(name, companies, dates) {
   return '<li class="policy-entry'+(main?' policy-entry-key':'')+'"><button type="button" data-peer-event="'+i+'" aria-pressed="false"><span class="policy-entry-meta"><b>'+(i+1)+'</b><time datetime="'+e(d.date)+'">'+e(d.date)+'</time><span>'+e(d.kind)+'</span></span><span class="policy-entry-title">'+e(d.title)+'</span></button>'+link(d.source_url,sourceLabel)+'</li>';
  }).join('');
  return '<div class="policy-layout"><section class="policy-chronology" aria-label="政策时间线"><header><h2>政策时间线</h2><p>按日期排列。选择一项查看各公司股价。</p></header><ol class="peer-events">'+eventKey+'</ol></section>'+header+
- '<div class="peer-frame"><div class="peer-plot" tabindex="0" role="region" aria-label="股价走势图"><svg viewBox="0 0 970 302" role="group" aria-label="'+e(name)+'各公司前复权收盘价走势"><rect x="68" y="8" width="878" height="259" fill="transparent"/><g class="peer-grid">'+ticks+'</g>'+paths+marks+'<g class="peer-cursor" aria-hidden="true"></g></svg></div><div class="price-tooltip peer-tooltip" aria-hidden="true" hidden></div></div>'+
+ '<div class="peer-frame"><div class="peer-plot" tabindex="0" role="region" aria-label="股价走势图"><svg viewBox="0 0 970 302" role="group" aria-label="'+e(name)+'各公司股价走势，起点 100"><rect x="68" y="8" width="878" height="259" fill="transparent"/><g class="peer-grid">'+ticks+'</g>'+paths+marks+'<g class="peer-cursor" aria-hidden="true"></g></svg></div><div class="price-tooltip peer-tooltip" aria-hidden="true" hidden></div></div>'+
  '<label class="price-scrubber peer-day-control">选择交易日<input id="peer-day-slider" type="range" min="0" max="'+(days.length-1)+'" value="0"></label>'+
- '<p class="peer-note">曲线和涨跌统一用前复权数据，计入拆并股、ADS 比例变更及税前现金分红（按除息日收盘价再投资）。以各股最新收盘价为基准，图用对数刻度。行情来源 '+allSeries.map(s=>link('https://finance.yahoo.com/quote/'+encodeURIComponent(s.symbol)+'/history/',s.symbol)).join(' · ')+'。异常行情用腾讯财经及其他历史行情复核。</p>'+
+ '<p class="peer-note">各股从 '+e(startDay)+' 起，以首个有成交的交易日收盘设为 100。120 表示较起点上涨 20%。曲线用前复权价计算，计入拆并股、ADS 比例变更及税前现金分红。图用对数刻度。行情来源 '+allSeries.map(s=>link('https://finance.yahoo.com/quote/'+encodeURIComponent(s.symbol)+'/history/',s.symbol)).join(' · ')+'。异常行情用腾讯财经及其他历史行情复核。</p>'+
  '<div class="peer-readout"></div></section></div>';
 }
 
@@ -957,14 +961,14 @@ function showPeerQuote(panel, selection, hover=false) {
  const focusedCompany=focusedQuote?.[0];
  const showWindow=Boolean(hover||event||focusedCompany);
  const rows = quotes.map(([s,row,label]) => '<tr'+(s===focusedCompany?' class="peer-quote-focused"':'')+'><th scope="row"><i style="--peer-color:'+s.color+'"></i>'+e(s.caption)+'</th>'+
-  (row ? '<td>'+row.day+(label?'<small class="actual-close">'+e(label)+'</small>':'')+'</td><td>'+adjustedCloseNumber(row.close)+' '+s.currency+'<small class="actual-close">'+(s.noTrades.has(row.day)?'沿用收盘 ':'实际 ')+closeNumber(s.actualCloses.get(row.day))+'</small>'+'</td><td>'+priceChangeMarkup(row.close,row.prior,s.noTrades.has(row.day))+'</td>'+
+  (row ? '<td>'+row.day+(label?'<small class="actual-close">'+e(label)+'</small>':'')+'</td><td>'+(row.indexed==null?'—':priceNumber(row.indexed))+'</td><td>'+adjustedCloseNumber(row.close)+' '+s.currency+'<small class="actual-close">'+(s.noTrades.has(row.day)?'沿用收盘 ':'实际 ')+closeNumber(s.actualCloses.get(row.day))+'</small>'+'</td><td>'+priceChangeMarkup(row.close,row.prior,s.noTrades.has(row.day))+'</td>'+
    (showWindow?'<td>'+priceChangeMarkup(row.later??row.close,row.later==null||s.noTrades.has(row.day)?undefined:row.close)+'</td>':'') :
-   '<td colspan="'+(showWindow?4:3)+'">'+label+'</td>')+'</tr>').join('');
+   '<td colspan="'+(showWindow?5:4)+'">'+label+'</td>')+'</tr>').join('');
  const stage=event&&!hover?reportStages[state.industry].find(([, ,start,end])=>day>=start&&(!end||day<end)):null;
  const responseLink=stage?'<a class="peer-response-jump" href="#disclosures-'+e(stage[2])+'">看此阶段的公司回应</a>':'';
  const heading=hover?'<strong>'+e(day+(event?' · '+caption(event):''))+'</strong>':
   '<div class="policy-reaction-heading"><time datetime="'+e(day)+'">'+e(day)+'</time><strong>'+e(event?event.title:focusedCompany?focusedCompany.caption+' · 交易日行情':'交易日行情')+'</strong>'+responseLink+'</div>';
- const table = rows ? '<table><thead><tr><th scope="col">公司</th><th scope="col">收盘日期</th><th scope="col">前复权收盘价</th><th scope="col">当日涨跌</th>'+
+ const table = rows ? '<table><thead><tr><th scope="col">公司</th><th scope="col">收盘日期</th><th scope="col">走势（起点 100）</th><th scope="col">前复权收盘价</th><th scope="col">当日涨跌</th>'+
   (showWindow?'<th scope="col">随后5个交易日</th>':'')+'</tr></thead><tbody>'+rows+'</tbody></table>' : '<p>请选择要显示的公司。</p>';
  const readout=panel.querySelector(hover?'.peer-tooltip':'.peer-readout');
  const note=event?(policyTiming[day]?.[2]==='生效日期'?'按政策生效日期取各市场首个收盘。 ':policyTiming[day]?link(policyTiming[day][1],policyTiming[day][2]+' · 北京时间 '+policyTiming[day][0].slice(11,16))+'。 ':'公布时刻未核实。参考收盘仅用于对照。 '):'';
@@ -980,7 +984,7 @@ function showPeerQuote(panel, selection, hover=false) {
  });
  const xx = x(day);
  panel.querySelector('.peer-cursor').innerHTML = xx<peerLeft||xx>peerLeft+peerWidth?'':'<line x1="'+xx+'" x2="'+xx+'" y1="88" y2="265"/>'+
-  quotes.filter(([,row]) => row && x(row.day)>=peerLeft && x(row.day)<=peerLeft+peerWidth).map(([s,row]) => '<circle cx="'+x(row.day)+'" cy="'+y(row.close)+'" r="'+(s===focusedCompany?6:4)+'" stroke="'+s.color+'"/>').join('');
+  quotes.filter(([,row]) => row?.indexed!=null && x(row.day)>=peerLeft && x(row.day)<=peerLeft+peerWidth).map(([s,row]) => '<circle cx="'+x(row.day)+'" cy="'+y(row.indexed)+'" r="'+(s===focusedCompany?6:4)+'" stroke="'+s.color+'"/>').join('');
  peerChart.active = selection;
 }
 
@@ -1049,8 +1053,8 @@ function trackPeerPointer(event) {
  for(const company of series){
   if(day<company.listed)continue;
   const quote=peerQuotesAt(company,day,policyEvent).at(-1)?.[0];
-  if(!quote)continue;
-  const offset=Math.abs(y(quote.close)-point.y);
+  if(quote?.indexed==null)continue;
+  const offset=Math.abs(y(quote.indexed)-point.y);
   if(offset<distance){
    distance=offset;
    selection.companyId=company.company.id;
