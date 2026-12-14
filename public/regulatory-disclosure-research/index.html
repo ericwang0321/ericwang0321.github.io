@@ -25,6 +25,10 @@ dialog{border:1px solid #a4bdb0;border-radius:10px;padding:21px;max-height:85vh;
 .disclosure-preview{position:fixed;z-index:10000;box-sizing:border-box;width:min(900px,90vw);padding:8px 16px;background:white;border:1px solid #b5c7bc;border-radius:7px;box-shadow:0 4px 18px #173e302f;line-height:19px}
 .disclosure-preview a{display:block;text-align:right;font-size:12px;line-height:19px}
 .disclosure-preview img{display:block;max-width:100%;width:auto;height:auto;object-fit:contain;margin:0 auto 4px}
+.report-meta.source-company{color:#195891}
+.report-meta.source-legal{color:#754098}
+.report-meta.source-regulator{color:#a34b09}
+.report-meta.source-media{color:#596474}
 </style>
 <style>
 @media(max-width:720px){
@@ -912,10 +916,12 @@ function reportDisclosure(r){
   let url=k==='eq'?'https://equibles.com/stocks/gotu/calls/2021-q1#:~:text=cross-department%20compliance%20team':outcomeSources[k]||disclosureSources[k]||disclosureSources[id]||r.source_url;
   if(['DAO-107','YRD-04','RLX-02b','DAO-04','QFIN-07b'].includes(k))url=url.split('#')[0]+'#:~:text='+encodeURIComponent(originals[k].slice(0,50).trim());
   const source=quoteTitles[k]||reportSource(r);
+  const category=k==='RLX-11'||/法院|诉讼|律师|结案|和解|纽约案|新泽西案/.test(source)?'legal':
+   /监管|政策|政府|管理局/.test(source)?'regulator':/报道|研报|采访/.test(source)?'media':'company';
   const value=originals[k];
   if(!value)throw new Error('Missing quote '+k);
   const body=e(value).replace(quoteFocus,'<mark class="policy-keyword">$&</mark>');
-  return '<li><span class="report-meta">'+e(source)+'</span> <span class="source-words">“'+body+'”</span> '+link(url,isSecDocument(url)?'原文 · SEC':'原文').replace('<a ','<a data-disclosure-shot="'+e(k)+'" ')+'</li>';
+  return '<li><span class="report-meta source-'+category+'">'+e(source)+'</span> <span class="source-words">“'+body+'”</span> '+link(url,isSecDocument(url)?'原文 · SEC':'原文').replace('<a ','<a data-disclosure-shot="'+e(k)+'" ')+'</li>';
  }).join('');
 }
 function reportDisclosureDays(items){
