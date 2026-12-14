@@ -254,6 +254,8 @@ button.response-price:focus-visible{outline:2px solid #386e59;outline-offset:2px
 @media(max-width:850px){.impact-notes{grid-template-columns:1fr}.impact table,.impact tbody,.impact tr,.impact td,.impact th:first-child{display:block;width:100%}.impact thead{display:none}.impact td{border-top:0;padding:8px 12px}.impact tr{margin-bottom:12px}.impact td:before{content:attr(data-label);font-weight:bold;color:#286651;margin-right:10px}}
 .east-jump{font-size:13px;line-height:1.7;padding:9px 12px;border-left:3px solid #2b748e;background:#f2f7f9}.east-jump a{margin-left:6px}
 #disclosures-east-june:target{background:#f2f7f9}
+.response-price .five-label{border-left:1px solid #bad0c6;padding-left:8px;white-space:nowrap;color:#52685d}.five-return{font-variant-numeric:tabular-nums}
+@media(max-width:600px){.response-price .five-label{border:0;padding:0}.policy-layout .peer-readout th:last-child{white-space:normal;min-width:95px}}
 </style></head>
 <body>
 <a class="skip sr" href="#main">跳至正文</a>
@@ -835,6 +837,13 @@ function sessionChange(market,day,close,prior){
  if(listingDay(market,day))return priceChangeMarkup(market.actualCloses.get(day),offerPrices[market.symbol]);
  return priceChangeMarkup(close,prior,market.noTrades.has(day));
 }
+function fiveSessionChange(market,day,close,index){
+ const end=market.prices[index+5];
+ if(!end)return '<span class="five-return" title="后续行情不足五个交易日">—</span>';
+ const [date,price]=end;
+ const value=market.noTrades.has(day)||market.noTrades.has(date)?'无成交':priceChangeMarkup(price,close);
+ return '<span class="five-return" title="'+day+' 收盘至 '+date+' 收盘">'+value+'</span>';
+}
 function disclosurePrice(companyId,day,records){
  const market=policyPrices[companyId];
  if(!market)return '';
@@ -845,7 +854,7 @@ function disclosurePrice(companyId,day,records){
  const prior=market.prices[index-1]?.[1];
  const label=listingDay(market,date)?'上市首日收盘较发行价':(date===day?'当日':'下一交易日')+'收盘涨跌幅';
  return '<div class="response-quotes" data-response-price="'+e(day)+'"><button type="button" class="response-price" data-quote-company="'+e(companyId)+'" data-quote-day="'+date+'" title="'+date+'"><span>'+label+'</span>'+
-  sessionChange(market,date,close,prior)+'<span aria-hidden="true">↗</span></button></div>';
+  sessionChange(market,date,close,prior)+'<span class="five-label">随后 5 个交易日累计 '+fiveSessionChange(market,date,close,index)+'</span><span aria-hidden="true">↗</span></button></div>';
 }
 function reportDisclosure(r){
  const adverse=adversePolicyRecords.has(r.record_id);
@@ -923,7 +932,7 @@ function policyPriceComparison(name, companies, dates) {
  const days = [...new Set(allSeries.flatMap(s => s.prices.map(([day]) => day)))].filter(day=>day>=startDay).sort();
  series.forEach(s => {
   s.rows = new Map(s.prices.map(([day, close], j) => [day, {
-   day, close, indexed: peerIndexedClose(s,day,close),
+   day, close, quoteIndex:j, indexed: peerIndexedClose(s,day,close),
    prior: s.prices[j - 1]?.[1], later: s.prices[j + 5]?.[1]
   }]));
  });
@@ -1004,7 +1013,7 @@ function peerToolbarValues(series,row,phase){
  return '<span class="peer-hover-company"><i style="--peer-color:'+series.color+'"></i>'+e(series.caption)+'</span>'+
   (phase!==undefined?'':(row.indexed==null?'':'<span>走势 <b>'+priceNumber(row.indexed)+'</b></span>')+
   '<span>'+(noTrade?'沿用收盘':'实际收盘')+' <b>'+closeNumber(series.actualCloses.get(row.day))+' '+e(series.currency)+'</b></span>')+
-  '<span>'+(listingDay(series,row.day)?'首日较发行价 ':'当日 ')+sessionChange(series,row.day,row.close,row.prior)+'</span>';
+  '<span>'+(listingDay(series,row.day)?'首日较发行价 ':'当日 ')+sessionChange(series,row.day,row.close,row.prior)+'</span><span>随后 5 个交易日累计 '+fiveSessionChange(series,row.day,row.close,row.quoteIndex)+'</span>';
 }
 
 function showPeerQuote(panel, selection) {
@@ -1021,15 +1030,15 @@ function showPeerQuote(panel, selection) {
  const focusedCompany=focusedQuote?.[0];
 
  const rows = quotes.map(([s,row,label]) => '<tr'+(s===focusedCompany?' class="peer-quote-focused"':'')+'><th scope="row"><i style="--peer-color:'+s.color+'"></i>'+e(s.caption)+'</th>'+
-  (row ? '<td>'+row.day+(label?'<small class="actual-close">'+e(label)+'</small>':'')+'</td><td>'+sessionChange(s,row.day,row.close,row.prior)+'</td>' :
-   '<td colspan="2">'+label+'</td>')+'</tr>').join('');
+  (row ? '<td>'+row.day+(label?'<small class="actual-close">'+e(label)+'</small>':'')+'</td><td>'+sessionChange(s,row.day,row.close,row.prior)+'</td><td>'+fiveSessionChange(s,row.day,row.close,row.quoteIndex)+'</td>' :
+   '<td colspan="3">'+label+'</td>')+'</tr>').join('');
  const stage=event?reportStages[state.industry].find(([, ,start,end])=>day>=start&&(!end||day<end)):null;
  const responseLink=stage?'<a class="peer-response-jump" href="#disclosures-'+e(stage[2])+'">查看本阶段相关披露</a>':'';
  const heading='<div class="policy-reaction-heading"><time datetime="'+e(day)+'">'+e(day)+'</time><strong>'+e(event?event.title:focusedCompany?focusedCompany.caption+' · 交易日行情':'交易日行情')+'</strong>'+responseLink+'</div>';
- const table = rows ? '<table><thead><tr><th scope="col">公司</th><th scope="col">收盘日期</th><th scope="col">当日涨跌幅</th>'+
+ const table = rows ? '<table><thead><tr><th scope="col">公司</th><th scope="col">收盘日期</th><th scope="col">当日涨跌幅</th><th scope="col">随后 5 个交易日累计涨跌幅</th>'+
   '</tr></thead><tbody>'+rows+'</tbody></table>' : '<p>请选择要显示的公司。</p>';
  const readout=panel.querySelector('.peer-readout');
- readout.innerHTML=heading+table;
+ readout.innerHTML=heading+table+(rows?'<p class="peer-note">累计涨跌幅以表列收盘价为基准，计算至当地第 5 个交易日收盘。后续行情不足 5 个交易日时显示“—”。</p>':'');
  const slider = panel.querySelector('input[type="range"]');
  const next = days.findIndex(date => date >= day);
  slider.value = Math.max(0, next);
