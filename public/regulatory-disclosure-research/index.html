@@ -1020,7 +1020,8 @@ function policyPriceComparison(name, companies, dates) {
  const lower=0,upper=Math.min(400,Math.ceil(peak/step)*step);
  const gridValues=Array.from({length:upper/step+1},(_,i)=>i*step);
  const x = day => peerLeft + (dateValue(day) - start) / (end - start || 1) * peerWidth;
- const y = value => peerBottom - Math.min(value,upper) / upper * (peerBottom-91);
+ const plotTop=30;
+ const y = value => peerBottom - Math.min(value,upper) / upper * (peerBottom-plotTop);
  const milestones = dates;
  const caption = d => peerMilestones[name]?.[d.date] ?? d.title;
  peerChart = {series,days,visibleDays,x,y,milestones,caption,window,active:null};
@@ -1034,24 +1035,42 @@ function policyPriceComparison(name, companies, dates) {
   return '<text x="'+x(date)+'" y="410" text-anchor="'+(i===0?'start':i===4?'end':'middle')+'">'+date+'</text>';
  }).join('');
  const ticks=verticalTicks+horizontalTicks;
- const lanes = [0, 0, 0, 0];
+ const placed=[];
+ // Keep each marker on its real date and clear of nearby line segments.
+ const tracks=series.map(s=>visibleDays.filter(day=>s.rows.get(day)?.indexed!=null)
+  .map(day=>[x(day),y(s.rows.get(day).indexed)]));
  const marks = milestones.map((d, i) => {
   if (dateValue(d.date)<start || dateValue(d.date)>end) return '';
-  const xx = x(d.date), lane = lanes.findIndex(last => xx - last >= 23);
-  const row = lane < 0 ? lanes.indexOf(Math.min(...lanes)) : lane;
-  lanes[row] = xx;
-  const yy = 18 + row * 21;
+  const xx=x(d.date),blocked=[];
+  for(const points of tracks){
+   for(let n=1;n<points.length;n++){
+    const [a,b]=points[n-1],[c,f]=points[n];
+    if(a>xx+13)break;
+    if(c<xx-13)continue;
+    const at=t=>b+(f-b)*Math.min(1,Math.max(0,(t-a)/(c-a||1)));
+    const left=at(xx-13),right=at(xx+13);
+    blocked.push([Math.min(left,right)-13,Math.max(left,right)+13]);
+   }
+  }
+  let yy=plotTop+18,best=Infinity;
+  for(let pos=plotTop+18;pos<=peerBottom-12;pos+=2){
+   if(placed.some(([a,b])=>Math.hypot(a-xx,b-pos)<24))continue;
+   const score=pos+blocked.reduce((sum,[a,b])=>sum+(pos>=a&&pos<=b?500:0),0);
+   if(score<best){best=score;yy=pos}
+   if(best===pos)break;
+  }
+  placed.push([xx,yy]);
   const main=d.date===highlightedPolicy[name];
-  return '<g class="peer-marker'+(main?' peer-marker-key':'')+'" role="button" tabindex="0" data-peer-event="'+i+'" aria-label="'+e(d.date+' '+caption(d))+'"><title>'+e(d.date+' '+caption(d))+'</title><line x1="'+xx+'" x2="'+xx+'" y1="'+yy+'" y2="385"/><circle cx="'+xx+'" cy="'+yy+'" r="9"/><text x="'+xx+'" y="'+(yy+4)+'" text-anchor="middle">'+(i+1)+'</text></g>';
+  return '<g class="peer-marker'+(main?' peer-marker-key':'')+'" role="button" tabindex="0" data-peer-event="'+i+'" aria-label="'+e(d.date+' '+caption(d))+'"><title>'+e(d.date+' '+caption(d))+'</title><line x1="'+xx+'" x2="'+xx+'" y1="'+(yy+9)+'" y2="385"/><circle cx="'+xx+'" cy="'+yy+'" r="9"/><text x="'+xx+'" y="'+(yy+4)+'" text-anchor="middle">'+(i+1)+'</text></g>';
  }).join('');
- const paths = series.map(s => {
+ const paths = series.map((s,idx) => {
   const i = allSeries.findIndex(item => item.company.id === s.company.id);
-  const path = visibleDays.filter(day => s.rows.get(day)?.indexed!=null).map((day, j) => (j?'L':'M')+x(day).toFixed(2)+','+y(s.rows.get(day).indexed).toFixed(2)).join(' ');
+  const path = tracks[idx].map(([px,py],j)=>(j?'L':'M')+px.toFixed(2)+','+py.toFixed(2)).join(' ');
   const over=visibleDays.reduce((best,d)=>{
    const value=s.rows.get(d)?.indexed;
    return value>(best?.value??upper)?{day:d,value}:best;
   },null);
-  const cap=over?'<g class="above-limit" pointer-events="none" fill="'+s.color+'"><path d="M'+x(over.day)+' 82l-5 8h10Z"/><text x="'+(x(over.day)+(x(over.day)>825?-9:9))+'" text-anchor="'+(x(over.day)>825?'end':'start')+'" y="86" font-size="11" font-weight="600">'+e(s.caption)+' '+over.value.toFixed(2)+'</text></g>':'';
+  const cap=over?'<g class="above-limit" pointer-events="none" fill="'+s.color+'"><path d="M'+x(over.day)+' 21l-5 8h10Z"/><text x="'+(x(over.day)+(x(over.day)>825?-9:9))+'" text-anchor="'+(x(over.day)>825?'end':'start')+'" y="25" font-size="11" font-weight="600">'+e(s.caption)+' '+over.value.toFixed(2)+'</text></g>':'';
   return cap+'<path data-peer-line="'+s.company.id+'" fill="none" stroke="'+s.color+'" stroke-dasharray="'+(i>=4?'5 2':'none')+'" stroke-width="1.55" vector-effect="non-scaling-stroke" d="'+path+'"/>';
  }).join('');
  const eventKey=milestones.map((d,i)=>{
@@ -1077,7 +1096,7 @@ function peerQuotesAt(series,day,event){
 function drawPeerCursor(panel,day,quotes,companyId,hover=false){
  const {x,y}=peerChart;
  const xx=x(day);
- const line=xx<peerLeft||xx>peerLeft+peerWidth?'':'<line '+(hover?'class="peer-hover-line" ':'')+'x1="'+xx+'" x2="'+xx+'" y1="'+(hover?8:88)+'" y2="385"/>';
+ const line=xx<peerLeft||xx>peerLeft+peerWidth?'':'<line '+(hover?'class="peer-hover-line" ':'')+'x1="'+xx+'" x2="'+xx+'" y1="'+(hover?8:30)+'" y2="385"/>';
  const dots=quotes.filter(([,row])=>row?.indexed!=null&&x(row.day)>=peerLeft&&x(row.day)<=peerLeft+peerWidth).map(([series,row])=>
   '<circle cx="'+x(row.day)+'" cy="'+y(row.indexed)+'" r="'+(series.company.id===companyId?5:4)+'" stroke="'+series.color+'"/>').join('');
  panel.querySelector('.peer-cursor').innerHTML=line+dots;
