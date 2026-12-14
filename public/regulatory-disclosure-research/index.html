@@ -316,6 +316,97 @@ body:has(#touch-source[open]){overflow:hidden}
  .peer-chart{scroll-margin-top:96px}
  .report-stage{scroll-margin-top:96px}
 }
+</style><style>
+.mobile-step,.short-col{display:none}
+@media(min-width:701px) and (max-width:1024px){
+ .policy-chronology .peer-events{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 0}
+ .policy-chronology .policy-entry button{padding:9px 7px}
+ .policy-entry .policy-entry-meta{gap:4px;font-size:11px}
+ .policy-entry>a{right:8px}
+ .policy-entry .policy-entry-title{font-size:13px}
+ .report-companies th:first-child{width:100px}
+ .report-companies td{padding:14px}
+ .peer-legend label{font-size:13px}
+}
+@media(max-width:700px){
+ .top-inner{display:flex;flex-wrap:nowrap;justify-content:space-between;min-height:50px;padding:0 12px;gap:6px}
+ .brand{padding:0;font-size:13px;gap:6px;letter-spacing:0}
+ .brand i{width:20px;height:20px;font-size:14px}
+ .nav{flex-wrap:nowrap;gap:0;margin:0}
+ .nav a{display:flex;align-items:center;justify-content:center;font-size:14px;min-height:48px;padding:0 clamp(7px,2.3vw,14px)}
+ main{padding:12px clamp(8px,3vw,18px) 26px}
+ .policy-report .page-title{display:flex;gap:10px;align-items:center;margin:2px 0 12px}
+ .policy-report .page-title h1{margin:0;white-space:nowrap;font-size:clamp(21px,5.8vw,28px)}
+ .policy-report .page-title p{font-size:12px;line-height:1.5;margin:0}
+ .policy-layout{gap:12px}
+ .policy-layout .policy-chronology header{display:flex;align-items:center;padding:1px 10px 0 13px;justify-content:space-between;gap:0}
+ .policy-chronology header p{display:none}
+ .mobile-step{display:flex;align-items:center;font-size:12px;font-variant-numeric:tabular-nums;color:#43645c}
+ .mobile-step button{font:22px Arial;color:#24584d;background:transparent;border:0;width:40px;height:42px}
+ .mobile-step button:disabled{opacity:.3}
+ .policy-layout .policy-chronology .peer-events{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:0;padding:0 0 10px}
+ .policy-layout .policy-chronology .policy-entry{flex:0 0 100%;padding:0 9px;scroll-snap-align:start}
+ .policy-chronology .policy-entry:before{display:none}
+ .policy-chronology .policy-entry button{width:100%;background:#f5f8f6;padding:9px 10px;gap:5px}
+ .policy-chronology .policy-entry-key button{background:#fff2f1}
+ .policy-chronology .policy-entry .policy-entry-title{font-size:13px;line-height:1.5;text-align:left}
+ .policy-entry .policy-entry-meta,.policy-entry>a{background:transparent}
+ .policy-entry>a{min-height:38px;top:1px;right:19px}
+ .policy-layout h2,.report-stage header h2{font-size:clamp(16px,4.4vw,20px);line-height:1.45}
+ .policy-layout .peer-chart{position:relative;padding:12px 10px;scroll-margin-top:58px}
+ .peer-chart h2{margin:0;font-size:16px}
+ .policy-layout .chart-gestures{display:block;font-size:12px;line-height:1.5;margin:6px 0 9px}
+ .peer-chart .peer-actions{position:absolute;top:2px;right:6px;gap:0}
+ .peer-chart .peer-actions button{font-size:12px;color:#255749;background:none;border:0;padding:0 6px;min-height:42px}
+ .policy-layout .peer-controls{padding:0;background:transparent;margin:0 0 10px}
+ .peer-controls .peer-legend{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .peer-controls .peer-legend label{display:grid;grid-template-columns:15px 1fr;grid-template-rows:auto auto;column-gap:5px;row-gap:0;padding:5px 4px 5px 6px;line-height:1.25;white-space:normal;font-size:clamp(12px,3.3vw,14px);font-weight:600;border:1px solid #e0e5e2}
+ .peer-controls .peer-legend label:has(input:checked){background:#f5f9f6;border-color:#cbd9d1}
+ .peer-controls .peer-legend input{width:15px;height:15px;margin:0;grid-area:1/1}
+ .peer-controls .peer-legend i{grid-area:2/1;width:14px;justify-self:center}
+ .peer-controls .peer-legend small{grid-area:2/2;font-weight:400;font-size:11px;overflow-wrap:anywhere}
+ .peer-chart .peer-hover-bar{display:flex;align-items:baseline;gap:5px 10px;padding:8px 9px;border:0;border-radius:6px;background:#edf4f0}
+ .peer-hover-bar .peer-hover-values{display:contents}
+ .peer-hover-bar time,.peer-hover-company{font-size:13px;font-weight:700}
+ .peer-hover-company{margin-right:auto}
+ .peer-hover-bar .peer-hover-values>span:nth-last-child(2){flex-basis:auto}
+ .peer-hover-bar .peer-hover-values>span:last-child{margin-left:0;grid-column:auto}
+ .peer-chart .peer-hover-bar{display:grid;grid-template-columns:1fr auto}
+ .peer-hover-bar .peer-hover-values>span:nth-child(odd){text-align:right;margin-right:0;justify-self:end}
+ .peer-chart .peer-hover-bar:has(.peer-hover-values>span:nth-child(5)){font-size:11px}
+ .peer-hover-bar .peer-hover-values>span:last-child{white-space:normal}
+ .policy-layout .peer-readout{padding:10px 6px}
+ .long-col{display:none}.short-col{display:inline}
+ .peer-readout :is(th,td){padding:6px 3px;font-size:clamp(12px,3.3vw,14px);font-variant-numeric:tabular-nums}
+ .peer-readout tr>:nth-last-child(-n+2):not([colspan]){text-align:right}
+ .peer-readout td[colspan]{white-space:normal}
+ .peer-readout .actual-close{font-size:11px}
+ .peer-readout .policy-reaction-heading{font-size:14px;padding:0 3px}
+ .report-stages .response-market-note,.report-stage header p,.peer-note{font-size:12px;line-height:1.65}
+ .report-stage{scroll-margin-top:58px}
+ .report-companies,.report-companies tbody,.report-companies tbody tr,.report-companies tbody td,.report-companies tbody th:first-child{display:block;width:100%;box-sizing:border-box}
+ .report-companies thead{display:none}
+ .report-companies tbody th:first-child{padding:13px 13px 4px;background:white;border:0;color:#123f36;font-size:16px}
+ .report-companies tbody td{padding:4px 13px 14px;border:0}
+ .report-companies tbody tr+tr{border-top:1px solid #dae4df}
+ .report-companies .report-missing{font-size:13px}
+ .response-day-heading{gap:3px 8px;align-items:center}
+ .response-day-heading time{font-size:13px;font-weight:650}
+ .response-quotes{width:100%}
+ .response-quotes button.response-price{width:100%;display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:4px;min-height:38px;border:none;padding:6px 8px}
+ .five-label{text-align:right}.response-quotes .five-label{margin-right:4px}
+ .response-day-records .report-meta{display:block;margin:9px 0 3px;font-size:13px}
+ .report-companies .source-words{font-size:clamp(15px,3.8vw,17px);line-height:1.65}
+ .report-companies .response-day-records a{font-size:13px;min-height:32px;padding:0 4px}
+ .report-companies .response-day+.response-day{margin-top:12px;padding-top:14px}
+}
+@media(max-width:370px){
+ .brand i{display:none}
+ .peer-controls .peer-legend{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .peer-chart h2{font-size:14px}
+ .policy-report .page-title p{font-size:11px}.response-quotes button.response-price{font-size:11px;padding:6px 3px}
+ .peer-readout :is(th,td){padding-inline:1px;font-size:11px}
+}
 </style></head>
 <body>
 <dialog id="touch-source" aria-label="原文截图"><div class="shot-nav"><strong>原文截图</strong><button type="button">放大</button><a target="_blank" rel="noopener">打开来源 ↗</a><button type="button">关闭</button></div><a class="shot-body" target="_blank" rel="noopener"></a></dialog>
@@ -975,8 +1066,8 @@ function disclosurePrice(companyId,day,records){
  const [date,close]=market.prices[index];
  const prior=market.prices[index-1]?.[1];
  const label=listingDay(market,date)?'上市首日收盘较发行价':(date===day?'当日':'下一交易日')+'收盘涨跌幅';
- return '<div class="response-quotes" data-response-price="'+e(day)+'"><button type="button" class="response-price" data-quote-company="'+e(companyId)+'" data-quote-day="'+date+'" title="'+date+'"><span>'+label+'</span>'+
-  sessionChange(market,date,close,prior)+'<span class="five-label">随后 5 个交易日累计 '+fiveSessionChange(market,date,close,index)+'</span><span aria-hidden="true">↗</span></button></div>';
+ return '<div class="response-quotes" data-response-price="'+e(day)+'"><button type="button" class="response-price" data-quote-company="'+e(companyId)+'" data-quote-day="'+date+'" title="'+date+'"><span><span class="long-col">'+label+'</span><span class="short-col">'+label.replace('收盘涨跌幅','收盘')+'</span></span>'+
+  sessionChange(market,date,close,prior)+'<span class="five-label"><span class="long-col">随后 5 个交易日累计</span><span class="short-col">后5日累计</span> '+fiveSessionChange(market,date,close,index)+'</span><span aria-hidden="true">↗</span></button></div>';
 }
 const quoteTitles={
  ed:'纽约案 · 年报',gd:'法院裁定',gt:'法院文件',pen:'北京市市场监管局',rl:'原告律师事务所',rlx:'年报',qf:'原告律师事务所',claim:'诉讼报道',
@@ -1068,7 +1159,7 @@ window.addEventListener('resize',()=>{
  if(innerWidth===lastWidth)return;
  lastWidth=innerWidth;
  const panel=$('policy-prices');
- if(panel&&peerChart)updatePeerSelection(panel);
+ if(panel&&peerChart){updatePeerSelection(panel);if(innerWidth<=700)alignPolicy(peerChart.active?.eventIndex??0)}
 });
 const dayString = time => new Date(time).toISOString().slice(0, 10);
 const peerIndexedClose=(series,day,close)=>series.baseDay&&day>=series.baseDay?100*(close/series.baseClose):null;
@@ -1092,7 +1183,7 @@ function policyPriceComparison(name, companies, dates) {
  peerSelection.set(name, selected);
  const series = allSeries.filter(s => selected.has(s.company.id));
  const legend = allSeries.map(s => '<label><input type="checkbox" data-peer-company="'+s.company.id+'"'+(selected.has(s.company.id)?' checked':'')+'><i style="--peer-color:'+s.color+'"></i>'+e(s.caption)+' <small>'+e(s.symbol+(s.baseDay!==startDay&&s.baseDay?' · '+s.baseDay+' 起':''))+'</small></label>').join('');
- const header='<section class="report-calendar peer-chart" id="policy-prices"><h2 tabindex="-1">政策节点与股价走势（基期 = 100）</h2><p class="chart-gestures">勾选公司同步筛选股价和下方披露。'+(touchUI.matches?'轻点曲线查看行情，双指缩放，单指横拖平移，双击复位。':'点击曲线查看行情，滚轮缩放，拖动平移，双击恢复初始视图。')+'</p>'+
+ const header='<section class="report-calendar peer-chart" id="policy-prices"><h2 tabindex="-1"><span class="long-col">政策节点与股价走势（基期 = 100）</span><span class="short-col">股价走势 · 基期 100</span></h2><p class="chart-gestures">勾选公司可筛选股价和披露。'+(touchUI.matches?'轻点曲线查看行情，双指缩放，单指横拖平移，双击复位。':'点击曲线查看行情，滚轮缩放，拖动平移，双击恢复初始视图。')+'</p>'+
   '<div class="peer-controls"><div class="peer-legend" role="group" aria-label="选择公司">'+legend+'</div><div class="peer-actions"><button type="button" data-peer-all>全选</button><button type="button" data-peer-clear>清空</button></div></div>';
  const days = [...new Set(allSeries.flatMap(s => s.prices.map(([day]) => day)))].filter(day=>day>=startDay).sort();
  series.forEach(s => {
@@ -1169,7 +1260,7 @@ function policyPriceComparison(name, companies, dates) {
   const main=d.date===highlightedPolicy[name];
   return '<li class="policy-entry'+(main?' policy-entry-key':'')+'"><button type="button" data-peer-event="'+i+'" aria-pressed="false"><span class="policy-entry-meta"><b>'+(i+1)+'</b><time datetime="'+e(d.date)+'">'+e(d.date)+'</time><span>'+e(d.kind)+'</span></span><span class="policy-entry-title">'+e(d.title)+'</span></button>'+link(d.source_url,sourceLabel)+'</li>';
  }).join('');
- return '<div class="policy-layout"><section class="policy-chronology" aria-label="政策时间线"><header><h2>政策时间线</h2><p>选择政策节点可查看各公司同期股价表现。</p></header><ol class="peer-events">'+eventKey+'</ol></section>'+header+
+ return '<div class="policy-layout"><section class="policy-chronology" aria-label="政策时间线"><header><h2>政策时间线</h2><p>选择政策节点可查看各公司同期股价表现。</p><div class="mobile-step"><button type="button" aria-label="上一项政策" data-step="-1">‹</button><span aria-live="polite"></span><button type="button" aria-label="下一项政策" data-step="1">›</button></div></header><ol class="peer-events">'+eventKey+'</ol></section>'+header+
  '<div class="peer-hover-bar" role="group" aria-label="图表日期和行情"><time></time><div class="peer-hover-values"></div></div><div class="peer-frame"><div class="peer-plot" tabindex="0" role="region" aria-label="股价走势图"><svg viewBox="0 0 '+canvasWidth+' 422" role="group" aria-label="'+e(name)+'各公司股价走势，起点 100"><rect x="'+peerLeft+'" y="8" width="'+peerWidth+'" height="379" fill="transparent"/><g class="peer-grid">'+ticks+'</g>'+paths+marks+'<g class="peer-cursor" aria-hidden="true"></g></svg></div></div>'+
  '<label class="price-scrubber peer-day-control">选择交易日<input id="peer-day-slider" type="range" min="0" max="'+(days.length-1)+'" value="0"></label>'+
  '<p class="peer-note">基准日为 '+e(startDay)+'。各股以基准日或其后首个有成交的交易日的前复权收盘价为 100，纵轴采用线性刻度。复权调整涵盖拆股、合股、美国存托股（ADS）比例变更及税前现金分红。</p>'+
@@ -1226,7 +1317,7 @@ function showPeerQuote(panel, selection) {
  const stage=event?reportStages[state.industry].find(([, ,start,end])=>day>=start&&(!end||day<end)):null;
  const responseLink=stage?'<a class="peer-response-jump" href="#disclosures-'+e(stage[2])+'">查看本阶段相关披露</a>':'';
  const heading='<div class="policy-reaction-heading"><time datetime="'+e(day)+'">'+e(day)+'</time><strong>'+e(event?event.title:focusedCompany?focusedCompany.caption+' · 交易日行情':'交易日行情')+'</strong>'+responseLink+'</div>';
- const table = rows ? '<table><thead><tr><th scope="col">公司</th><th scope="col" class="ticker-column">股票代码</th><th scope="col">收盘日期</th><th scope="col">当日涨跌幅</th><th scope="col">随后 5 个交易日累计涨跌幅</th>'+
+ const table = rows ? '<table><thead><tr><th scope="col">公司</th><th scope="col" class="ticker-column">股票代码</th><th scope="col">收盘日期</th><th scope="col">当日<span class="long-col">涨跌幅</span></th><th scope="col"><span class="long-col">随后 5 个交易日累计涨跌幅</span><span class="short-col">后5日累计</span></th>'+
   '</tr></thead><tbody>'+rows+'</tbody></table>' : '<p>请选择要显示的公司。</p>';
  const readout=panel.querySelector('.peer-readout');
  readout.innerHTML=heading+table+(rows?'<p class="peer-note">累计涨跌幅以表列收盘价为基准，计算至当地第 5 个交易日收盘。后续行情不足 5 个交易日时显示“—”。</p>':'');
@@ -1238,6 +1329,7 @@ function showPeerQuote(panel, selection) {
   const active = Number(el.dataset.peerEvent) === selection.eventIndex;
   el.setAttribute('aria-pressed', String(active));
  });
+ if(event&&innerWidth<=700)alignPolicy(selection.eventIndex);
  const toolbarCompany=focusedCompany??quotes.find(([,row])=>row)?.[0];
  const toolbarQuote=quotes.findLast(([series,row])=>series===toolbarCompany&&row);
  showPeerToolbar(panel,toolbarQuote?.[1].day??day,selection.picked&&toolbarQuote?toolbarQuote.slice(0,2):toolbarQuote);
@@ -1411,6 +1503,37 @@ document.addEventListener('input', event => {
   showPeerQuote(event.target.closest('.peer-chart'), {day});
  }
 });
+function alignPolicy(index){
+ const list=document.querySelector('.policy-chronology .peer-events');
+ if(!list||innerWidth>700)return;
+ list.scrollLeft=index*list.clientWidth;
+ const controls=list.previousElementSibling.querySelector('.mobile-step');
+ controls.querySelector('span').textContent=(index+1)+' / '+list.children.length;
+ controls.firstElementChild.disabled=index===0;
+ controls.lastElementChild.disabled=index===list.children.length-1;
+}
+document.addEventListener('click',ev=>{
+ const step=ev.target.closest('[data-step]');
+ if(!step)return;
+ ev.stopImmediatePropagation();
+ const list=step.closest('.policy-chronology').querySelector('.peer-events');
+ const i=Math.round(list.scrollLeft/list.clientWidth)+Number(step.dataset.step);
+ const btn=list.children[i]?.querySelector('button');
+ if(btn)selectPeerEvent(btn);
+},true);
+let swipeTimer;
+document.addEventListener('scroll',ev=>{
+ const list=ev.target;
+ if(innerWidth>700||!list.matches?.('.policy-chronology .peer-events'))return;
+ clearTimeout(swipeTimer);
+ swipeTimer=setTimeout(()=>{
+  if(!list.isConnected)return;
+  const i=Math.round(list.scrollLeft/list.clientWidth);
+  if(Math.abs(list.scrollLeft-i*list.clientWidth)>2)return;
+  const btn=list.children[i]?.querySelector('button');
+  if(btn&&btn.getAttribute('aria-pressed')!=='true')selectPeerEvent(btn);
+ },130);
+},true);
 function selectPeerEvent(target) {
  const selection={eventIndex:Number(target.dataset.peerEvent),...(peerChart.active?.picked?{picked:true,companyId:peerChart.active.companyId}:{})};
  pickedPolicies.set(peerContext.name,selection);
