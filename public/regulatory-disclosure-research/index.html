@@ -23,7 +23,7 @@ dialog{border:1px solid #a4bdb0;border-radius:10px;padding:21px;max-height:85vh;
 .disclosure-preview{position:fixed;z-index:10000;box-sizing:border-box;width:min(900px,90vw);padding:8px 16px;background:white;border:1px solid #b5c7bc;border-radius:7px;box-shadow:0 4px 18px #173e302f;line-height:19px}
 .disclosure-preview a{display:block;text-align:right;font-size:12px;line-height:19px}
 .disclosure-preview img{display:block;max-width:100%;width:auto;height:auto;object-fit:contain;margin:0 auto 4px}
-.response-day-records .impact-links{display:inline-flex;margin:0 0 0 4px}</style>
+.response-day-records .impact-links{display:inline-flex;margin:0 0 0 4px}.report-stages [hidden]{display:none!important}</style>
 <style>
 @media(max-width:720px){
  .top-inner{padding:8px 12px 0}.nav a{min-height:40px; font-size:.84rem;padding:5px 8px}
@@ -961,7 +961,7 @@ function policyPriceComparison(name, companies, dates) {
  peerSelection.set(name, selected);
  const series = allSeries.filter(s => selected.has(s.company.id));
  const legend = allSeries.map(s => '<label><input type="checkbox" data-peer-company="'+s.company.id+'"'+(selected.has(s.company.id)?' checked':'')+'><i style="--peer-color:'+s.color+'"></i>'+e(s.caption)+' <small>'+e(s.symbol+(s.baseDay!==startDay&&s.baseDay?' · '+s.baseDay+' 起':''))+'</small></label>').join('');
- const header='<section class="report-calendar peer-chart" id="policy-prices"><h2 tabindex="-1">政策节点与股价走势（基期 = 100）</h2><p class="chart-gestures">单击选定日期，滚动滚轮缩放，拖动平移，双击恢复初始视图。</p>'+
+ const header='<section class="report-calendar peer-chart" id="policy-prices"><h2 tabindex="-1">政策节点与股价走势（基期 = 100）</h2><p class="chart-gestures">勾选公司同步筛选股价和下方披露。点击曲线查看行情，滚轮缩放，拖动平移，双击恢复初始视图。</p>'+
   '<div class="peer-controls"><div class="peer-legend" role="group" aria-label="选择公司">'+legend+'</div><div class="peer-actions"><button type="button" data-peer-all>全选</button><button type="button" data-peer-clear>清空</button></div></div>';
  const days = [...new Set(allSeries.flatMap(s => s.prices.map(([day]) => day)))].filter(day=>day>=startDay).sort();
  series.forEach(s => {
@@ -1095,12 +1095,32 @@ function defaultPeerSelection(){
  const eventIndex=peerChart.milestones.findIndex(d=>d.date===highlightedPolicy[peerContext.name]);
  return pickedPolicies.get(peerContext.name)??{eventIndex,day:peerChart.days[0]};
 }
+function syncDisclosureCompanies(){
+ const section=document.querySelector('.report-stages');
+ if(!section)return;
+ const selected=peerSelection.get(peerContext.name);
+ const omitted=peerContext.companies.filter(c=>!selected.has(c.id)).map(c=>c.name.split(' ')[0]);
+ section.querySelectorAll('[data-disclosure-company]').forEach(row=>{
+  row.hidden=!selected.has(row.dataset.disclosureCompany);
+ });
+ section.querySelectorAll('.report-stage').forEach(stage=>{
+  stage.hidden=!selected.size;
+  const lead=stage.querySelector('header p');
+  lead.dataset.full??=lead.textContent;
+  lead.textContent=lead.dataset.full.split(/(?<=。)/).filter(sentence=>!omitted.some(name=>sentence.includes(name))).join('');
+  lead.hidden=!lead.textContent;
+ });
+ const note=section.querySelector('.response-market-note');
+ note.dataset.full??=note.textContent;
+ note.textContent=selected.size?note.dataset.full:'请在上方勾选公司，查看相关披露。';
+}
 function updatePeerSelection(panel, focus) {
  const active=peerChart.active;
  const template=document.createElement('template');
  template.innerHTML=policyPriceComparison(peerContext.name,peerContext.companies,peerContext.dates);
  const next=template.content.querySelector('.peer-chart');
  panel.replaceWith(next);
+ syncDisclosureCompanies();
  showPeerQuote(next,active??defaultPeerSelection());
  if(focus)next.querySelector(focus)?.focus({preventScroll:true});
  return next;
@@ -1462,7 +1482,7 @@ function policyReport(){
  const sections=reportStages[name].map(([date,title,start,end,lead])=>{
   const rows=companies.map(c=>{
    const items=stageRows.filter(r=>r.company_id===c.id&&r.disclosure_date>=start&&(!end||r.disclosure_date<end)).sort((a,b)=>a.disclosure_date.localeCompare(b.disclosure_date));
-   return '<tr><th scope="row">'+e(c.name.split(' ')[0])+'</th><td>'+phaseCompanyDisclosure(c,items,end,start)+'</td></tr>';
+   return '<tr data-disclosure-company="'+e(c.id)+'"><th scope="row">'+e(c.name.split(' ')[0])+'</th><td>'+phaseCompanyDisclosure(c,items,end,start)+'</td></tr>';
   }).join('');
   return '<section class="report-stage'+(date===highlightedPolicy[name]?' report-stage-key':'')+'" id="disclosures-'+e(start)+'"><header>'+(date?'<time datetime="'+e(date)+'">'+e(date)+'</time>':'')+'<h2>'+e(title)+'</h2><p>'+e(lead)+'</p><small class="report-meta">披露期间：'+e(start)+' 至 '+e(end?dayString(dateValue(end)-chartDay):policyPriceRanges[name][1])+'</small></header><table class="report-companies"><thead><tr><th scope="col">公司</th><th scope="col">相关披露</th></tr></thead><tbody>'+rows+'</tbody></table></section>';
  }).join('');
@@ -1475,7 +1495,7 @@ function render(){
  $('views').innerHTML=renderers[state.screen]();
  if(state.screen==='companies')selectPricePoint(0);
  const peerPanel=$('policy-prices');
- if(peerPanel&&peerChart)showPeerQuote(peerPanel,defaultPeerSelection());
+ if(peerPanel&&peerChart){syncDisclosureCompanies();showPeerQuote(peerPanel,defaultPeerSelection());}
 }
 function fromHash(){
  const [a,b,view]=location.hash.slice(1).split('/');
