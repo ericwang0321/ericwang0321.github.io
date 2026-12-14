@@ -19,6 +19,7 @@ dialog{border:1px solid #a4bdb0;border-radius:10px;padding:21px;max-height:85vh;
 @media(max-width:720px){.top-inner{display:block;padding:12px 15px 0}.brand{padding:2px 0 7px}.nav{margin:0 -5px;flex-wrap:wrap;gap:0}.nav a{padding:7px 8px;font-size:12px}main{padding:14px 12px 25px}.hero,.columns,.company-layout,.story{grid-template-columns:1fr}.hero-track{border-top:1px solid #ffffff18;border-left:none}.hero-text,.hero-track{padding:24px 20px}.story article+article{border-left:none;border-top:1px solid var(--line)}.company-list{display:flex;overflow:auto;gap:5px;position:relative}.company-list h3{display:none}.company-list button{white-space:nowrap}.timeline li{grid-template-columns:100px 1fr;gap:8px}.event summary{grid-template-columns:88px 1fr auto}.bottom{display:block}.section-heading h2{font-size:21px}.scroller table:not(.summary-table){min-width:590px}}
 @media print{@page{size:A4 landscape;margin:12mm}.topbar,.filter,.actions,dialog,.skip,.seg,button.copy,.bottom{display:none!important}main{padding:0}.hero{min-height:auto;background:#fff;color:#000;border:1px solid #ddd}.hero p,.hero .eyebrow,.hero-track a,.hero-track time,.hero-track .eyebrow{color:#234437}.hero-track{background:#fff}.hero-text,.hero-track{padding:15px}table{font-size:9pt}.scroller{overflow:visible}.record,.well,.story article{break-inside:avoid}th,td{padding:5px}*{print-color-adjust:exact}}
 .peer-grid .peer-base-line{stroke:#587668;stroke-dasharray:5 4}
+ 
 </style>
 <style>
 @media(max-width:720px){
@@ -166,7 +167,7 @@ table.grouped-matrix td:first-child{position:static;min-width:98px;background:in
 @media(pointer:coarse){.peer-day-control{position:static;width:auto;height:auto;overflow:visible;clip-path:none}.chart-gestures{display:none}}
 </style>
 <style>
-.policy-layout{overflow-anchor:none;display:grid;grid-template-columns:minmax(265px,29%) minmax(0,1fr);gap:20px;align-items:start}
+.policy-layout{overflow-anchor:none;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
 .policy-chronology{background:#fff;border:1px solid #dae3db;border-radius:10px;overflow:hidden}
 .policy-chronology header{padding:16px 15px 10px;border-bottom:1px solid #e4ebe5}
 .policy-chronology h2,.policy-layout .peer-chart h2{margin:0;font-size:19px}
@@ -221,7 +222,23 @@ button.response-price:focus-visible{outline:2px solid #386e59;outline-offset:2px
 
 
 </style>
-</head>
+<style>.policy-chronology header{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 16px;padding:12px 16px;border:0}
+.policy-chronology .peer-events{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));max-height:none;overflow:visible;gap:12px 0;padding:0 8px 14px}
+.policy-chronology .policy-entry{position:relative;display:flex;padding:0 4px;border:0;min-width:0}
+.policy-chronology .policy-entry:before{content:"";position:absolute;top:18px;left:0;right:0;height:1px;background:#cbdacf;pointer-events:none}
+.policy-chronology .policy-entry button{border:0;box-shadow:inset 0 0 0 1px transparent;border-radius:7px;padding:8px 10px 10px;align-self:stretch;display:flex;flex-direction:column;gap:5px}
+.policy-entry .policy-entry-meta{position:relative;gap:6px;flex-wrap:nowrap;white-space:nowrap;background:white;padding-right:6px;margin:0;font-size:12px}
+.policy-entry-meta time{font-weight:650;font-variant-numeric:tabular-nums}
+.policy-entry-meta b{display:grid;place-items:center;border-radius:50%;width:21px;height:21px}
+.policy-entry .policy-entry-title{line-height:1.5}
+.policy-entry>a{position:absolute;top:9px;right:13px;background:white;padding-left:5px}
+.policy-chronology .policy-entry button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #729b85}
+.policy-chronology .policy-entry-key button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #bd686e}
+.policy-entry button:hover .policy-entry-meta,.policy-entry button[aria-pressed=true] .policy-entry-meta{background:inherit}
+.policy-entry:has(button[aria-pressed=true]):before,.policy-entry:hover:before{display:none}
+.policy-entry:has(button[aria-pressed=true])>a,.policy-entry:hover>a{background:transparent}
+@media(max-width:640px){.policy-chronology .peer-events{display:flex;overflow-x:auto;overscroll-behavior:auto;scroll-snap-type:x proximity}.policy-chronology .policy-entry{flex:0 0 275px;scroll-snap-align:start}.policy-layout .peer-plot svg{min-width:630px}}
+</style></head>
 <body>
 <a class="skip sr" href="#main">跳至正文</a>
 <header class="topbar"><div class="top-inner"><a class="brand" href="#overview"><i aria-hidden="true">◇</i> 监管与企业披露</a><nav class="nav" id="nav" aria-label="报告导航"></nav></div></header>
@@ -870,7 +887,7 @@ const policyPriceRanges={
 const peerColors=['#12685c','#a13049','#2054a5','#8b570c','#633698','#2b748e','#49546a'];
 const peerSelection = new Map();
 let peerChart, peerContext;
-const peerLeft = 68, peerWidth = 878, peerBottom = 265;
+const peerLeft = 68, peerWidth = 878, peerBottom = 385;
 const dayString = time => new Date(time).toISOString().slice(0, 10);
 const peerIndexedClose=(series,day,close)=>series.baseDay&&day>=series.baseDay?100*(close/series.baseClose):null;
 
@@ -906,7 +923,7 @@ function policyPriceComparison(name, companies, dates) {
  const lower = gridValues.findLast(value => value <= Math.min(...values)) ?? Math.min(...values);
  const upper = gridValues.find(value => value >= Math.max(...values)) ?? Math.max(...values);
  const x = day => peerLeft + (dateValue(day) - start) / (end - start || 1) * peerWidth;
- const y = value => peerBottom - Math.log(value/lower) / Math.log(upper/lower || 2) * 174;
+ const y = value => peerBottom - Math.log(value/lower) / Math.log(upper/lower || 2) * (peerBottom-91);
  const milestones = dates;
  const caption = d => peerMilestones[name]?.[d.date] ?? d.title;
  peerChart = {series,days,visibleDays,x,y,milestones,caption,window,active:null};
@@ -917,7 +934,7 @@ function policyPriceComparison(name, companies, dates) {
  }).join('');
  const horizontalTicks=Array.from({length:5},(_,i)=>{
   const date=dayString(start+(end-start)*i/4);
-  return '<text x="'+x(date)+'" y="290" text-anchor="'+(i===0?'start':i===4?'end':'middle')+'">'+date+'</text>';
+  return '<text x="'+x(date)+'" y="410" text-anchor="'+(i===0?'start':i===4?'end':'middle')+'">'+date+'</text>';
  }).join('');
  const ticks=verticalTicks+horizontalTicks;
  const lanes = [0, 0, 0, 0];
@@ -928,7 +945,7 @@ function policyPriceComparison(name, companies, dates) {
   lanes[row] = xx;
   const yy = 18 + row * 21;
   const main=d.date===highlightedPolicy[name];
-  return '<g class="peer-marker'+(main?' peer-marker-key':'')+'" role="button" tabindex="0" data-peer-event="'+i+'" aria-label="'+e(d.date+' '+caption(d))+'"><title>'+e(d.date+' '+caption(d))+'</title><line x1="'+xx+'" x2="'+xx+'" y1="'+yy+'" y2="265"/><circle cx="'+xx+'" cy="'+yy+'" r="9"/><text x="'+xx+'" y="'+(yy+4)+'" text-anchor="middle">'+(i+1)+'</text></g>';
+  return '<g class="peer-marker'+(main?' peer-marker-key':'')+'" role="button" tabindex="0" data-peer-event="'+i+'" aria-label="'+e(d.date+' '+caption(d))+'"><title>'+e(d.date+' '+caption(d))+'</title><line x1="'+xx+'" x2="'+xx+'" y1="'+yy+'" y2="385"/><circle cx="'+xx+'" cy="'+yy+'" r="9"/><text x="'+xx+'" y="'+(yy+4)+'" text-anchor="middle">'+(i+1)+'</text></g>';
  }).join('');
  const paths = series.map(s => {
   const i = allSeries.findIndex(item => item.company.id === s.company.id);
@@ -941,7 +958,7 @@ function policyPriceComparison(name, companies, dates) {
   return '<li class="policy-entry'+(main?' policy-entry-key':'')+'"><button type="button" data-peer-event="'+i+'" aria-pressed="false"><span class="policy-entry-meta"><b>'+(i+1)+'</b><time datetime="'+e(d.date)+'">'+e(d.date)+'</time><span>'+e(d.kind)+'</span></span><span class="policy-entry-title">'+e(d.title)+'</span></button>'+link(d.source_url,sourceLabel)+'</li>';
  }).join('');
  return '<div class="policy-layout"><section class="policy-chronology" aria-label="政策时间线"><header><h2>政策时间线</h2><p>按日期排列。选择一项查看各公司股价。</p></header><ol class="peer-events">'+eventKey+'</ol></section>'+header+
- '<div class="peer-hover-bar" role="group" aria-label="图表日期和行情"><time></time><div class="peer-hover-values"></div></div><div class="peer-frame"><div class="peer-plot" tabindex="0" role="region" aria-label="股价走势图"><svg viewBox="0 0 970 302" role="group" aria-label="'+e(name)+'各公司股价走势，起点 100"><rect x="68" y="8" width="878" height="259" fill="transparent"/><g class="peer-grid">'+ticks+'</g>'+paths+marks+'<g class="peer-cursor" aria-hidden="true"></g></svg></div></div>'+
+ '<div class="peer-hover-bar" role="group" aria-label="图表日期和行情"><time></time><div class="peer-hover-values"></div></div><div class="peer-frame"><div class="peer-plot" tabindex="0" role="region" aria-label="股价走势图"><svg viewBox="0 0 970 422" role="group" aria-label="'+e(name)+'各公司股价走势，起点 100"><rect x="68" y="8" width="878" height="379" fill="transparent"/><g class="peer-grid">'+ticks+'</g>'+paths+marks+'<g class="peer-cursor" aria-hidden="true"></g></svg></div></div>'+
  '<label class="price-scrubber peer-day-control">选择交易日<input id="peer-day-slider" type="range" min="0" max="'+(days.length-1)+'" value="0"></label>'+
  '<p class="peer-note">各股从 '+e(startDay)+' 起，以首个有成交的交易日收盘设为 100。120 表示较起点上涨 20%。曲线用前复权价计算，计入拆并股、ADS 比例变更及税前现金分红。图用对数刻度。行情来源 '+allSeries.map(s=>link('https://finance.yahoo.com/quote/'+encodeURIComponent(s.symbol)+'/history/',s.symbol)).join(' · ')+'。异常行情用腾讯财经及其他历史行情复核。</p>'+
  '<div class="peer-readout"></div></section></div>';
@@ -957,7 +974,7 @@ function peerQuotesAt(series,day,event){
 function drawPeerCursor(panel,day,quotes,companyId,hover=false){
  const {x,y}=peerChart;
  const xx=x(day);
- const line=xx<peerLeft||xx>peerLeft+peerWidth?'':'<line '+(hover?'class="peer-hover-line" ':'')+'x1="'+xx+'" x2="'+xx+'" y1="'+(hover?8:88)+'" y2="265"/>';
+ const line=xx<peerLeft||xx>peerLeft+peerWidth?'':'<line '+(hover?'class="peer-hover-line" ':'')+'x1="'+xx+'" x2="'+xx+'" y1="'+(hover?8:88)+'" y2="385"/>';
  const dots=quotes.filter(([,row])=>row?.indexed!=null&&x(row.day)>=peerLeft&&x(row.day)<=peerLeft+peerWidth).map(([series,row])=>
   '<circle cx="'+x(row.day)+'" cy="'+y(row.indexed)+'" r="'+(series.company.id===companyId?5:4)+'" stroke="'+series.color+'"/>').join('');
  panel.querySelector('.peer-cursor').innerHTML=line+dots;
@@ -1074,7 +1091,7 @@ function trackPeerPointer(event,pin=false) {
  const point=new DOMPoint(event.clientX,event.clientY).matrixTransform(svg.getScreenCTM().inverse());
  const marker=event.target.closest('[data-peer-event]');
  const {visibleDays,milestones,series,x,y}=peerChart;
- if(point.x<peerLeft||point.x>peerLeft+peerWidth||point.y<8||point.y>267||(!marker&&!visibleDays.length)){
+ if(point.x<peerLeft||point.x>peerLeft+peerWidth||point.y<8||point.y>peerBottom+2||(!marker&&!visibleDays.length)){
   restorePeerToolbar(panel);
   return;
  }
@@ -1299,7 +1316,7 @@ function policyReport(){
    const items=stageRows.filter(r=>r.company_id===c.id&&r.disclosure_date>=start&&(!end||r.disclosure_date<end)).sort((a,b)=>a.disclosure_date.localeCompare(b.disclosure_date));
    return '<tr><th scope="row">'+e(c.name.split(' ')[0])+'</th><td>'+phaseCompanyDisclosure(c,items,end)+'</td></tr>';
   }).join('');
-  return '<section class="report-stage" id="disclosures-'+e(start)+'"><header>'+(date?'<time datetime="'+e(date)+'">'+e(date)+'</time>':'')+'<h2>'+e(title)+'</h2><p>'+e(lead)+'</p></header><table class="report-companies"><thead><tr><th scope="col">公司</th><th scope="col">这段时间说了什么、做了什么</th></tr></thead><tbody>'+rows+'</tbody></table></section>';
+  return '<section class="report-stage" id="disclosures-'+e(start)+'"><header>'+(date?'<time datetime="'+e(date)+'">'+e(date)+'</time>':'')+'<h2>'+e(title)+'</h2><p>'+e(lead)+'</p></header><table class="report-companies"><thead><tr><th scope="col">公司</th><th scope="col">相关披露</th></tr></thead><tbody>'+rows+'</tbody></table></section>';
  }).join('');
  return '<article class="policy-report">'+head(name,'按政策节点看股价，再看每家公司披露时的市场表现。')+(name==='助贷'?'<p class="peer-context">2017 年现金贷整顿已经约束助贷合作。2020 年出台商业银行互联网贷款监管框架，2025 年再发布商业银行互联网助贷专项新规。 '+link(cashLoan2017.source_url,'2017 年报道')+' · '+link('https://www.nfra.gov.cn/cn/view/pages/ItemDetail.html?docId=1203726','2025 年监管说明')+'</p>':'')+policyPriceComparison(name,companies,dates)+'<div class="report-stages"><h2 class="report-disclosure-heading">公司回应与披露日股价</h2><p class="response-market-note">股价和涨跌采用前复权。盘前或盘中披露看当日收盘。盘后披露列公告前收盘和随后首个交易日收盘。公布时刻未核实的行情标为参考。</p>'+sections+'</div></article>';
 }
