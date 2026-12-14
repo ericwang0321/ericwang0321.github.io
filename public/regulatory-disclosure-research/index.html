@@ -961,7 +961,7 @@ function policyPriceComparison(name, companies, dates) {
  return '<div class="policy-layout"><section class="policy-chronology" aria-label="政策时间线"><header><h2>政策时间线</h2><p>选择政策节点可查看各公司同期股价表现。</p></header><ol class="peer-events">'+eventKey+'</ol></section>'+header+
  '<div class="peer-hover-bar" role="group" aria-label="图表日期和行情"><time></time><div class="peer-hover-values"></div></div><div class="peer-frame"><div class="peer-plot" tabindex="0" role="region" aria-label="股价走势图"><svg viewBox="0 0 970 422" role="group" aria-label="'+e(name)+'各公司股价走势，起点 100"><rect x="68" y="8" width="878" height="379" fill="transparent"/><g class="peer-grid">'+ticks+'</g>'+paths+marks+'<g class="peer-cursor" aria-hidden="true"></g></svg></div></div>'+
  '<label class="price-scrubber peer-day-control">选择交易日<input id="peer-day-slider" type="range" min="0" max="'+(days.length-1)+'" value="0"></label>'+
- '<p class="peer-note">基准日为 '+e(startDay)+'。各股以基准日或其后首个有成交的交易日的前复权收盘价为 100，纵轴采用对数刻度。复权调整涵盖拆股、合股、美国存托股（ADS）比例变更及税前现金分红。行情数据来源于 '+allSeries.map(s=>link('https://finance.yahoo.com/quote/'+encodeURIComponent(s.symbol)+'/history/',s.symbol)).join(' · ')+'。异常数据经腾讯财经等历史行情资料交叉核对。</p>'+
+ '<p class="peer-note">基准日为 '+e(startDay)+'。各股以基准日或其后首个有成交的交易日的前复权收盘价为 100，纵轴采用对数刻度。复权调整涵盖拆股、合股、美国存托股（ADS）比例变更及税前现金分红。</p>'+
  '<div class="peer-readout"></div></section></div>';
 }
 
