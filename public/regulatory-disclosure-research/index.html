@@ -238,6 +238,9 @@ button.response-price:focus-visible{outline:2px solid #386e59;outline-offset:2px
 .policy-entry:has(button[aria-pressed=true]):before,.policy-entry:hover:before{display:none}
 .policy-entry:has(button[aria-pressed=true])>a,.policy-entry:hover>a{background:transparent}
 @media(max-width:640px){.policy-chronology .peer-events{display:flex;overflow-x:auto;overscroll-behavior:auto;scroll-snap-type:x proximity}.policy-chronology .policy-entry{flex:0 0 275px;scroll-snap-align:start}.policy-layout .peer-plot svg{min-width:630px}}
+.report-stage-key>header{background:#faecec;border-left:4px solid #a53642}
+.report-stage-key>header h2,.report-stage-key>header time{color:#8f2734}
+.report-stage-key>header p{color:#593639}
 </style></head>
 <body>
 <a class="skip sr" href="#main">跳至正文</a>
@@ -782,68 +785,46 @@ function marketClosingTime(market,day){
 }
 const hongKongLunarEves=new Set(['2018-02-15','2019-02-04','2020-01-24','2021-02-11','2022-01-31','2023-01-21','2024-02-09','2025-01-28','2026-02-16']);
 
-function quoteSessions(market,day,timing,policy=false){
+function releaseSession(market,day,timing){
  const [stamp,,,status]=timing??[day];
  const [localDay,clock]=localMarketTime(market,stamp);
- if(market.listed&&localDay<market.listed)return [];
- // A date-only publication is shown with reference closes and no assumed release time.
- if(!timing&&policy){
-  const first=quoteSessions(market,day,[day+'T00:00+08:00']).at(-1);
-  const last=quoteSessions(market,day,[day+'T23:59+08:00']).at(-1);
-  return [...new Map([first,last].filter(Boolean).map(([index])=>[index,[index,'参考收盘']])).values()];
- }
- const prices=market.prices;
- const i=prices.findIndex(([date])=>date>=localDay);
- if(i<0||dateValue(prices[i][0])-dateValue(localDay)>10*chartDay)return [];
- const sameDay=prices[i][0]===localDay;
- const nextAvailable=j=>prices[j]&&Math.abs(dateValue(prices[j][0])-dateValue(localDay))<=10*chartDay;
- if(status==='effective')return [[i,'生效后首个收盘']];
- if(!timing){
-  return sameDay&&nextAvailable(i+1)?[[i,'当日参考收盘'],[i+1,'下一交易日参考收盘']]:[[i,'参考收盘']];
- }
- if(!sameDay)return [...(nextAvailable(i-1)?[[i-1,'公告前收盘']]:[]),[i,'公告后首个交易日']];
- if(status==='after'||(clock&&clock>=marketClosingTime(market,localDay))){
-  return [[i,'公告前收盘'],...(nextAvailable(i+1)?[[i+1,'公告后首个交易日']]:[])];
- }
- return [[i,'公告后当日收盘']];
+ const i=market.prices.findIndex(([date])=>date>=localDay);
+ const same=i>=0&&market.prices[i][0]===localDay;
+ const phase=status==='effective'?'政策生效':!same&&i>=0?'休市日公布':
+  status==='after'||clock&&clock>=marketClosingTime(market,localDay)?'盘后公布':
+  status==='before'||clock&&clock<'09:30'?'盘前公布':clock?'盘中公布':'公布时段未确认';
+ const index=i>=0&&same&&phase==='盘后公布'?i+1:i;
+ const date=market.prices[index]?.[0];
+ const valid=date&&(!market.listed||localDay>=market.listed)&&dateValue(date)-dateValue(localDay)<=10*chartDay;
+ return {phase,index:valid?index:-1,localDay};
 }
-
+function quoteSessions(market,day,timing){
+ const {phase,index}=releaseSession(market,day,timing);
+ return index<0?[]:[[index,phase]];
+}
 function timingMarkup(timing,market){
- if(!timing)return '<small class="report-meta">具体发布时间未确认</small>';
- const [stamp,source,label,status]=timing;
- const [date,clock]=localMarketTime(market,stamp);
- const zone=market.currency==='USD'?'美东':'北京时间';
- const info=status==='before'?' · 盘前':status==='after'?' · 盘后':clock?' · '+date.slice(5)+' '+clock+' '+zone:'';
- const canLink=source&&(market.currency!=='USD'||isSecDocument(source));
- return '<small class="report-meta">'+(canLink?link(source,label+info):e(label+info))+'</small>';
+ if(!timing)return '';
+ const phase=releaseSession(market,timing[0],timing).phase;
+ const source=timing[1];
+ return '<small class="report-meta">'+(source&&(market.currency!=='USD'||isSecDocument(source))?link(source,phase):e(phase))+'</small>';
 }
-
 function disclosurePrice(companyId,day,records){
  const market=policyPrices[companyId];
  if(!market)return '';
- const times=[...new Map(records.map(r=>disclosureTiming[r.record_id]).filter(Boolean).map(t=>[t[0]+'|'+t[2],t])).values()];
- const sessions=new Map();
- for(const timing of [...times,...(records.some(r=>!disclosureTiming[r.record_id])?[null]:[])]){
-  for(const [index,label] of quoteSessions(market,day,timing)){
-   if(!sessions.has(index))sessions.set(index,label);
-  }
- }
- if(!sessions.size)return '';
- const quotes=[...sessions].sort(([a],[b])=>a-b).map(([j,label])=>{
-  const [date,close]=market.prices[j];
-  const prior=market.prices[j-1]?.[1];
-  const company=C[companyId].name.split(' ')[0];
-  return '<button type="button" class="response-price" data-quote-company="'+e(companyId)+'" data-quote-day="'+date+
-   '" aria-label="'+e('查看'+company+' '+date+' '+label+' 前复权 '+adjustedCloseNumber(close)+' '+market.currency)+'"><span>'+label+' <time datetime="'+date+'">'+date.slice(5)+'</time></span><span>'+
-   adjustedCloseNumber(close)+' '+e(market.currency)+'</span>'+priceChangeMarkup(close,prior,market.noTrades.has(date))+'<span aria-hidden="true">↗</span></button>';
- });
- return '<div class="response-quotes" data-response-price="'+e(day)+'">'+quotes.join('')+'</div>';
+ const times=records.map(r=>disclosureTiming[r.record_id]).filter(Boolean);
+ const {phase,index}=releaseSession(market,day,times[0]);
+ if(index<0)return '<small>暂无对应行情</small>';
+ const [date,close]=market.prices[index];
+ const prior=market.prices[index-1]?.[1];
+ const label=(phase==='公布时段未确认'?'参考':date===day?'当日':'下一交易日')+'收盘涨跌幅';
+ return '<div class="response-quotes" data-response-price="'+e(day)+'"><button type="button" class="response-price" data-quote-company="'+e(companyId)+'" data-quote-day="'+date+'" title="'+date+'"><span>'+label+'</span>'+
+  priceChangeMarkup(close,prior,market.noTrades.has(date))+'<span aria-hidden="true">↗</span></button></div>';
 }
 function reportDisclosure(r){
  const adverse=adversePolicyRecords.has(r.record_id);
  const text=adverse?highlightPolicyText(r.disclosed_information):e(r.disclosed_information);
  const result=r.previous_statement&&r.subcategory_id===10?' '+e(r.previous_statement):'';
- return '<li><span class="report-meta">'+e(reportSource(r))+'</span> '+text+result+' '+reportOriginal(r)+' '+timingMarkup(disclosureTiming[r.record_id],policyPrices[r.company_id])+'</li>';
+ return '<li><span class="report-meta">'+e(reportSource(r))+'</span> '+text+result+' '+reportOriginal(r)+'</li>';
 }
 function reportDisclosureDays(items){
  const days=new Map();
@@ -854,7 +835,10 @@ function reportDisclosureDays(items){
   days.get(day).push(record);
  }
  return '<ul class="response-days">'+[...days].sort(([a],[b])=>a.localeCompare(b)).map(([day,records])=>{
-  const quotes=disclosurePrice(records[0].company_id,day,records);
+  const market=policyPrices[records[0].company_id];
+  const timing=records.map(r=>disclosureTiming[r.record_id]).find(Boolean);
+  const phase=timing?timingMarkup(timing,market):'<small class="report-meta">'+releaseSession(market,day,null).phase+'</small>';
+  const quotes=phase+disclosurePrice(records[0].company_id,day,records);
   return '<li class="response-day"><div class="response-day-heading"><time class="report-meta" datetime="'+e(day)+'">'+e(day)+'</time>'+(day<'2021-05-21'&&state.industry==='双减'?'<small>会议召开前披露</small>':'')+quotes+'</div>'+
    '<ul class="response-day-records">'+records.map(reportDisclosure).join('')+'</ul></li>';
  }).join('')+'</ul>';
@@ -986,13 +970,12 @@ function showPeerToolbar(panel,day,quote){
  date.textContent=day;
  bar.querySelector('.peer-hover-values').innerHTML=quote?peerToolbarValues(...quote):'';
 }
-function peerToolbarValues(series,row){
+function peerToolbarValues(series,row,phase){
  const noTrade=series.noTrades.has(row.day);
  return '<span class="peer-hover-company"><i style="--peer-color:'+series.color+'"></i>'+e(series.caption)+'</span>'+
-  (row.indexed==null?'':'<span>走势 <b>'+priceNumber(row.indexed)+'</b></span>')+
-  '<span>'+(noTrade?'沿用收盘':'实际收盘')+' <b>'+closeNumber(series.actualCloses.get(row.day))+' '+e(series.currency)+'</b></span>'+
-  '<span>当日 '+priceChangeMarkup(row.close,row.prior,noTrade)+'</span>'+
-  '<span>随后 5 日 '+priceChangeMarkup(row.later??row.close,row.later==null||noTrade?undefined:row.close)+'</span>';
+  (phase!==undefined?'':(row.indexed==null?'':'<span>走势 <b>'+priceNumber(row.indexed)+'</b></span>')+
+  '<span>'+(noTrade?'沿用收盘':'实际收盘')+' <b>'+closeNumber(series.actualCloses.get(row.day))+' '+e(series.currency)+'</b></span>')+
+  '<span>当日 '+priceChangeMarkup(row.close,row.prior,noTrade)+'</span>';
 }
 
 function showPeerQuote(panel, selection) {
@@ -1007,19 +990,17 @@ function showPeerQuote(panel, selection) {
  });
  const focusedQuote=quotes.find(([s])=>s.company.id===selection.companyId);
  const focusedCompany=focusedQuote?.[0];
- const showWindow=Boolean(event||focusedCompany);
+
  const rows = quotes.map(([s,row,label]) => '<tr'+(s===focusedCompany?' class="peer-quote-focused"':'')+'><th scope="row"><i style="--peer-color:'+s.color+'"></i>'+e(s.caption)+'</th>'+
-  (row ? '<td>'+row.day+(label?'<small class="actual-close">'+e(label)+'</small>':'')+'</td><td>'+priceChangeMarkup(row.close,row.prior,s.noTrades.has(row.day))+'</td>'+
-   (showWindow?'<td>'+priceChangeMarkup(row.later??row.close,row.later==null||s.noTrades.has(row.day)?undefined:row.close)+'</td>':'') :
-   '<td colspan="'+(showWindow?3:2)+'">'+label+'</td>')+'</tr>').join('');
+  (row ? '<td>'+row.day+(label?'<small class="actual-close">'+e(label)+'</small>':'')+'</td><td>'+priceChangeMarkup(row.close,row.prior,s.noTrades.has(row.day))+'</td>' :
+   '<td colspan="2">'+label+'</td>')+'</tr>').join('');
  const stage=event?reportStages[state.industry].find(([, ,start,end])=>day>=start&&(!end||day<end)):null;
  const responseLink=stage?'<a class="peer-response-jump" href="#disclosures-'+e(stage[2])+'">查看本阶段相关披露</a>':'';
  const heading='<div class="policy-reaction-heading"><time datetime="'+e(day)+'">'+e(day)+'</time><strong>'+e(event?event.title:focusedCompany?focusedCompany.caption+' · 交易日行情':'交易日行情')+'</strong>'+responseLink+'</div>';
  const table = rows ? '<table><thead><tr><th scope="col">公司</th><th scope="col">收盘日期</th><th scope="col">当日涨跌幅</th>'+
-  (showWindow?'<th scope="col">随后5个交易日累计涨跌幅</th>':'')+'</tr></thead><tbody>'+rows+'</tbody></table>' : '<p>请选择要显示的公司。</p>';
+  '</tr></thead><tbody>'+rows+'</tbody></table>' : '<p>请选择要显示的公司。</p>';
  const readout=panel.querySelector('.peer-readout');
- const note=event?(policyTiming[day]?.[2]==='生效日期'?'采用各市场自政策生效之日起的首个交易日收盘价。 ':policyTiming[day]?link(policyTiming[day][1],policyTiming[day][2]+' · 北京时间 '+policyTiming[day][0].slice(11,16))+'。 ':'具体发布时间未能确认，所列收盘价仅供参考。 '):'';
- readout.innerHTML=heading+table+(showWindow?'<p class="peer-note">'+note+'后续 5 个交易日累计涨跌幅以表中所列日期的收盘价为基准。</p>':'');
+ readout.innerHTML=heading+table;
  const slider = panel.querySelector('input[type="range"]');
  const next = days.findIndex(date => date >= day);
  slider.value = Math.max(0, next);
@@ -1316,9 +1297,9 @@ function policyReport(){
    const items=stageRows.filter(r=>r.company_id===c.id&&r.disclosure_date>=start&&(!end||r.disclosure_date<end)).sort((a,b)=>a.disclosure_date.localeCompare(b.disclosure_date));
    return '<tr><th scope="row">'+e(c.name.split(' ')[0])+'</th><td>'+phaseCompanyDisclosure(c,items,end)+'</td></tr>';
   }).join('');
-  return '<section class="report-stage" id="disclosures-'+e(start)+'"><header>'+(date?'<time datetime="'+e(date)+'">'+e(date)+'</time>':'')+'<h2>'+e(title)+'</h2><p>'+e(lead)+'</p></header><table class="report-companies"><thead><tr><th scope="col">公司</th><th scope="col">相关披露</th></tr></thead><tbody>'+rows+'</tbody></table></section>';
+  return '<section class="report-stage'+(date===highlightedPolicy[name]?' report-stage-key':'')+'" id="disclosures-'+e(start)+'"><header>'+(date?'<time datetime="'+e(date)+'">'+e(date)+'</time>':'')+'<h2>'+e(title)+'</h2><p>'+e(lead)+'</p></header><table class="report-companies"><thead><tr><th scope="col">公司</th><th scope="col">相关披露</th></tr></thead><tbody>'+rows+'</tbody></table></section>';
  }).join('');
- return '<article class="policy-report">'+head(name,'监管政策演进、上市公司相关披露及股价表现')+(name==='助贷'?'<p class="peer-context">2017 年现金贷整顿对助贷合作提出监管要求。2020 年，商业银行互联网贷款监管框架确立。2025 年，金融监管总局发布商业银行互联网助贷专项规定。 '+link(cashLoan2017.source_url,'2017 年报道')+' · '+link('https://www.nfra.gov.cn/cn/view/pages/ItemDetail.html?docId=1203726','2025 年监管说明')+'</p>':'')+policyPriceComparison(name,companies,dates)+'<div class="report-stages"><h2 class="report-disclosure-heading">公司相关披露及披露日股价表现</h2><p class="response-market-note">股价及涨跌幅均按前复权口径计算。盘前或盘中披露采用当日收盘价。盘后披露同时列示公告前收盘价及公告后首个交易日收盘价。披露时间未能确认时，所列行情仅供参考。</p>'+sections+'</div></article>';
+ return '<article class="policy-report">'+head(name,'监管政策演进、上市公司相关披露及股价表现')+(name==='助贷'?'<p class="peer-context">2017 年现金贷整顿对助贷合作提出监管要求。2020 年，商业银行互联网贷款监管框架确立。2025 年，金融监管总局发布商业银行互联网助贷专项规定。 '+link(cashLoan2017.source_url,'2017 年报道')+' · '+link('https://www.nfra.gov.cn/cn/view/pages/ItemDetail.html?docId=1203726','2025 年监管说明')+'</p>':'')+policyPriceComparison(name,companies,dates)+'<div class="report-stages"><h2 class="report-disclosure-heading">公司相关披露及股价表现</h2><p class="response-market-note">按上市地交易时段划分。盘前、盘中公布采用当日收盘涨跌幅，盘后或休市日公布采用下一交易日收盘涨跌幅。公布时段未确认时，当日涨跌幅仅供参考。</p>'+sections+'</div></article>';
 }
 
 const renderers={overview:policyReport,policies:policyReport,compare:comparative,companies:company,cases};
