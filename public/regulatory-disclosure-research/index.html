@@ -278,8 +278,47 @@ button.response-price:focus-visible{outline:2px solid #386e59;outline-offset:2px
 .firm-history .legal-item h4{color:#805324}
 .firm-history p{margin:3px 0 0;font-size:14px;line-height:1.7}
 @media(max-width:760px){.firm-history{display:block}.firm-history h3{padding:9px 13px}.firm-history h3 small{display:inline;margin-left:9px}.firm-history ol{padding:0 12px}.firm-history li{display:block}.firm-history time{display:block;margin:0 0 3px}}
+</style><style>
+#touch-source{padding:0;width:min(960px,96vw);overflow:hidden;max-height:90dvh}
+#touch-source .shot-nav{display:flex;align-items:center;gap:14px;padding:5px 12px;border-bottom:1px solid #dae5df}
+.shot-nav strong{margin-right:auto}
+.shot-nav button,.shot-nav a{font:inherit;font-size:14px;min-height:44px;display:inline-flex;align-items:center;padding:0 6px}
+.shot-nav button{background:#edf4ef;border:0;border-radius:6px}
+.shot-body{display:block;overflow:auto;max-height:calc(90dvh - 64px);padding:10px;overscroll-behavior:contain}
+.shot-body img{display:block;max-width:100%;margin:6px auto}
+.shot-body.large img{max-width:none;width:max(920px,125%)}
+body:has(#touch-source[open]){overflow:hidden}
+@media(max-width:1024px),(any-pointer:coarse){
+ .policy-layout .peer-plot svg{min-width:0;width:100%}
+ .peer-legend label,.peer-actions button,.quote-pick,.nav a{min-height:44px;touch-action:manipulation}
+ .peer-controls .peer-legend input{width:18px;height:18px}
+ .peer-hover-bar{height:auto;min-height:44px;flex-wrap:wrap;gap:4px 10px;padding:7px 8px}
+ .peer-hover-values{flex-wrap:wrap;overflow:visible;gap:4px 10px}
+ .peer-hover-values>span{white-space:nowrap}
+ .response-day-records [data-disclosure-shot],.peer-response-jump{display:inline-flex;align-items:center;min-height:40px;padding-inline:6px;touch-action:manipulation}
+ button.response-price{min-height:40px;touch-action:manipulation}
+ .policy-layout .peer-marker text{font-size:12px;pointer-events:none}
+ .policy-layout .peer-marker circle{stroke-width:1.2}
+ .policy-layout .peer-marker .tap-zone{fill:transparent!important;stroke:none!important;pointer-events:all}
+ .policy-entry>a{min-height:36px;display:flex;align-items:center;top:1px}
+ .policy-layout .policy-chronology .peer-events{max-height:none}
+ .report-meta{white-space:normal}
+}
+@media(max-width:700px){
+ .peer-controls .peer-legend{flex:1 0 100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:5px}
+ .peer-controls .peer-legend label{padding:4px;gap:3px;flex-wrap:wrap;font-size:12px}
+ .peer-chart .peer-controls{padding:5px}
+ .peer-legend i{margin-right:0}
+ .peer-legend small{font-size:11px}
+ .peer-hover-values{display:grid;grid-template-columns:auto 1fr;width:100%;font-size:12px}
+ .peer-hover-values>span:last-child{grid-column:1/-1}
+ .peer-plot .peer-grid text{font-size:12px}
+ .peer-chart{scroll-margin-top:96px}
+ .report-stage{scroll-margin-top:96px}
+}
 </style></head>
 <body>
+<dialog id="touch-source" aria-label="原文截图"><div class="shot-nav"><strong>原文截图</strong><button type="button">放大</button><a target="_blank" rel="noopener">打开来源 ↗</a><button type="button">关闭</button></div><a class="shot-body" target="_blank" rel="noopener"></a></dialog>
 <a class="skip sr" href="#main">跳至正文</a>
 <header class="topbar"><div class="top-inner"><a class="brand" href="#overview"><i aria-hidden="true">◇</i> 监管与企业披露</a><nav class="nav" id="nav" aria-label="报告导航"></nav></div></header>
 <main id="main"><div id="views"></div><footer class="bottom"><span id="foot"></span><span>Capital Markets / Investor Relations</span></footer></main>
@@ -721,6 +760,45 @@ const disclosureSources={"EAST-first":"https://pdf.dfcfw.com/pdf/H3_AP2022061315
 const isSecDocument=url=>url?.startsWith('https://www.sec.gov/Archives/edgar/data/');
 const originals={"EDU-13":"But at this stage, we do not foresee any material impact on top-line. And we do expect some of the admin cost may increase in a short-term to meet the new requirements.","eq":"On May 21, 4 departments in Beijing jointly released a guideline, listing out specific requirements on the tuition fee collected in advance, including tuition fee coverage period, advance tuition fee collection timing and tuition fee monitoring.","DAO-106":"we have suspended advance enrollments and fee collection for the fall semester as required by the authority.","EDU-15":"The regulations have not been published, and the Company has not received official notification of the regulations.","TAL-10":"The regulations have not been published, and the Company has not received official notification of the regulations.","GOTU-11":"The regulations have not been published, and the Company has not received official notification of the regulations.","COE-104":"The regulations have not been published, and the Company has not received official notification of the regulations.","EDU-16":"The Company is considering appropriate compliance measures to be taken, and expects such measures to have material adverse impact on its after-school tutoring services related to academic subjects in China’s compulsory education system.","EDU-03":"The Company hereby announces that in light of the recent regulatory developments, it will cancel the board meeting scheduled for August 2, 2021 (Beijing Time) and the earning release for the fourth quarter of fiscal year 2021, as well as the corresponding earnings conference call and live webcast","EDU-05":"The Company hereby announces that in light of the recent regulatory developments, it will cancel the board meeting scheduled for August 2, 2021 (Beijing Time) and the earning release for the fourth quarter of fiscal year 2021, as well as the corresponding earnings conference call and live webcast","TAL-08":"institutions providing after-school tutoring services on academic subjects in China’s compulsory education system, or Academic AST Institutions, need to be registered as non-profit","TAL-09":"The Company expects the Opinion, related rules and regulations, and the compliance measures to be taken by the Company will have material adverse impact on its after-school tutoring services related to academic subjects in China’s compulsory education system, which in turn may adversely affect the Company’s results of operations and prospect.","TAL-02":"it will cancel the earning release for the first quarter of fiscal year 2022, as well as the corresponding earnings conference call and live webcast","GOTU-12":"The Company expects the Opinion, related rules and regulations, and the compliance measures to be taken by the Company will have a material adverse impact on its results of operations and prospect.","COE-105":"The Company expects the Opinion, related rules and regulations, and the compliance measures to be taken by the Company will have a material adverse impact on its results of operations and prospect.","DAO-01":"all institutions offering online after-school tutoring on academic subjects in compulsory education be registered as non-profit organizations, obtain approval from the relevant regulatory authorities","EDU-11":"compliance with these measures will have a material adverse impact on its existing Academic AST business, results of operations and financial condition.","EDU-12":"the Company has stopped offering Academic AST classes over weekends, national holidays and the current school break period in Beijing.","TAL-12":"The Beijing Measures were adopted to implement the Opinions on Further Alleviating the Burden of Homework and After-School Tutoring for Students in Compulsory Education, published in July","GOTU-02":"the Company has decided not to issue guidance in the near term","GOTU-08":"we have technologically collaborated with custodian banks to monitor upfront tuition, return the required funds properly and make sure our clients’ right to refund is protected.","GOTU-09":"We will adjust our pricing after we have received specific government instructions.","DAO-02":"Youdao submitted an application to the competent local government for approval of the proposed disposal of its Academic AST Business to a buyer with which Youdao is in discussions.","DAO-03":"The proposed transaction involves the disposal of Youdao’s Academic AST Business, including the transfer of the related employees and assets and liabilities (including existing service contracts with enrolled students), to the buyer.","DAO-04":"Youdao currently expects the transaction to be completed by the end of 2021, subject to execution of the definitive agreements and regulatory approval.","EAST-05":"policy may impose strict requirements on issuing licences and approving online academic after-school tutoring institutions, which may impact our Group and our operations.","EDU-06":"the Company plans to cease offering tutoring services related to academic subjects to students from kindergarten through grade nine","EDU-08":"we have incurred considerable costs in connection with the termination of our lease agreements in relation to the closure of our learning centers and employee layoffs","EDU-20":"The decrease is primarily due to the cessation of K-9 academic after-school tutoring services","TAL-04":"the Company plans to cease offering academic subjects to students from kindergarten through grade nine","TAL-05":"the revenues from offering K9 Academic AST Services accounted for a substantial majority of the Company’s total revenues in the year.","GOTU-04":"the Company will cease offering tutoring services related to academic subjects to students from kindergarten through grade nine","GOTU-15":"The Group recorded impairment losses on intangible assets amounted to nil and RMB9,831 during the years ended December 31, 2020 and 2021, respectively.","GOTU-16":"Net revenues decreased by 62.7% to RMB724.6 million","GOTU-17":"total net revenues for the second quarter of 2022 are expected to be between RMB438 million and RMB458 million","GOTU-21":"Net revenues were RMB537.8 million, compared with net revenues of RMB2,232.3 million","DAO-05":"The Group has classified the historical financial results of Academic AST Business as discontinued operations","sale":"will acquire all of the Company’s online English tutoring businesses in the China mainland, including all associated liabilities and assets (the “China Mainland Business”), for US$1.","EAST-02":"Towards the end of December 2021, we began pilot livestreaming events on some famous short-video platform such as Douyin.","EAST-inter":"Revenue from our private label products and livestreaming e-commerce segment was RMB1,765.8 million for the six months ended 30 November 2022","ed":"The defendants’ motion-to-dismiss was fully briefed and argued as of May 2024. The Court has yet to rule on the Motion.","ta3":"On April 28, 2026, the Court issued an order preliminarily approving the proposed class action settlement.","sett":"TAL shall deposit or cause to be deposited fourteen million and one hundred thousand dollars ($14,100,000) into the Escrow Account.","ta":"The Final Approval Hearing that was originally scheduled for October 29, 2026 has been rescheduled to January 14, 2027 at 10:00 am.","TAL-07":"Defendants' motion to dismiss is GRANTED.","ta2":"Plaintiff has stated that they will not file a further amended complaint. ECF No. 122. This action is therefore DISMISSED with prejudice.","GOTU-122":"we have ceased offering and will not offer compulsory education academic subject tutoring services since the end of 2021.","gd":"Defendants’ motion to dismiss is denied, except with respect to Plaintiffs’ claims based on the March 5, 2021, earnings call statements, which are not actionable.","gt":"The parties began engaging in discovery and filed a joint status report on August 6, 2025, informing the Court of the progress of discovery.","DAO-107":"We ceased to offer the Academic AST Business in the fourth quarter of 2021, in order to fully comply with applicable PRC regulatory requirements adopted by the PRC government in the second half of 2021.","COE-02":"we completed our divestiture of the China mainland business in the second quarter with the third quarter being the first quarter where 100% of the Company’s revenues derived from international markets.","COE-03":"Net loss was US$42.5 million, including net loss from continuing operations¹ of US$12.8 million and net loss from discontinued operations² of US$29.7 million.","EAST-06":"The Company is considering appropriate compliance measures to be taken, and expects such measures to have material adverse impact on its AST services related to academic subjects in China’s compulsory education services.","SMOORE-12":"despite the prohibition of online sales, sales of our products to customers in China increased by approximately 20.2% in the six months ended 30 June 2020","RLX-12":"government authorities in China may impose more stringent laws, regulations and policies to regulate such products and the e-vapor industry.","RLX-01":"the Company currently expects net revenues to exceed RMB2,850 million, and expects non-GAAP net income to exceed RMB720 million.","RLX-02":"Net revenues were RMB2,541.4 million (US$393.6 million)","SMOORE-13":"The specific product scope and management details covering new tobacco products remain unclear","RLX-04":"the fact that the draft new rules announced on March 22, 2021 had not been formally confirmed in this quarter","RLX-06":"we currently do not have any guidance for the quarter together with next year.","RLX-07":"If such national standards become effective, we'll strictly comply with other requirements listed on the national product standards, including on nicotine content.","RLX-13":"the Company is in the process of evaluating the impact of all applicable regulatory requirements and implementing business adjustments to comply with those requirements in due course.","RLX-15":"one of its subsidiaries has obtained a License for Manufacturing Enterprise","RLX-16":"The decrease was primarily due to the suspension of store expansions and new product launches during the transition period to comply with regulatory requirements.","rl":"On September 30, 2022, the Court issued an Order granting Defendants’ Motion to Dismiss.","SMOORE-02":"domestic sales was approximately RMB5,530,301,000","SMOORE-03":"has received the Tobacco Monopoly Production Enterprise License issued by Tobacco Monopoly Administration which is valid from 11 July 2022 to 31 July 2023.","SMOORE-09":"The gradual introduction, refinement and implementation of major market regulatory policies and regulations will be conducive to the sustainable and healthy development of the industry in the long run, but would have certain short-term impact on demand.","RLX-18":"The decrease was primarily due to the suspension of store expansions and the discontinuation of older products during the transition to the new national standards.","RLX-10":"The impact of regulatory changes, which were fully implemented in this quarter","RLX-14":"our gross margin in the fourth quarter decreased sequentially as a result of the imposition of a 36% excise tax on e-cigarette products","RLX-19":"we cannot provide a quantitative guidance on margins for this year","RLX-11":"In November 2023, the U.S. Court of Appeals for the Second Circuit affirmed the District Court’s dismissal of the complaint with prejudice.","SMOORE-04":"revenue generated by the Group from mainland China during the Review Period was approximately RMB2,246,319,000","SMOORE-05":"direct and indirect export (export through traders) revenue (“export revenue”) was RMB9,898,661,000, accounting for 81.5%","FINV-01":"The Company expects its full-year 2025 total revenue guidance to be in the range of approximately RMB14.4 billion to RMB15.0 billion","LX-13":"we expect flat to single-digit growth of total loan origination in 2025","JFIN-02":"The Company expects its loan facilitation volume for the full year of 2025 to be in the range of RMB137.0 billion to RMB142.0 billion","JFIN-04":"The Company expects its loan facilitation volume for the full year of 2025 to be in the range of RMB137.0 billion to RMB142.0 billion","YRD-01":"the Company projects the total revenue in the year of 2025 to be between RMB5.5 billion to RMB6.5 billion","QFIN-16":"for the third quarter of 2025, the Company expects to generate a net income between RMB1.52 billion and RMB1.72 billion","QFIN-17":"We have prepared a few plan B options, and we are evaluating them with our financial partners.","QFIN-18":"we will keep a close dialogue with regulators and financial institutions to make sure our business stay compliant.","FINV-02":"We maintain active dialogue with our funding partners, which expanded from 114 to 119 in the second quarter, to maintain relatively stable funding supply","XYF-114":"The regulatory environment for internet-based lending remained consistent during the quarter, with no major changes introduced.","VFIN-05":"This new notice aims to guide commercial banks in strengthening their management of online lending partnerships, standardizing business practices","QFIN-03":"for the fourth quarter of 2025, the Company expects to generate a net income between RMB0.92 billion and RMB1.12 billion","FINV-05":"The Company now expects its full-year 2025 total revenue guidance to be in the range of approximately RMB13.1 billion to RMB13.7 billion","FINV-06":"As expected, we saw transitional effects across the industry in the third quarter.","LX-03":"our transaction volume and net income for the fourth quarter are expected to decline sequentially.","LX-14":"By October 1, we have completely stopped facilitating loans with APRs above 24% and were fully compliant with the new rules.","JFIN-06":"its loan facilitation volume for the fourth quarter of 2025 to be in the range of RMB23.0 billion to RMB25.0 billion","JFIN-07":"The Company expects its loan facilitation volume for the full year of 2025 to be in the range of RMB127.8 billion to RMB129.8 billion","XYF-03":"X Financial expects the total loan amount facilitated and originated in the fourth quarter of 2025 to be in the range of RMB 21.0 billion to RMB 23.0 billion","XYF-10":"We also never disclose the take rate before, we are not going to do that.","XYF-11":"the vast majority of our partners have completed the required regulatory whitelisting and continue to operate with us normally.","YRD-02":"the Company projects the total revenue in the fourth quarter of 2025 to be between RMB1.4 billion and RMB1.6 billion","QFIN-07":"Net income was RMB1,016.1 million (US$145.3 million)","FINV-10":"we delivered resilient full-year results, with Group revenue of RMB13.6 billion, up 3.8% year over year","FINV-12":"the Company expects its full-year 2026 total revenue guidance to be in the range of approximately RMB11.5 billion to RMB12.9 billion","LX-05":"For the full year of 2025, net profit stood at RMB1.7 billion, representing a year-over-year increase of 52.4%.","JFIN-09":"was RMB129.0 billion (US$18.4 billion), representing an increase of 28.0% from RMB100.8 billion in 2024.","JFIN-13":"We tightened our standards in the new borrower models and strategies, and controlled the absolute volume of new borrower acquisition.","JFIN-14":"On April 3, 2025, the National Financial Regulatory Administration issued the Notice on Strengthening the Supervision of Online Lending Business and Promoting Financial Services, effective from October 1, 2025.","XYF-07":"In the fourth quarter of 2025, we facilitated and originated RMB22.8 billion in loans","XYF-08":"deliberate focus on higher-quality origination and tighter credit standards across our core channels.","YRD-03":"The decrease was mainly attributed to a decline in service fee rate under the new regulatory framework and a proactive, strategic scale-back on the loan facilitation volume of credit solution business amid heightened market risks.","YRD-04":"Total net revenue in the fourth quarter of 2025 was RMB957.6 million (US$136.9 million)","claim":"The complaint alleges that from March through May 2026 Qfin and three executives described its business as resilient and stable in the face of new Chinese consumer finance regulations, while overstating that resilience and downplaying how much the regulatory headwinds were already hurting results.","QFIN-08":"We will maintain close communication with regulators and, under their guidance, adjust our business structure as needed to stay compliant.","QFIN-12":"As the industry landscape becomes clearer, we will adapt our business model accordingly and revisit our steady-state targets for scale and profitability.","QFIN-13":"we believe it is impossible to maintain a 3% take rate going forward.","FINV-14":"funding costs also rose from 3.7% to about 4.3%","FINV-15":"adapted our partnership model to their requirements and risk appetite, including closed-loop payment controls and additional checks.","FINV-16":"In early October, we and other lending platforms also completed compliance self-checks on fund flows and submitted clean audit reports from independent third-party firms","LX-07":"accelerated the wind-down of our traditional guarantee-backed loan portfolio, with its outstanding balance declining 54% year-over-year at the end of September.","LX-08":"non-loan-facilitation businesses—including installment E-commerce and fintech empowerment—accounting for over 80% of total transaction volume","LX-11":"Given the ongoing uncertainties in the industry and regulatory environment, we are unable to provide precise quantitative guidance at this stage.","LX-12":"Our goal is to transition from a traditional guarantee-backed loan facilitation platform into a technology-driven platform centered on consumption scenarios and tech services.","XYF-13":"we continued to place credit quality, liquidity and balance sheet strength ahead of near-term origination volume.","YRD-105":"The revised framework introduced lower borrower all-in financing cost limits and more stringent funding-partner requirements relating to pricing and risk-adjusted returns.","EAST-01":"本集團將停止經營中國內地義務教育階段學科類校外培訓服務","EAST-ar":"我們的直播電商分部總營收於2022財年為人民幣24.6百萬元。","EAST-first":"6月10日，凭借“双语”直播、有趣有料，东方甄选直播平台迅速走红，观看人次从日常数十万人暴涨至近千万","EAST-ceo":"过去半年，即使数据再惨淡，东方甄选也没买过流量。","pen":"对跟谁学、学而思、新东方在线、高思四家校外教育培训机构上述价格违法行为分别给予警告和50万元顶格罚款的行政处罚。","VFIN-01":"新助貸規則實施後，我們迅速收緊信貸政策，顯著下調放貸量，務求保持長期有效管控信貸風險。","VFIN-03":"為了讓一線作業客服熟悉於10月生效的助貸新規九號文內容，維信金科在9月開展了針對性培訓。","VFIN-04":"新發放貸款的首次付款逾期率有所改善，由2025年第三季度的1.10%降至2025年第四季度的1.01%。","SMOORE-11":"電子煙生產企業應該獲得煙草專賣生產企業許可證，本集團已獲得有關許可證，未來任何擴大生產能力行為都必須符合相關規定。","JINJIA-01":"集团子公司和关联公司将按照规定积极申请许可证，谢谢！","JINJIA-05":"云烁科技已取得烟草专卖生产企业许可证（雾化物生产企业）、云普星河取得烟草专卖生产企业许可证（电子烟代加工企业）。","JINJIA-08":"新型烟草 554,037,089.86 10.68% 169,057,266.20 3.34% 227.72%","rlx":"the Group provides a subsidy to branded stores operated by retailers","qf":"the Qfin class action lawsuit alleges that Qfin and/or certain of its officers and/or directors violated federal securities laws","yiren":"Net loss for the fourth quarter of 2025 was RMB882.2 million (US$126.1 million)","EAST-01b":"終止預計於2021年11月末之前生效。","EAST-interb":"revenue from our private label products amounted to more than RMB1 billion.","QFIN-07b":"net income was RMB1,070.6 million (US$153.1 million)","RLX-02b":"Non-GAAP net income was RMB651.8 million (US$100.9 million) in the second quarter of 2021"};
 const articleShots={"yiren":["excerpts/yiren-0.png"],"sale":["excerpts/sale-0.png"],"EAST-first":["excerpts/EAST-first-0.png"],"EAST-ceo":["excerpts/EAST-ceo-0.png"],"EAST-ar":["excerpts/EAST-ar-0.png"],"EAST-inter":["excerpts/EAST-inter-0.png"],"pen":["excerpts/pen-0.png"],"gd":["excerpts/gd-0.png"],"gt":["excerpts/gt-0.png"],"ta2":["excerpts/ta2-0.png"],"ta":["excerpts/ta-0.png"],"ta3":["excerpts/ta3-0.png"],"sett":["excerpts/sett-0.png"],"ed":["excerpts/ed-0.png"],"rl":["excerpts/rl-0.png"],"rlx":["excerpts/rlx-0.png","excerpts/rlx-1.png"],"qf":["excerpts/qf-0.png"],"claim":["excerpts/claim-0.png"],"eq":["excerpts/eq-0.png"],"SMOORE-02":["excerpts/SMOORE-02-0.png"],"SMOORE-04":["excerpts/SMOORE-04-0.png"],"SMOORE-05":["excerpts/SMOORE-05-0.png"],"FINV-10":["excerpts/FINV-10-0.png"],"EAST-02":["excerpts/EAST-02-0.png"],"JINJIA-01":["excerpts/JINJIA-01-0.png","excerpts/JINJIA-01-1.png"],"JINJIA-05":["excerpts/JINJIA-05-0.png"],"SMOORE-11":["excerpts/SMOORE-11-0.png"],"VFIN-03":["excerpts/VFIN-03-0.png"],"DAO-05":["excerpts/DAO-05-0.png"],"GOTU-15":["excerpts/GOTU-15-0.png"],"QFIN-07":["excerpts/QFIN-07-0.png","excerpts/QFIN-07-1.png"],"DAO-107":["excerpts/DAO-107-0.png"],"YRD-04":["excerpts/YRD-04-0.png"],"RLX-02b":["excerpts/RLX-02b-0.png"],"EAST-01":["excerpts/EAST-01-0.png"],"EAST-01b":["excerpts/EAST-01-0.png"],"EAST-interb":["excerpts/EAST-inter-0.png"],"QFIN-07b":["excerpts/QFIN-07-0.png","excerpts/QFIN-07-1.png"],"DAO-04":["disclosure-images/DAO-02.png"]};
+const touchSource=$('touch-source');
+const shotBody=touchSource.querySelector('.shot-body');
+const [magnify,closeShot]=touchSource.querySelectorAll('button');
+const touchUI=matchMedia('(any-pointer:coarse)');
+let lastPointer='';
+document.addEventListener('pointerdown',ev=>{lastPointer=ev.pointerType},true);
+document.addEventListener('keydown',()=>lastPointer='',true);
+function openTouchSource(anchor){
+ hideDisclosurePreview();
+ const id=anchor.dataset.disclosureShot;
+ shotBody.replaceChildren();
+ shotBody.classList.remove('large');
+ magnify.textContent='放大';
+ touchSource.querySelector('.shot-nav a').href=shotBody.href=anchor.href;
+ for(const src of articleShots[id]||['disclosure-images/'+id+'.png']){
+  const img=new Image();
+  img.alt='正在加载原文截图…';
+  img.onerror=()=>{img.alt='截图加载失败，轻点查看原文件'};
+  img.onload=()=>{img.alt='原文段落，轻点打开来源'};
+  img.src=src;shotBody.append(img);
+ }
+ touchSource.showModal();
+ shotBody.scrollTo(0,0);
+}
+document.addEventListener('click',ev=>{
+ const anchor=ev.target.closest('[data-disclosure-shot]');
+ if(anchor&&(['touch','pen'].includes(ev.pointerType||lastPointer)||(!ev.pointerType&&touchUI.matches&&lastPointer!=='mouse'))){
+  ev.preventDefault();ev.stopImmediatePropagation();openTouchSource(anchor);
+ }
+},true);
+touchSource.addEventListener('click',ev=>{
+ ev.stopPropagation();
+ if(ev.target===closeShot||ev.target===touchSource)touchSource.close();
+ if(ev.target===magnify){
+  magnify.textContent=shotBody.classList.toggle('large')?'适应屏幕':'放大';
+  shotBody.scrollTo(0,0);
+ }
+});
+window.addEventListener('hashchange',()=>touchSource.close());
 let disclosurePreview, disclosureTrigger, disclosureCloseTimer;
 function hideDisclosurePreview(){
  clearTimeout(disclosureCloseTimer);
@@ -807,7 +885,7 @@ document.addEventListener('pointerover',event=>{
 });
 document.addEventListener('focusin',event=>{
  const anchor=event.target.closest('[data-disclosure-shot]');
- if(anchor)showDisclosurePreview(anchor);
+ if(anchor&&!touchSource.open&&!['touch','pen'].includes(lastPointer))showDisclosurePreview(anchor);
 });
 document.addEventListener('pointerout',event=>{
  if(event.target.closest('[data-disclosure-shot]'))queueDisclosureClose(event.relatedTarget);
@@ -983,11 +1061,23 @@ const policyPriceRanges={
 const peerColors=['#12685c','#a13049','#2054a5','#8b570c','#633698','#2b748e','#49546a'];
 const peerSelection = new Map();
 let peerChart, peerContext;
-const peerLeft = 68, peerWidth = 878, peerBottom = 385;
+let peerLeft=68,peerWidth=878;
+const peerBottom=385;
+let lastWidth=innerWidth;
+window.addEventListener('resize',()=>{
+ if(innerWidth===lastWidth)return;
+ lastWidth=innerWidth;
+ const panel=$('policy-prices');
+ if(panel&&peerChart)updatePeerSelection(panel);
+});
 const dayString = time => new Date(time).toISOString().slice(0, 10);
 const peerIndexedClose=(series,day,close)=>series.baseDay&&day>=series.baseDay?100*(close/series.baseClose):null;
 
 function policyPriceComparison(name, companies, dates) {
+ const compact=innerWidth<=1024||touchUI.matches;
+ const canvasWidth=compact?Math.max(310,Math.min(970,innerWidth-(innerWidth<700?52:94))):970;
+ peerLeft=compact?38:68;
+ peerWidth=canvasWidth-peerLeft-(compact?16:24);
  peerContext = {name, companies, dates};
  const [startDay,endDay]=policyPriceRanges[name];
  const allSeries=companies.map((company,i)=>{
@@ -1002,7 +1092,7 @@ function policyPriceComparison(name, companies, dates) {
  peerSelection.set(name, selected);
  const series = allSeries.filter(s => selected.has(s.company.id));
  const legend = allSeries.map(s => '<label><input type="checkbox" data-peer-company="'+s.company.id+'"'+(selected.has(s.company.id)?' checked':'')+'><i style="--peer-color:'+s.color+'"></i>'+e(s.caption)+' <small>'+e(s.symbol+(s.baseDay!==startDay&&s.baseDay?' · '+s.baseDay+' 起':''))+'</small></label>').join('');
- const header='<section class="report-calendar peer-chart" id="policy-prices"><h2 tabindex="-1">政策节点与股价走势（基期 = 100）</h2><p class="chart-gestures">勾选公司同步筛选股价和下方披露。点击曲线查看行情，滚轮缩放，拖动平移，双击恢复初始视图。</p>'+
+ const header='<section class="report-calendar peer-chart" id="policy-prices"><h2 tabindex="-1">政策节点与股价走势（基期 = 100）</h2><p class="chart-gestures">勾选公司同步筛选股价和下方披露。'+(touchUI.matches?'轻点曲线查看行情，双指缩放，单指横拖平移，双击复位。':'点击曲线查看行情，滚轮缩放，拖动平移，双击恢复初始视图。')+'</p>'+
   '<div class="peer-controls"><div class="peer-legend" role="group" aria-label="选择公司">'+legend+'</div><div class="peer-actions"><button type="button" data-peer-all>全选</button><button type="button" data-peer-clear>清空</button></div></div>';
  const days = [...new Set(allSeries.flatMap(s => s.prices.map(([day]) => day)))].filter(day=>day>=startDay).sort();
  series.forEach(s => {
@@ -1028,11 +1118,12 @@ function policyPriceComparison(name, companies, dates) {
 
  const verticalTicks=gridValues.filter(value=>value>=lower&&value<=upper).map(value=>{
   const yy=y(value);
-  return '<line'+(value===100?' class="peer-base-line"':'')+' x1="68" x2="946" y1="'+yy+'" y2="'+yy+'"/><text x="59" y="'+(yy+4)+'" text-anchor="end">'+value+'</text>';
+  return '<line'+(value===100?' class="peer-base-line"':'')+' x1="'+peerLeft+'" x2="'+(peerLeft+peerWidth)+'" y1="'+yy+'" y2="'+yy+'"/><text x="'+(peerLeft-8)+'" y="'+(yy+4)+'" text-anchor="end">'+value+'</text>';
  }).join('');
- const horizontalTicks=Array.from({length:5},(_,i)=>{
-  const date=dayString(start+(end-start)*i/4);
-  return '<text x="'+x(date)+'" y="410" text-anchor="'+(i===0?'start':i===4?'end':'middle')+'">'+date+'</text>';
+ const tickCount=canvasWidth<490?3:5;
+ const horizontalTicks=Array.from({length:tickCount},(_,i)=>{
+  const date=dayString(start+(end-start)*i/(tickCount-1));
+  return '<text x="'+x(date)+'" y="410" text-anchor="'+(i===0?'start':i===tickCount-1?'end':'middle')+'">'+date+'</text>';
  }).join('');
  const ticks=verticalTicks+horizontalTicks;
  const placed=[];
@@ -1054,14 +1145,14 @@ function policyPriceComparison(name, companies, dates) {
   }
   let yy=plotTop+18,best=Infinity;
   for(let pos=plotTop+18;pos<=peerBottom-12;pos+=2){
-   if(placed.some(([a,b])=>Math.hypot(a-xx,b-pos)<24))continue;
+   if(placed.some(([a,b])=>Math.hypot(a-xx,b-pos)<(compact?32:24)))continue;
    const score=pos+blocked.reduce((sum,[a,b])=>sum+(pos>=a&&pos<=b?500:0),0);
    if(score<best){best=score;yy=pos}
    if(best===pos)break;
   }
   placed.push([xx,yy]);
   const main=d.date===highlightedPolicy[name];
-  return '<g class="peer-marker'+(main?' peer-marker-key':'')+'" role="button" tabindex="0" data-peer-event="'+i+'" aria-label="'+e(d.date+' '+caption(d))+'"><title>'+e(d.date+' '+caption(d))+'</title><line x1="'+xx+'" x2="'+xx+'" y1="'+(yy+9)+'" y2="385"/><circle cx="'+xx+'" cy="'+yy+'" r="9"/><text x="'+xx+'" y="'+(yy+4)+'" text-anchor="middle">'+(i+1)+'</text></g>';
+  return '<g class="peer-marker'+(main?' peer-marker-key':'')+'" role="button" tabindex="0" data-peer-event="'+i+'" aria-label="'+e(d.date+' '+caption(d))+'"><title>'+e(d.date+' '+caption(d))+'</title><line x1="'+xx+'" x2="'+xx+'" y1="'+(yy+9)+'" y2="385"/><circle cx="'+xx+'" cy="'+yy+'" r="'+(compact?12:9)+'"/>'+(compact?'<circle class="tap-zone" cx="'+xx+'" cy="'+yy+'" r="16"/>':'')+'<text x="'+xx+'" y="'+(yy+4)+'" text-anchor="middle">'+(i+1)+'</text></g>';
  }).join('');
  const paths = series.map((s,idx) => {
   const i = allSeries.findIndex(item => item.company.id === s.company.id);
@@ -1070,7 +1161,7 @@ function policyPriceComparison(name, companies, dates) {
    const value=s.rows.get(d)?.indexed;
    return value>(best?.value??upper)?{day:d,value}:best;
   },null);
-  const cap=over?'<g class="above-limit" pointer-events="none" fill="'+s.color+'"><path d="M'+x(over.day)+' 21l-5 8h10Z"/><text x="'+(x(over.day)+(x(over.day)>825?-9:9))+'" text-anchor="'+(x(over.day)>825?'end':'start')+'" y="25" font-size="11" font-weight="600">'+e(s.caption)+' '+over.value.toFixed(2)+'</text></g>':'';
+  const cap=over?'<g class="above-limit" pointer-events="none" fill="'+s.color+'"><path d="M'+x(over.day)+' 21l-5 8h10Z"/><text x="'+(x(over.day)+(x(over.day)>canvasWidth-132?-9:9))+'" text-anchor="'+(x(over.day)>canvasWidth-132?'end':'start')+'" y="25" font-size="11" font-weight="600">'+e(s.caption)+' '+over.value.toFixed(2)+'</text></g>':'';
   return cap+'<path data-peer-line="'+s.company.id+'" fill="none" stroke="'+s.color+'" stroke-dasharray="'+(i>=4?'5 2':'none')+'" stroke-width="1.55" vector-effect="non-scaling-stroke" d="'+path+'"/>';
  }).join('');
  const eventKey=milestones.map((d,i)=>{
@@ -1079,7 +1170,7 @@ function policyPriceComparison(name, companies, dates) {
   return '<li class="policy-entry'+(main?' policy-entry-key':'')+'"><button type="button" data-peer-event="'+i+'" aria-pressed="false"><span class="policy-entry-meta"><b>'+(i+1)+'</b><time datetime="'+e(d.date)+'">'+e(d.date)+'</time><span>'+e(d.kind)+'</span></span><span class="policy-entry-title">'+e(d.title)+'</span></button>'+link(d.source_url,sourceLabel)+'</li>';
  }).join('');
  return '<div class="policy-layout"><section class="policy-chronology" aria-label="政策时间线"><header><h2>政策时间线</h2><p>选择政策节点可查看各公司同期股价表现。</p></header><ol class="peer-events">'+eventKey+'</ol></section>'+header+
- '<div class="peer-hover-bar" role="group" aria-label="图表日期和行情"><time></time><div class="peer-hover-values"></div></div><div class="peer-frame"><div class="peer-plot" tabindex="0" role="region" aria-label="股价走势图"><svg viewBox="0 0 970 422" role="group" aria-label="'+e(name)+'各公司股价走势，起点 100"><rect x="68" y="8" width="878" height="379" fill="transparent"/><g class="peer-grid">'+ticks+'</g>'+paths+marks+'<g class="peer-cursor" aria-hidden="true"></g></svg></div></div>'+
+ '<div class="peer-hover-bar" role="group" aria-label="图表日期和行情"><time></time><div class="peer-hover-values"></div></div><div class="peer-frame"><div class="peer-plot" tabindex="0" role="region" aria-label="股价走势图"><svg viewBox="0 0 '+canvasWidth+' 422" role="group" aria-label="'+e(name)+'各公司股价走势，起点 100"><rect x="'+peerLeft+'" y="8" width="'+peerWidth+'" height="379" fill="transparent"/><g class="peer-grid">'+ticks+'</g>'+paths+marks+'<g class="peer-cursor" aria-hidden="true"></g></svg></div></div>'+
  '<label class="price-scrubber peer-day-control">选择交易日<input id="peer-day-slider" type="range" min="0" max="'+(days.length-1)+'" value="0"></label>'+
  '<p class="peer-note">基准日为 '+e(startDay)+'。各股以基准日或其后首个有成交的交易日的前复权收盘价为 100，纵轴采用线性刻度。复权调整涵盖拆股、合股、美国存托股（ADS）比例变更及税前现金分红。</p>'+
  (name==='双减'&&selected.has('EAST')?'<p class="east-jump"><b>东方甄选（当时名为新东方在线）</b>　2022 年 6 月 9 日至 16 日收盘价由 4.47 港元升至 28.60 港元，6 月 20 日回落至 16.98 港元。<a href="#disclosures-east-june">查看同期披露与市场事件 ↓</a></p>':'')+
@@ -1283,7 +1374,7 @@ function trackPeerPointer(event,pin=false) {
   }
  }
  if(pin){
-  const selection={day,companyId:preferred?.company.id??closest?.[0].company.id,picked:!!preferred};
+  const selection={day,companyId:preferred?.company?.id??closest?.[0].company.id,picked:!!preferred};
   pickedPolicies.set(peerContext.name,selection);
   peerChart.hovering=false;
   showPeerQuote(panel,selection);
@@ -1415,12 +1506,44 @@ const timelineKind = plot => plot.classList.contains('price-scroll') ? 'company'
 function timelinePosition(event, plot) {
  const svg=plot.querySelector('svg');
  const point=new DOMPoint(event.clientX,event.clientY).matrixTransform(svg.getScreenCTM().inverse());
- return (point.x-68)/(timelineKind(plot)==='company'?880:878);
+ return timelineKind(plot)==='company'?(point.x-68)/880:(point.x-peerLeft)/peerWidth;
 }
-let timelineDrag, suppressTimelineClick=false;
+let timelineDrag, suppressTimelineClick=false,pinch=null;
+function fingerPair(ev,plot){
+ const [a,b]=ev.touches;
+ const mid={clientX:(a.clientX+b.clientX)/2,clientY:(a.clientY+b.clientY)/2};
+ return {distance:Math.max(12,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)),anchor:Math.min(1,Math.max(0,timelinePosition(mid,plot)))};
+}
+const fingers=new Map();
+document.addEventListener('pointerdown',ev=>{
+ if(ev.pointerType!=='touch')return;
+ if(ev.isPrimary){fingers.clear();pinch=null;}
+ const plot=ev.target.closest('.peer-plot');
+ if(!plot)return;
+ fingers.set(ev.pointerId,ev);
+ if(fingers.size!==2)return;
+ timelineDrag=null;
+ plot.classList.remove('price-window-dragging');
+ for(const key of fingers.keys())plot.setPointerCapture(key);
+ pinch={plot,range:currentTimeline('peer').range,...fingerPair({touches:[...fingers.values()]},plot)};
+},true);
+document.addEventListener('pointermove',ev=>{
+ if(!fingers.has(ev.pointerId))return;
+ fingers.set(ev.pointerId,ev);
+ if(!pinch||fingers.size!==2)return;
+ const {plot,range:[a,b],distance,anchor}=pinch;
+ const next=fingerPair({touches:[...fingers.values()]},plot);
+ const span=Math.max(7*chartDay,(b-a)*distance/next.distance);
+ const start=a+(b-a)*anchor-span*next.anchor;
+ redrawTimeline('peer',[start,start+span]);
+},true);
+for(const type of ['pointerup','pointercancel'])document.addEventListener(type,ev=>{
+ fingers.delete(ev.pointerId);
+ if(fingers.size<2)pinch=null;
+},true);
 document.addEventListener('pointerdown',event=>{
  const plot=timelineTarget(event.target);
- if(!plot||event.button!==0||event.target.closest('[data-price-marker],[data-peer-event]'))return;
+ if(pinch||!plot||event.button!==0||event.target.closest('[data-price-marker],[data-peer-event]'))return;
  const kind=timelineKind(plot);
  const {full,range}=currentTimeline(kind);
  if(full[0]===range[0]&&full[1]===range[1])return;
@@ -1550,7 +1673,7 @@ function policyReport(){
   }).join('');
   return '<section class="report-stage'+(date===highlightedPolicy[name]?' report-stage-key':'')+'" id="disclosures-'+e(start)+'"><header>'+(date?'<time datetime="'+e(date)+'">'+e(date)+'</time>':'')+'<h2>'+e(title)+'</h2><p>'+e(lead)+'</p><small class="report-meta">披露期间：'+e(start)+' 至 '+e(end?dayString(dateValue(end)-chartDay):policyPriceRanges[name][1])+'</small></header><table class="report-companies"><thead><tr><th scope="col">公司</th><th scope="col">相关披露</th></tr></thead><tbody>'+rows+'</tbody></table></section>';
  }).join('');
- return '<article class="policy-report">'+head(name,'监管政策演进、上市公司披露原文及股价表现')+(name==='助贷'?'<p class="peer-context">2017 年现金贷整顿对助贷合作提出监管要求。2020 年，商业银行互联网贷款监管框架确立。2025 年，金融监管总局发布商业银行互联网助贷专项规定。 '+link(cashLoan2017.source_url,'2017 年报道')+' · '+link('https://www.nfra.gov.cn/cn/view/pages/ItemDetail.html?docId=1203726','2025 年监管说明')+'</p>':'')+policyPriceComparison(name,companies,dates)+'<div class="report-stages"><h2 class="report-disclosure-heading">相关披露</h2><p class="response-market-note">引号内为原文摘录。悬停“原文”可预览截图，点击可查看来源。行情按上市地交易时段划分。盘前、盘中公布采用当日收盘涨跌幅，盘后或休市日公布采用下一交易日收盘涨跌幅。诉讼事项按所列起诉日或裁定日展示行情。</p>'+sections+'</div>'+'</article>';
+ return '<article class="policy-report">'+head(name,'监管政策演进、上市公司披露原文及股价表现')+(name==='助贷'?'<p class="peer-context">2017 年现金贷整顿对助贷合作提出监管要求。2020 年，商业银行互联网贷款监管框架确立。2025 年，金融监管总局发布商业银行互联网助贷专项规定。 '+link(cashLoan2017.source_url,'2017 年报道')+' · '+link('https://www.nfra.gov.cn/cn/view/pages/ItemDetail.html?docId=1203726','2025 年监管说明')+'</p>':'')+policyPriceComparison(name,companies,dates)+'<div class="report-stages"><h2 class="report-disclosure-heading">相关披露</h2><p class="response-market-note">引号内为原文摘录。'+(touchUI.matches?'轻点“原文”预览截图，点图片打开来源。':'悬停“原文”可预览截图，点击可查看来源。')+'行情按上市地交易时段划分。盘前、盘中公布采用当日收盘涨跌幅，盘后或休市日公布采用下一交易日收盘涨跌幅。诉讼事项按所列起诉日或裁定日展示行情。</p>'+sections+'</div>'+'</article>';
 }
 
 const renderers={overview:policyReport,policies:policyReport,compare:comparative,companies:company,cases};
