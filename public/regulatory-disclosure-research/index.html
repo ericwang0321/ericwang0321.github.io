@@ -1301,24 +1301,6 @@ function phaseCompanyDisclosure(company,items,end,start){
  return items.length?reportDisclosureDays(items):'<span class="report-missing">未检索到相关披露</span>';
 }
 const outcomeSources={"pen":"https://scjgj.beijing.gov.cn/zwxx/mtjj/202105/t20210531_2402590.html","gx":"https://www.sec.gov/Archives/edgar/data/1768259/000119312520300244/d18420dex991.htm","gd":"https://www.govinfo.gov/content/pkg/USCOURTS-nyed-1_22-cv-07966/pdf/USCOURTS-nyed-1_22-cv-07966-0.pdf","gt":"https://www.govinfo.gov/content/pkg/USCOURTS-nyed-1_22-cv-07966/pdf/USCOURTS-nyed-1_22-cv-07966-1.pdf","ta2":"https://cases.justia.com/federal/district-courts/new-york/nysdce/1%3A2022cv01015/574468/124/0.pdf","ta":"https://www.strategicclaims.net/case/tal/","ta3":"https://www.sec.gov/Archives/edgar/data/1499620/000110465926073410/tal-20260228x20f.htm","sett":"https://www.strategicclaims.net/wp-content/uploads/sites/32/2026/05/2026-04-28-prelim-approval-order.pdf","ed":"https://www.sec.gov/Archives/edgar/data/1372920/000119312526397313/d214865dex991.pdf","co":"https://www.sec.gov/Archives/edgar/data/1659494/000110465921094031/tm2122177d1_ex99-1.htm","ea":"https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0916/2021091600011.pdf","rl":"https://www.ktmc.com/new-cases/rlx-technology-inc","rlx":"https://www.sec.gov/Archives/edgar/data/1828365/000110465923047999/rlx-20221231x20f.htm","jj2":"https://www.nbd.com.cn/articles/2021-09-13/1911122.html","qp":"https://ir.qifu.tech/news-releases/news-release-details/qifu-technology-announces-fourth-quarter-and-full-year-2024","qc":"https://www.sec.gov/Archives/edgar/data/1741530/000110465926100792/tm2623873d1_ex99-1.htm","qf":"https://www.ktmc.com/qfin-qfin-holdings-inc-class-action-lawsuit/","xp2":"https://www.sec.gov/Archives/edgar/data/1725033/000110465925025629/tm259637d1_ex99-1.htm","xx":"https://www.sec.gov/Archives/edgar/data/1725033/000110465925079858/tm2523386d1_ex99-1.htm","xs":"https://www.sec.gov/Archives/edgar/data/1725033/000110465926099830/tm2623589d1_ex99-1.htm","v26":"https://www.vcredit.com/media/1831/2025042400625_c.pdf","vc":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0331/2026033103896_c.pdf","ys":"https://www.sec.gov/Archives/edgar/data/1631761/000121390026032058/ea028239601ex99-1.htm","claim":"https://openclassactions.com/lawsuits/qfin-holdings-securities-class-action.php"};
-const outcomeRows={
-EDU:['管理层提示行政成本可能上升。7 月 23 日表示尚未收到正式通知。','取消季度业绩发布，停止义务教育学科培训，随后披露大额退租费用。','2021 年 4 月电话会未估算全面停课情形下的退租成本。','公司承担提前解约费用。投资者另就业务及合规陈述提起诉讼。','EDU-13 EDU-08 ed'],
-TAL:['7 月 23 日表示文件尚未正式公布，公司尚未收到正式通知。','取消原定业绩发布，宣布年底前停止相关培训，并披露该业务占上财年收入的绝大部分。','7 月 23 日公告未量化停止培训对收入的影响。','学而思因价格违法被罚 50 万元。业务终止后的合规陈述又引发独立诉讼。','TAL-10 TAL-05 pen ta3'],
-GOTU:['2020 年第三季度销售费用达 20.56 亿元。次年 5 月管理层介绍预收费监管及合规团队安排。','暂停短期业绩指引，停止相关学科辅导，重组中计提无形资产减值。','5 月电话会未量化退出学科培训后的收入及获客投入损失。','2022 年一季度收入同比下降 62.7%。管理层将下降主要归因于退出业务等组织调整。','gx GOTU-02 GOTU-15 GOTU-16'],
-DAO:['5 月电话会披露按主管部门要求暂停秋季课程预报名及收费。','9 月提交业务转让申请，拟转让员工、资产、负债和学生服务合同。','5 月披露未说明后续交易对价及业务处置损益。','义务教育学科培训业务列为终止经营，持续经营业绩不再包含该业务。','DAO-106 DAO-03 DAO-05'],
-COE:['7 月 20 日将二季度收入预期从 5.97–6.03 亿元下调至 5.75–5.80 亿元。','提示重大不利影响，后签约出售中国内地业务，保留国际在线英语业务。','7 月 26 日公告未量化出售业务的损益。','内地业务列为终止经营。7 月 20 日的下调早于正式公布，不能直接归因于该文件。','co COE-105 COE-01 COE-03'],
-EAST:['当时名为新东方在线。年报列明公司曾于 7 月 23 日就政策消息发布公告。','宣布于 11 月底前停止中国内地义务教育学科培训，12 月启动直播电商。','停业公告未给出直播电商弥补原业务收入的时间表。','新东方在线因价格违法被罚 50 万元。后续经营重心逐步转向电商。','ea EAST-01 EAST-02 pen'],
-RLX:['招股书提示监管趋严风险。草案公布后仍提供二季度收入和利润指引，两项实际值均低于指引，年底暂停指引。','暂停扩店及推出新品，随后披露旧品停供对销售的影响。','早期指引未单列渠道补贴回收风险及停供损失。','可充电烟具出货量从 2021 年的 1,950 万台降至 2022 年的 490 万台。','RLX-12 RLX-02 RLX-06 rlx'],
-SMOORE:['中报披露网络销售限制，后续说明草案适用产品范围仍待明确。','披露许可证申请进展，并分别列示国内及出口收入。','相关中报未单列监管变化对国内订单的影响金额。','国内收入由 2021 年的 46.73 亿元降至 2022 年的 22.46 亿元，占比由 34% 降至 18.5%。','SMOORE-13 SMOORE-02 SMOORE-04'],
-JINJIA:['2021 年 9 月披露上半年新型烟草收入 4,256 万元，同比增长 290.1%。','业绩说明会披露申领牌照计划，中报确认两家子公司获证。','申领阶段未量化审批延迟可能造成的订单或利润损失。','两家子公司取得生产许可。新型烟草收入包含多类业务，无法据此推算电子烟利润。','jj2 JINJIA-01 JINJIA-05 JINJIA-08'],
-QFIN:['3 月预计一季度净利润为 17.5–18.5 亿元。','披露导流业务备选方案，后表示原有 3% 稳态变现率目标难以维持。','早期指引未量化不同合作模式下的长期变现率。','2026 年二季度净利润同比下降 76.8%，其中包括约 5 亿元一次性税务费用。','qp QFIN-17 QFIN-13 qc'],
-FINV:['预计全年收入为 144–150 亿元。','与银行调整产品及支付流程，将全年收入指引下调至 131–137 亿元。','未单独列示流程改造对收入的影响金额。','全年收入约 136 亿元，低于年初指引，处于修订后的区间内。','FINV-01 FINV-05 FINV-10 FINV-15'],
-LX:['预计全年放款规模同比持平至个位数增长，净利润显著增长。','新规实施前停止撮合实际年利率超过 24% 的贷款，缩减存量担保类业务。','相关披露未量化退出高利率业务的独立利润影响。','预计四季度交易量及净利润环比下降，全年净利润仍增长约 52.5%。','LX-13 LX-14 LX-03 LX-05'],
-JFIN:['全年贷款撮合额目标为 1,370–1,420 亿元。','8 月重申目标，后下调至 1,278–1,298 亿元，并收紧审核标准。','未将资金流动性变化与信贷风险对撮合额的影响分别量化。','全年撮合额 1,290 亿元，较原目标下限低 80 亿元，符合修订后指引。','JFIN-02 JFIN-04 JFIN-07 JFIN-09'],
-XYF:['3 月预计全年撮合及放款额为 1,344–1,384 亿元。','过渡期内二季度撮合及放款额同比增长 71.4%，此后收紧核心渠道授信标准。','规模指引未量化新增贷款在定价受限情形下的预期损失。','2026 年二季度在贷余额同比下降 61.5%，净利润同比下降 91.1%。','xp2 xx XYF-08 xs'],
-VFIN:['2024 年净利润为 4.78 亿元。','在新规实施前培训客服，实施后收紧授信并减少部分贷款投放。','年度业绩未将助贷新规的单独损益与信贷环境影响分开列示。','2025 年净亏损 5.60 亿元，较上年由盈转亏。','v26 VFIN-03 VFIN-01 vc'],
-YRD:['预计全年收入为 55–65 亿元。','披露服务费下降及主动压降撮合规模，预计四季度收入为 14–16 亿元。','未单独量化服务费率调整与主动缩量分别造成的收入减少。','四季度收入 9.58 亿元，低于指引，净亏损 8.82 亿元。','YRD-01 YRD-02 YRD-03 ys']
-};
 const consequences={
 '双减':[
  ['高途｜获客投入与亏损','2020 年第三季度，销售费用由上年同期的 3.30 亿元增至 20.56 亿元，公司将增长主要归因于市场推广及销售人员薪酬。同期净利润由盈利 190 万元转为亏损 9.33 亿元。亏损发生在“双减”公布前，反映扩张期的成本压力。','gx'],
@@ -1343,13 +1325,9 @@ function outcomeRefs(keys){
  const urls=keys.split(' ').map(k=>outcomeSources[k]||disclosureSources[k]||R[k]?.source_url);
  return '<span class="impact-links">'+[...new Set(urls)].map((url,i)=>link(url,'原文'+(urls.length>1?' '+(i+1):''))).join('')+'</span>';
 }
-function impactReport(n,companies){
- const rows=companies.map(c=>{
- const [pre,post,gap,result,refs]=outcomeRows[c.id];
- return '<tr><th scope="row">'+e(c.name.split(' ')[0])+'</th>'+[pre,post,gap,result].map((t,i)=>'<td data-label="'+['公布前','公布后','未量化事项','后续结果'][i]+'">'+e(t)+(i===3?outcomeRefs(refs):'')+'</td>').join('')+'</tr>';
- }).join('');
+function impactReport(n){
  const notes=consequences[n].map(([title,body,refs])=>'<article><h4>'+e(title)+'</h4><p>'+e(body)+'</p>'+outcomeRefs(refs)+'</article>').join('');
- return '<section class="impact"><h2>政策前后披露对照</h2><p>以 '+highlightedPolicy[n]+' 正式公布日为界，公布当日计入政策后。未量化事项仅指所列文件未单独提供测算，不代表公司未履行披露义务。</p><table><thead><tr><th>公司</th><th>公布前</th><th>公布后</th><th>未量化事项</th><th>后续结果</th></tr></thead><tbody>'+rows+'</tbody></table><h2>扩张风险、经营后果与诉讼进展</h2><div class="impact-notes">'+notes+'</div></section>';
+ return '<section class="impact"><h2>扩张风险、经营后果与诉讼进展</h2><div class="impact-notes">'+notes+'</div></section>';
 }
 
 function policyReport(){
@@ -1369,7 +1347,7 @@ function policyReport(){
   }).join('');
   return '<section class="report-stage'+(date===highlightedPolicy[name]?' report-stage-key':'')+'" id="disclosures-'+e(start)+'"><header>'+(date?'<time datetime="'+e(date)+'">'+e(date)+'</time>':'')+'<h2>'+e(title)+'</h2><p>'+e(lead)+'</p><small class="report-meta">披露期间：'+e(start)+' 至 '+e(end?dayString(dateValue(end)-chartDay):policyPriceRanges[name][1])+'</small></header><table class="report-companies"><thead><tr><th scope="col">公司</th><th scope="col">相关披露</th></tr></thead><tbody>'+rows+'</tbody></table></section>';
  }).join('');
- return '<article class="policy-report">'+head(name,'监管政策演进、上市公司相关披露及股价表现')+(name==='助贷'?'<p class="peer-context">2017 年现金贷整顿对助贷合作提出监管要求。2020 年，商业银行互联网贷款监管框架确立。2025 年，金融监管总局发布商业银行互联网助贷专项规定。 '+link(cashLoan2017.source_url,'2017 年报道')+' · '+link('https://www.nfra.gov.cn/cn/view/pages/ItemDetail.html?docId=1203726','2025 年监管说明')+'</p>':'')+policyPriceComparison(name,companies,dates)+impactReport(name,companies)+'<div class="report-stages"><h2 class="report-disclosure-heading">公司相关披露及股价表现</h2><p class="response-market-note">按上市地交易时段划分。盘前、盘中公布采用当日收盘涨跌幅，盘后或休市日公布采用下一交易日收盘涨跌幅。法院裁定仅按裁定日期列示当日涨跌幅。</p>'+sections+'</div></article>';
+ return '<article class="policy-report">'+head(name,'监管政策演进、上市公司相关披露及股价表现')+(name==='助贷'?'<p class="peer-context">2017 年现金贷整顿对助贷合作提出监管要求。2020 年，商业银行互联网贷款监管框架确立。2025 年，金融监管总局发布商业银行互联网助贷专项规定。 '+link(cashLoan2017.source_url,'2017 年报道')+' · '+link('https://www.nfra.gov.cn/cn/view/pages/ItemDetail.html?docId=1203726','2025 年监管说明')+'</p>':'')+policyPriceComparison(name,companies,dates)+'<div class="report-stages"><h2 class="report-disclosure-heading">公司相关披露及股价表现</h2><p class="response-market-note">按上市地交易时段划分。盘前、盘中公布采用当日收盘涨跌幅，盘后或休市日公布采用下一交易日收盘涨跌幅。法院裁定仅按裁定日期列示当日涨跌幅。</p>'+sections+'</div>'+impactReport(name)+'</article>';
 }
 
 const renderers={overview:policyReport,policies:policyReport,compare:comparative,companies:company,cases};
