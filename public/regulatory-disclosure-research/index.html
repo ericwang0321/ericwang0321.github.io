@@ -136,7 +136,9 @@ table.grouped-matrix td:first-child{position:static;min-width:98px;background:in
 .peer-hover-values{display:flex;align-items:center;gap:10px;min-width:0;overflow-x:auto;scrollbar-width:thin}
 .peer-hover-values span{flex:none}
 .peer-hover-company{font-weight:700}
-.peer-cursor{pointer-events:none}
+.peer-cursor,.peer-marker line{pointer-events:none}
+.peer-plot [data-peer-line]{pointer-events:stroke;cursor:pointer}
+.peer-plot [data-peer-line].chosen-line{stroke-width:2.35}
 .peer-cursor .peer-hover-line{stroke:#315f51;stroke-width:1.25;vector-effect:non-scaling-stroke}
 .peer-cursor line{stroke:#557168;stroke-dasharray:3 3}
 .peer-cursor circle{fill:white;stroke-width:2}
@@ -1084,6 +1086,7 @@ function showPeerQuote(panel, selection) {
  showPeerToolbar(panel,toolbarQuote?.[1].day??day,selection.picked&&toolbarQuote?toolbarQuote.slice(0,2):toolbarQuote);
  if(!toolbarQuote&&focusedQuote)panel.querySelector('.peer-hover-values').textContent=focusedCompany.caption+' · '+focusedQuote[2];
  drawPeerCursor(panel,day,quotes,selection.companyId);
+ panel.querySelectorAll('[data-peer-line]').forEach(el=>el.classList.toggle('chosen-line',!!selection.picked&&el.dataset.peerLine===selection.companyId));
  peerChart.active = selection;
  peerChart.hovering=false;
 }
@@ -1146,6 +1149,32 @@ function trackPeerPointer(event,pin=false) {
  if(point.x<peerLeft||point.x>peerLeft+peerWidth||point.y<8||point.y>peerBottom+2||(!marker&&!visibleDays.length)){
   restorePeerToolbar(panel);
   return;
+ }
+ if(pin&&!marker){
+  const direct=event.target.dataset.peerLine;
+  let best=(event.pointerType==='touch'?14:7)/svg.getScreenCTM().a,hit;
+  for(const s of series){
+   if(direct&&s.company.id!==direct)continue;
+   let prev;
+   for(const d of visibleDays){
+    const row=s.rows.get(d);
+    if(row?.indexed==null)continue;
+    const cur={x:x(d),y:y(row.indexed),day:d};
+    const a=prev||cur,dx=cur.x-a.x,dy=cur.y-a.y;
+    const t=Math.max(0,Math.min(1,((point.x-a.x)*dx+(point.y-a.y)*dy)/(dx*dx+dy*dy||1)));
+    const dist=Math.hypot(point.x-a.x-t*dx,point.y-a.y-t*dy);
+    if(dist<=best){
+     best=dist;
+     hit={day:t<.5?a.day:d,companyId:s.company.id,picked:true};
+    }
+    prev=cur;
+   }
+  }
+  if(hit){
+   pickedPolicies.set(peerContext.name,hit);
+   showPeerQuote(panel,hit);
+   return;
+  }
  }
  const policyEvent=marker?milestones[Number(marker.dataset.peerEvent)]:null;
  const day=policyEvent?.date??visibleDays.reduce((nearest,candidate)=>
