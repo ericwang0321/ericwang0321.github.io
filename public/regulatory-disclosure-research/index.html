@@ -430,7 +430,12 @@ body:has(#touch-source[open]){overflow:hidden}
 #policy-prices{scroll-margin-top:90px}
 @media(max-width:850px){.annual article:not([hidden]),.finding{display:block}.annual h3{margin-bottom:10px}.annual h3 small{display:inline}.brief,.annual article{padding:12px 14px}.policy-report button[data-jump],.excerpt a{padding:6px;font-size:13px}.brief-title{gap:4px}.policy-report .brief-title h2{font-size:16px}.excerpt a{margin-top:-6px}.finding>b{display:block}}
 </style>
-</head>
+<style>
+.finding a.primary-ref{color:#a62f38;font-weight:650;text-decoration:underline;text-decoration-color:#d8a9ab;text-underline-offset:3px;text-decoration-thickness:1px;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+.finding a.primary-ref:hover,.finding a.primary-ref:focus-visible{background:#fff0eb;color:#881b23;text-decoration-color:currentColor}
+@media(max-width:850px){.finding a.primary-ref{padding-block:3px}.finding{line-height:1.95}}
+@media(max-width:420px){#touch-source .shot-nav{gap:5px;padding-inline:6px;font-size:13px}.shot-nav button,.shot-nav a{padding-inline:4px;font-size:13px}}
+</style></head>
 <body>
 <dialog id="touch-source" aria-label="原文截图"><div class="shot-nav"><strong>原文截图</strong><button type="button">放大</button><a target="_blank" rel="noopener">打开来源 ↗</a><button type="button">关闭</button></div><a class="shot-body" target="_blank" rel="noopener"></a></dialog>
 <a class="skip sr" href="#main">跳至正文</a>
@@ -884,6 +889,9 @@ function openTouchSource(anchor){
  hideDisclosurePreview();
  const id=anchor.dataset.disclosureShot;
  shotBody.replaceChildren();
+ const jump=anchor.dataset.jump;
+ touchSource.querySelector('.shot-nav strong').textContent=jump?'点图看披露':'原文截图';
+ shotBody.onclick=jump?ev=>{ev.preventDefault();jumpToEvidence(jump)}:null;
  shotBody.classList.remove('large');
  magnify.textContent='放大';
  touchSource.querySelector('.shot-nav a').href=shotBody.href=anchor.href;
@@ -891,7 +899,7 @@ function openTouchSource(anchor){
   const img=new Image();
   img.alt='正在加载原文截图…';
   img.onerror=()=>{img.alt='截图加载失败，轻点查看原文件'};
-  img.onload=()=>{img.alt='原文段落，轻点打开来源'};
+  img.onload=()=>{img.alt=jump?'轻点定位对应披露':'原文段落，轻点打开来源'};
   img.src=src;shotBody.append(img);
  }
  touchSource.showModal();
@@ -943,8 +951,15 @@ function showDisclosurePreview(anchor){
   destination.append(image);
   return image;
  });
- destination.append(isSecDocument(anchor.href)?'打开 SEC 文件 ↗':'打开截图来源 ↗');
- box.append(destination);
+ if(anchor.dataset.jump){
+  destination.append('点击截图定位对应披露 ↓');
+  destination.onclick=ev=>{ev.preventDefault();jumpToEvidence(anchor.dataset.jump)};
+  box.append(destination);
+  box.insertAdjacentHTML('beforeend',link(anchor.href,'打开来源 ↗'));
+ }else{
+  destination.append(isSecDocument(anchor.href)?'打开 SEC 文件 ↗':'打开截图来源 ↗');
+  box.append(destination);
+ }
  const record=R[anchor.dataset.disclosureShot];
  if(record?.source_type==='官方电话会文字稿'&&new URL(record.source_url).origin!==new URL(anchor.href).origin){
   const official=document.createElement('a');
@@ -1806,25 +1821,41 @@ const annualRows={"EDU": [{"topic": "战略执行", "note": "FY2021 将“增长
 Object.assign(articleShots,{"annual-EDU20-5": ["risk-annual/EDU20-5.jpg"], "annual-EDU21-6": ["risk-annual/EDU21-6.jpg"], "annual-EDU22-2": ["risk-annual/EDU22-2.jpg"], "annual-EDU20-1": ["risk-annual/EDU20-1.jpg"], "annual-EDU21-1": ["risk-annual/EDU21-1.jpg"], "annual-EDU22-1": ["risk-annual/EDU22-1.jpg"], "annual-TAL20-4": ["risk-annual/TAL20-4.jpg"], "annual-TAL21-4": ["risk-annual/TAL21-4.jpg"], "annual-TAL22-3": ["risk-annual/TAL22-3.jpg"], "annual-TAL22-11": ["risk-annual/TAL22-11.jpg"], "annual-GOTU20-5": ["risk-annual/GOTU20-5.jpg"], "annual-GOTU21-4": ["risk-annual/GOTU21-4.jpg"], "annual-GOTU22-4": ["risk-annual/GOTU22-4.jpg"], "annual-DAO20-1": ["risk-annual/DAO20-1.jpg"], "annual-DAO21-1": ["risk-annual/DAO21-1.jpg"], "annual-DAO22-1": ["risk-annual/DAO22-1.jpg"], "annual-COE20-1": ["risk-annual/COE20-1.jpg"], "annual-COE21-1": ["risk-annual/COE21-1.jpg"], "annual-COE22-1": ["risk-annual/COE22-1.jpg"], "annual-RLX20-2": ["risk-annual/RLX20-2.jpg"], "annual-RLX21-2": ["risk-annual/RLX21-2.jpg"], "annual-RLX22-2": ["risk-annual/RLX22-2.jpg"], "annual-RLX23-2": ["risk-annual/RLX23-2.jpg"], "annual-RLX20-3": ["risk-annual/RLX20-3.jpg"], "annual-RLX21-3": ["risk-annual/RLX21-3.jpg"], "annual-RLX22-3": ["risk-annual/RLX22-3.jpg"], "annual-RLX23-4": ["risk-annual/RLX23-4.jpg"], "annual-RLX23-3": ["risk-annual/RLX23-3.jpg"], "annual-QFIN24-11": ["risk-annual/QFIN24-11.jpg"], "annual-QFIN25-11": ["risk-annual/QFIN25-11.jpg"], "annual-QFIN25-12": ["risk-annual/QFIN25-12.jpg"], "annual-FINV24-26": ["risk-annual/FINV24-26.jpg"], "annual-FINV25-26": ["risk-annual/FINV25-26.jpg"], "annual-LX24-41": ["risk-annual/LX24-41.jpg"], "annual-LX25-41": ["risk-annual/LX25-41.jpg"], "annual-JFIN24-29": ["risk-annual/JFIN24-29.jpg"], "annual-JFIN25-28": ["risk-annual/JFIN25-28.jpg"], "annual-JFIN25-29": ["risk-annual/JFIN25-29.jpg"], "annual-XYF24-5": ["risk-annual/XYF24-5.jpg"], "annual-XYF25-4": ["risk-annual/XYF25-4.jpg"], "annual-XYF25-5": ["risk-annual/XYF25-5.jpg"], "annual-YRD24-19": ["risk-annual/YRD24-19.jpg"], "annual-YRD25-19": ["risk-annual/YRD25-19.jpg"], "annual-YRD25-24": ["risk-annual/YRD25-24.jpg"], "annual-EAST20p18": ["risk-annual/EAST20p18.jpg"], "annual-EAST21p14": ["risk-annual/EAST21p14.jpg"], "annual-SM21p189": ["risk-annual/SM21p189.jpg"], "annual-SM22p160": ["risk-annual/SM22p160.jpg"], "annual-JJ21p37": ["risk-annual/JJ21p37.jpg"], "annual-JJ22p33": ["risk-annual/JJ22p33.jpg"], "annual-VF24p6": ["risk-annual/VF24p6.jpg"], "annual-VF25p6": ["risk-annual/VF25p6.jpg"]});
 const findings={
 '双减':[
-['政策前的判断','2021 年 4 月 20 日，新东方预计新要求将推高短期行政成本，对收入影响有限。5 月 18 日，网易有道已披露暂停秋季提前招生和收费。','EDU-13 新东方|DAO-106 有道'],
-['价格处罚','4 月 25 日，北京市市场监管局通报，跟谁学、学而思、新东方在线和高思因价格违法分别受到警告及 50 万元罚款。','pen 处罚通报'],
-['业绩披露调整','7 月政策公布后，新东方和好未来取消原定业绩发布，高途宣布暂停提供近期业绩指引。','EDU-03 新东方|TAL-02 好未来|GOTU-02 高途'],
-['好未来诉讼结果','纽约案中，法院认定原告对虚假陈述及欺诈意图的指控缺乏充分事实依据，驳回诉请，原告放弃修改诉状，案件于 2026 年 11 月结案。新泽西案双方达成 1,410 万美元和解方案，获法院初步批准。','TAL-07 裁定|ta2 结案|sett 新泽西案'],
-['高途诉讼进展','法院驳回针对 2021 年 3 月 5 日电话会陈述的诉请，保留其余诉请继续审理。','gd 裁定原文']],
+['政策前的判断','2021 年 4 月 20 日，<a class="primary-ref" data-disclosure-shot="EDU-13" data-jump="EDU-13">新东方</a>预计新要求将推高短期行政成本，对收入影响有限。5 月 18 日，<a class="primary-ref" data-disclosure-shot="DAO-106" data-jump="DAO-106">网易有道</a>已披露暂停秋季提前招生和收费。'],
+['价格处罚','4 月 25 日，北京市市场监管局通报，跟谁学、学而思、新东方在线和高思因价格违法分别受到警告及 <a class="primary-ref" data-disclosure-shot="pen" data-jump="pen">50 万元罚款</a>。'],
+['业绩披露调整','7 月政策公布后，<a class="primary-ref" data-disclosure-shot="EDU-03" data-jump="EDU-03">新东方</a>和<a class="primary-ref" data-disclosure-shot="TAL-02" data-jump="TAL-02">好未来</a>取消原定业绩发布，<a class="primary-ref" data-disclosure-shot="GOTU-02" data-jump="GOTU-02">高途</a>宣布暂停提供近期业绩指引。'],
+['好未来诉讼结果','纽约案中，法院认定原告对虚假陈述及欺诈意图的指控缺乏充分事实依据，<a class="primary-ref" data-disclosure-shot="TAL-07" data-jump="TAL-07">驳回诉请</a>，原告放弃修改诉状，案件于 2026 年 11 月<a class="primary-ref" data-disclosure-shot="ta2" data-jump="ta2">结案</a>。新泽西案双方达成 <a class="primary-ref" data-disclosure-shot="sett" data-jump="sett">1,410 万美元</a>和解方案，获法院初步批准。'],
+['高途诉讼进展','法院驳回针对 2021 年 3 月 5 日<a class="primary-ref" data-disclosure-shot="gd" data-jump="gd">电话会陈述</a>的诉请，保留其余诉请继续审理。']],
 '电子烟':[
-['上市时的风险提示','雾芯科技在 2021 年 1 月招股书中提示，中国电子烟监管趋严的风险。两个月后，相关条例修订草案公开征求意见。','RLX-12 招股书'],
-['业绩指引与实际结果','雾芯科技预计 2021 年第二季度净收入超过 28.5 亿元、Non-GAAP 净利润超过 7.2 亿元，实际分别为 25.414 亿元和 6.518 亿元，均低于指引。12 月，公司暂停提供当季及次年指引。','RLX-01 指引|RLX-02 业绩|RLX-06 电话会'],
-['过渡期的业务调整','雾芯科技披露暂停扩店和推出新品。思摩尔国际披露生产许可证的有效期，劲嘉股份分别列明旗下企业取得的雾化物生产和电子烟代加工资质。','RLX-16 雾芯|SMOORE-03 思摩尔|JINJIA-05 劲嘉'],
-['招股书诉讼结果','法院指出，雾芯科技的发行文件已列明许可要求、税负上升等风险及其对经营的影响。2022 年 9 月，法院驳回投资者起诉。2023 年 11 月，美国第二巡回上诉法院维持原判，雾芯科技胜诉。','RLX-dismiss 一审|RLX-11 上诉结果']],
+['上市时的风险提示','<a class="primary-ref" data-disclosure-shot="RLX-12" data-jump="RLX-12">雾芯科技</a>在 2021 年 1 月招股书中提示，中国电子烟监管趋严的风险。两个月后，相关条例修订草案公开征求意见。'],
+['业绩指引与实际结果','<a class="primary-ref" data-disclosure-shot="RLX-01" data-jump="RLX-01">雾芯科技</a>预计 2021 年第二季度净收入超过 28.5 亿元、Non-GAAP 净利润超过 7.2 亿元，实际分别为 <a class="primary-ref" data-disclosure-shot="RLX-02" data-jump="RLX-02">25.414 亿元</a>和 <a class="primary-ref" data-disclosure-shot="RLX-02b" data-jump="RLX-02b">6.518 亿元</a>，均低于指引。12 月，公司<a class="primary-ref" data-disclosure-shot="RLX-06" data-jump="RLX-06">暂停提供当季及次年指引</a>。'],
+['过渡期的业务调整','<a class="primary-ref" data-disclosure-shot="RLX-16" data-jump="RLX-16">雾芯科技</a>披露暂停扩店和推出新品。<a class="primary-ref" data-disclosure-shot="SMOORE-03" data-jump="SMOORE-03">思摩尔国际</a>披露生产许可证的有效期，<a class="primary-ref" data-disclosure-shot="JINJIA-05" data-jump="JINJIA-05">劲嘉股份</a>分别列明旗下企业取得的雾化物生产和电子烟代加工资质。'],
+['招股书诉讼结果','法院指出，雾芯科技的发行文件已列明许可要求、税负上升等风险及其对经营的影响。2022 年 9 月，法院<a class="primary-ref" data-disclosure-shot="RLX-dismiss" data-jump="RLX-dismiss">驳回投资者起诉</a>。2023 年 11 月，美国第二巡回上诉法院<a class="primary-ref" data-disclosure-shot="RLX-11" data-jump="RLX-11">维持原判</a>，雾芯科技胜诉。']],
 '助贷':[
-['实施前的披露差异','2025 年 4 月新规公布后，奇富科技在 8 月披露正与金融机构评估多套备选方案。小赢科技同期表示，第二季度互联网贷款监管环境保持稳定。','QFIN-17 奇富|XYF-114 小赢'],
-['实施后的合规措施','乐信披露，截至 10 月 1 日已全面停止撮合年化利率超过 24% 的贷款。小赢科技在 11 月披露，绝大多数合作机构已完成白名单准入。','LX-14 乐信|XYF-11 小赢'],
-['收入指引下调','信也科技将 2025 年全年收入指引由 3 月的 144 亿至 150 亿元下调至 11 月的 131 亿至 137 亿元，上下限均下调 13 亿元。','FINV-01 3 月|FINV-05 11 月'],
-['撮合规模下调','嘉银科技将全年贷款撮合量指引由 8 月的 1,370 亿至 1,420 亿元下调至 11 月的 1,278 亿至 1,298 亿元。','JFIN-04 8 月|JFIN-07 11 月'],
-['证券诉讼','2026 年 9 月 28 日，纽约东区联邦法院登记针对奇富科技的起诉状，案号为 1:26-cv-06024。','QFIN-claim 法院案卷']]
+['实施前的披露差异','2025 年 4 月新规公布后，<a class="primary-ref" data-disclosure-shot="QFIN-17" data-jump="QFIN-17">奇富科技</a>在 8 月披露正与金融机构评估多套备选方案。<a class="primary-ref" data-disclosure-shot="XYF-114" data-jump="XYF-114">小赢科技</a>同期表示，第二季度互联网贷款监管环境保持稳定。'],
+['实施后的合规措施','<a class="primary-ref" data-disclosure-shot="LX-14" data-jump="LX-14">乐信</a>披露，截至 10 月 1 日已全面停止撮合年化利率超过 24% 的贷款。<a class="primary-ref" data-disclosure-shot="XYF-11" data-jump="XYF-11">小赢科技</a>在 11 月披露，绝大多数合作机构已完成白名单准入。'],
+['收入指引下调','<a class="primary-ref" data-disclosure-shot="FINV-01" data-jump="FINV-01">信也科技</a>将 2025 年全年收入指引由 3 月的 144 亿至 150 亿元下调至 11 月的 <a class="primary-ref" data-disclosure-shot="FINV-05" data-jump="FINV-05">131 亿至 137 亿元</a>，上下限均下调 13 亿元。'],
+['撮合规模下调','<a class="primary-ref" data-disclosure-shot="JFIN-04" data-jump="JFIN-04">嘉银科技</a>将全年贷款撮合量指引由 8 月的 1,370 亿至 1,420 亿元下调至 11 月的 <a class="primary-ref" data-disclosure-shot="JFIN-07" data-jump="JFIN-07">1,278 亿至 1,298 亿元</a>。'],
+['证券诉讼','2026 年 9 月 28 日，纽约东区联邦法院登记针对<a class="primary-ref" data-disclosure-shot="QFIN-claim" data-jump="QFIN-claim">奇富科技</a>的起诉状，案号为 1:26-cv-06024。']]
 };
+
 function overviewNotes(name){
- return '<section class="brief"><div class="brief-title"><h2>披露要点</h2><button data-jump="annual">年报风险对照 ↓</button></div>'+findings[name].map(([label,body,refs])=>'<div class="finding"><b>'+label+'</b><div>'+body+' '+refs.split('|').map(ref=>{let [id,...rest]=ref.split(' ');return '<button data-jump="'+id+'">'+rest.join(' ')+' ↓</button>'}).join('')+'</div></div>').join('')+'</section>'
+ return '<section class="brief"><div class="brief-title"><h2>披露要点</h2><button data-jump="annual">年报风险对照 ↓</button></div>'+findings[name].map(([label,body])=>'<div class="finding"><b>'+label+'</b><div>'+body+'</div></div>').join('')+'</section>'
+}
+function evidenceFor(id){
+ return document.querySelector('.report-stages [data-disclosure-shot="'+id+'"]')||$(id)?.querySelector('a')
+}
+function jumpToEvidence(id){
+ const el=evidenceFor(id)?.closest('li');
+ if(!el)return;
+ hideDisclosurePreview();
+ if(touchSource.open)touchSource.close();
+ const row=el.closest('[data-disclosure-company]');
+ if(row?.hidden){peerSelection.get(peerContext.name).add(row.dataset.disclosureCompany);updatePeerSelection($('policy-prices'))}
+ el.setAttribute('tabindex','-1');
+ el.focus({preventScroll:true});
+ el.scrollIntoView({block:'center'});
+ el.animate([{background:'#ffebbb'},{background:'transparent'}],{duration:2400});
 }
 function annualView(companies){
  return '<section class="annual" id="annual"><div class="brief-title"><h2>年报风险因素对照</h2><button data-jump="policy-prices">筛选公司 ↑</button></div><p>选取各公司相邻财年的重点变化。20-F 按 Item 3.D 正文风险标题的先后顺序计数，略去摘要。港股及 A 股年报标注 PDF 页码。FY 为财年，提交日为文件公开披露的日期。</p><p id="annual-empty" hidden>请在股价图上方勾选公司。</p>'+companies.map(c=>'<article data-annual="'+c.id+'"><h3>'+e(c.name.split(' ')[0])+' <small>'+e(c.ticker)+'</small></h3><div>'+annualRows[c.id].map(r=>'<div class="topic"><b>'+r.topic+'</b>　'+r.note+'<div class="annual-grid">'+r.items.map(i=>{
@@ -1835,15 +1866,12 @@ function annualView(companies){
 document.addEventListener('click',ev=>{
  const id=ev.target.closest('[data-jump]')?.dataset.jump;
  if(!id)return;
- let el=$(id)||document.querySelector('[data-disclosure-shot="'+id+'"]')?.closest('li');
+ if(ev.target.closest('.primary-ref')){ev.preventDefault();jumpToEvidence(id);return}
+ const el=$(id);
  if(!el)return;
- const row=el.closest('[data-disclosure-company]');
- if(row?.hidden){peerSelection.get(peerContext.name).add(row.dataset.disclosureCompany);updatePeerSelection($('policy-prices'))}
- if(id==='annual'&&!peerSelection.get(peerContext.name).size){$('policy-prices').querySelector('[data-peer-all]').click()}
- el.scrollIntoView({block:row?'center':'start'});
- if(row)el.animate([{background:'#ffebbb'},{background:'transparent'}],{duration:2400});
+ if(id==='annual'&&!peerSelection.get(peerContext.name).size)$('policy-prices').querySelector('[data-peer-all]').click();
+ el.scrollIntoView({block:'start'});
 });
-
 function policyReport(){
  const name=state.industry;
  const companies=companiesIn(name);
@@ -1870,6 +1898,10 @@ const renderers={overview:policyReport,policies:policyReport,compare:comparative
 function render(){
  nav();
  $('views').innerHTML=renderers[state.screen]();
+ document.querySelectorAll('.primary-ref').forEach(a=>{
+  a.href=evidenceFor(a.dataset.jump).href;
+  a.setAttribute('aria-label',a.textContent+'，查看对应披露');
+ });
  if(state.screen==='companies')selectPricePoint(0);
  const peerPanel=$('policy-prices');
  if(peerPanel&&peerChart){syncDisclosureCompanies();showPeerQuote(peerPanel,defaultPeerSelection());}
