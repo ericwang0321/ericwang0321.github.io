@@ -1122,6 +1122,13 @@ const quoteTitles={
  'QFIN-07b':'6-K · Non-GAAP', 'EAST-01b':'公司公告','EAST-interb':'中期业绩公告',yiren:'6-K'
 };
 const quoteFocus=/ceased to offer|suspended advance enrollments|significant decrease|not received official notification|unable to provide precise quantitative guidance|not to issue guidance|material adverse impact|substantial adverse impact|will cancel|ceased offering|cease offering|stopped offering|considerable costs|suspended advance enrollments|for US\$1|discontinued operations|not been published|pilot livestreaming events|preliminarily approving|\$14,100,000|DISMISSED with prejudice|motion to dismiss is (?:GRANTED|denied)|yet to rule|affirmed the District Court’s dismissal|suspension of store expansions|36% excise tax|unable to provide|cannot provide|impossible to maintain a 3% take rate|stopped facilitating loans with APRs above 24%|regulatory whitelisting|tighter credit standards|54% year-over-year|50万元顶格罚款|停止经营|终止预计|收紧信贷政策|试点直播活动|积极申请许可证|取得烟草专卖生产企业许可证|已获得有关许可证|没买过流量|迅速走红/i;
+// Classify the underlying document, independently of the topic in its caption.
+function disclosureSourceCategory(url){
+ const host=new URL(url,document.baseURI).hostname;
+ if(/(?:^|\.)(?:justia\.com|govinfo\.gov|uscourts\.gov|strategicclaims\.net)$/.test(host))return 'legal';
+ if(/(?:^|\.)gov\.cn$/.test(host))return 'regulator';
+ return 'company';
+}
 function reportDisclosure(r){
  if(r.courtRecord)return '<li id="'+e(r.record_id)+'"><span class="report-meta source-legal">'+e(r.document_type)+'</span> '+e(r.courtRecord)+' '+link(r.source_url,'查看法院文件')+'</li>';
  const id=r.record_id==='GOTU-MayCall'?'eq':r.record_id;
@@ -1132,8 +1139,7 @@ function reportDisclosure(r){
   let url=k==='eq'?'https://equibles.com/stocks/gotu/calls/2021-q1#:~:text=cross-department%20compliance%20team':outcomeSources[k]||disclosureSources[k]||disclosureSources[id]||r.source_url;
   if(['DAO-107','YRD-04','RLX-02b','DAO-04','QFIN-07b'].includes(k))url=url.split('#')[0]+'#:~:text='+encodeURIComponent(originals[k].slice(0,50).trim());
   const source=quoteTitles[k]||reportSource(r);
-  const category=['gd','gt'].includes(k)||k==='RLX-11'||/案起诉|案审理|案初步|一审|法院|诉讼|律师|结案|和解|纽约案|新泽西案/.test(source)?'legal':
-   /监管|政策|政府|管理局/.test(source)?'regulator':/报道|研报|采访/.test(source)?'media':'company';
+  const category=disclosureSourceCategory(url);
   const value=originals[k];
   if(!value)throw new Error('Missing quote '+k);
   const body=e(value).replace(quoteFocus,'<mark class="policy-keyword">$&</mark>');
