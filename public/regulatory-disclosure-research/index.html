@@ -630,7 +630,7 @@ const reportStages={
   ['2023-10-15','《校外培训行政处罚暂行办法》施行','2023-01-01',null,'教育部细化校外培训行政处罚的适用情形和程序。同期公司披露主要涉及业务转型及证券诉讼进展。']
  ],
  '电子烟':[
-  ['2019-11-01','电子烟网络销售限制','2019-11-01','2021-01-01','监管部门要求电子烟企业关闭互联网销售渠道，相关上市公司随后披露网络销售限制对业务的影响。'],
+  ['2019-11-01','电子烟网络销售限制','2019-11-01','2021-01-01','监管部门要求电子烟企业关闭互联网销售渠道。政策发布时思摩尔国际尚未上市，随后于 2020 年 9 月在上市后的中期报告中披露相关情况。'],
   ['2021-03-22','监管草案征求意见','2021-01-01','2021-11-26','征求意见稿拟对电子烟参照卷烟实施监管。雾芯科技随后公布了第二季度收入及调整后净利润指引。'],
   ['2021-11-26','条例修订与管理办法草案','2021-11-26','2022-03-11','电子烟被纳入烟草专卖监管框架，随后公布管理办法征求意见稿。'],
   ['2022-03-11','《电子烟管理办法》公布及过渡期安排','2022-03-11','2022-10-01','3 月公布《电子烟管理办法》，4 月发布《电子烟》国家标准。管理办法于 5 月施行，全国统一电子烟交易管理平台于 6 月上线。'],
@@ -808,6 +808,12 @@ function timingMarkup(timing,market){
  const source=timing[1];
  return '<small class="report-meta">'+(source&&(market.currency!=='USD'||isSecDocument(source))?link(source,phase):e(phase))+'</small>';
 }
+const offerPrices={RLX:12,'6969.HK':12.4,QFIN:16.5,FINV:13,LX:9,JFIN:10.5,XYF:9.5,'2003.HK':20};
+function listingDay(market,day){return day===market.listed&&offerPrices[market.symbol]!=null}
+function sessionChange(market,day,close,prior){
+ if(listingDay(market,day))return priceChangeMarkup(market.actualCloses.get(day),offerPrices[market.symbol]);
+ return priceChangeMarkup(close,prior,market.noTrades.has(day));
+}
 function disclosurePrice(companyId,day,records){
  const market=policyPrices[companyId];
  if(!market)return '';
@@ -816,9 +822,9 @@ function disclosurePrice(companyId,day,records){
  if(index<0)return '<small>暂无对应行情</small>';
  const [date,close]=market.prices[index];
  const prior=market.prices[index-1]?.[1];
- const label=(phase==='公布时段未确认'?'参考':date===day?'当日':'下一交易日')+'收盘涨跌幅';
+ const label=listingDay(market,date)?'上市首日收盘较发行价':(phase==='公布时段未确认'?'参考':date===day?'当日':'下一交易日')+'收盘涨跌幅';
  return '<div class="response-quotes" data-response-price="'+e(day)+'"><button type="button" class="response-price" data-quote-company="'+e(companyId)+'" data-quote-day="'+date+'" title="'+date+'"><span>'+label+'</span>'+
-  priceChangeMarkup(close,prior,market.noTrades.has(date))+'<span aria-hidden="true">↗</span></button></div>';
+  sessionChange(market,date,close,prior)+'<span aria-hidden="true">↗</span></button></div>';
 }
 function reportDisclosure(r){
  const adverse=adversePolicyRecords.has(r.record_id);
@@ -975,7 +981,7 @@ function peerToolbarValues(series,row,phase){
  return '<span class="peer-hover-company"><i style="--peer-color:'+series.color+'"></i>'+e(series.caption)+'</span>'+
   (phase!==undefined?'':(row.indexed==null?'':'<span>走势 <b>'+priceNumber(row.indexed)+'</b></span>')+
   '<span>'+(noTrade?'沿用收盘':'实际收盘')+' <b>'+closeNumber(series.actualCloses.get(row.day))+' '+e(series.currency)+'</b></span>')+
-  '<span>当日 '+priceChangeMarkup(row.close,row.prior,noTrade)+'</span>';
+  '<span>'+(listingDay(series,row.day)?'首日较发行价 ':'当日 ')+sessionChange(series,row.day,row.close,row.prior)+'</span>';
 }
 
 function showPeerQuote(panel, selection) {
@@ -984,15 +990,15 @@ function showPeerQuote(panel, selection) {
  const day = event?.date ?? selection.day;
  const quotes = series.flatMap(s => {
   const localDay=localMarketTime(s,(event&&policyTiming[day]?.[0])||day)[0];
-  if(s.listed&&localDay<s.listed)return [[s,null,'尚未上市']];
-  const rows=peerQuotesAt(s,day,event);
+  if(s.listed&&localDay<s.listed)return [[s,null,(event?'政策当日尚未上市':'当日尚未上市')+'（'+s.listed+' 上市）']];
+  const rows=peerQuotesAt(s,day,event).map(([r,l])=>[r,listingDay(s,r.day)?'上市首日，较发行价':l]);
   return rows.length?rows.map(([row,label])=>[s,row,label]):[[s,null,'该时点无行情']];
  });
  const focusedQuote=quotes.find(([s])=>s.company.id===selection.companyId);
  const focusedCompany=focusedQuote?.[0];
 
  const rows = quotes.map(([s,row,label]) => '<tr'+(s===focusedCompany?' class="peer-quote-focused"':'')+'><th scope="row"><i style="--peer-color:'+s.color+'"></i>'+e(s.caption)+'</th>'+
-  (row ? '<td>'+row.day+(label?'<small class="actual-close">'+e(label)+'</small>':'')+'</td><td>'+priceChangeMarkup(row.close,row.prior,s.noTrades.has(row.day))+'</td>' :
+  (row ? '<td>'+row.day+(label?'<small class="actual-close">'+e(label)+'</small>':'')+'</td><td>'+sessionChange(s,row.day,row.close,row.prior)+'</td>' :
    '<td colspan="2">'+label+'</td>')+'</tr>').join('');
  const stage=event?reportStages[state.industry].find(([, ,start,end])=>day>=start&&(!end||day<end)):null;
  const responseLink=stage?'<a class="peer-response-jump" href="#disclosures-'+e(stage[2])+'">查看本阶段相关披露</a>':'';
@@ -1277,9 +1283,10 @@ document.addEventListener('keydown',event=>{
  navigateTimeline(timelineKind(plot),action);
 });
 
-function phaseCompanyDisclosure(company,items,end){
+function phaseCompanyDisclosure(company,items,end,start){
  const listed=policyPrices[company.id]?.listed;
- if(listed&&end&&end<=listed)return '<span class="report-missing">尚未上市</span>';
+ if(listed&&end&&end<=listed&&!items.length)return '<span class="report-missing">本阶段尚未上市</span>';
+ if(items.length&&listed&&start<listed&&(!end||end>listed))return '<small class="report-meta">'+e(listed)+' 上市 · 以下为上市后披露</small>'+reportDisclosureDays(items);
  return items.length?reportDisclosureDays(items):'<span class="report-missing">未检索到相关披露</span>';
 }
 function policyReport(){
@@ -1295,9 +1302,9 @@ function policyReport(){
  const sections=reportStages[name].map(([date,title,start,end,lead])=>{
   const rows=companies.map(c=>{
    const items=stageRows.filter(r=>r.company_id===c.id&&r.disclosure_date>=start&&(!end||r.disclosure_date<end)).sort((a,b)=>a.disclosure_date.localeCompare(b.disclosure_date));
-   return '<tr><th scope="row">'+e(c.name.split(' ')[0])+'</th><td>'+phaseCompanyDisclosure(c,items,end)+'</td></tr>';
+   return '<tr><th scope="row">'+e(c.name.split(' ')[0])+'</th><td>'+phaseCompanyDisclosure(c,items,end,start)+'</td></tr>';
   }).join('');
-  return '<section class="report-stage'+(date===highlightedPolicy[name]?' report-stage-key':'')+'" id="disclosures-'+e(start)+'"><header>'+(date?'<time datetime="'+e(date)+'">'+e(date)+'</time>':'')+'<h2>'+e(title)+'</h2><p>'+e(lead)+'</p></header><table class="report-companies"><thead><tr><th scope="col">公司</th><th scope="col">相关披露</th></tr></thead><tbody>'+rows+'</tbody></table></section>';
+  return '<section class="report-stage'+(date===highlightedPolicy[name]?' report-stage-key':'')+'" id="disclosures-'+e(start)+'"><header>'+(date?'<time datetime="'+e(date)+'">'+e(date)+'</time>':'')+'<h2>'+e(title)+'</h2><p>'+e(lead)+'</p><small class="report-meta">披露期间：'+e(start)+' 至 '+e(end?dayString(dateValue(end)-chartDay):policyPriceRanges[name][1])+'</small></header><table class="report-companies"><thead><tr><th scope="col">公司</th><th scope="col">相关披露</th></tr></thead><tbody>'+rows+'</tbody></table></section>';
  }).join('');
  return '<article class="policy-report">'+head(name,'监管政策演进、上市公司相关披露及股价表现')+(name==='助贷'?'<p class="peer-context">2017 年现金贷整顿对助贷合作提出监管要求。2020 年，商业银行互联网贷款监管框架确立。2025 年，金融监管总局发布商业银行互联网助贷专项规定。 '+link(cashLoan2017.source_url,'2017 年报道')+' · '+link('https://www.nfra.gov.cn/cn/view/pages/ItemDetail.html?docId=1203726','2025 年监管说明')+'</p>':'')+policyPriceComparison(name,companies,dates)+'<div class="report-stages"><h2 class="report-disclosure-heading">公司相关披露及股价表现</h2><p class="response-market-note">按上市地交易时段划分。盘前、盘中公布采用当日收盘涨跌幅，盘后或休市日公布采用下一交易日收盘涨跌幅。公布时段未确认时，当日涨跌幅仅供参考。</p>'+sections+'</div></article>';
 }
