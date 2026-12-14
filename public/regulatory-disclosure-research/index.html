@@ -117,7 +117,7 @@ table.grouped-matrix td:first-child{position:static;min-width:98px;background:in
 .peer-legend label,.peer-actions button,.peer-events button{border:1px solid #adbbb2;border-radius:5px;padding:5px 8px;background:#fff;color:inherit;font:inherit;font-size:14px;cursor:pointer}
 .peer-legend label{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .peer-legend input{margin:0 2px 0 0;accent-color:#187560}
-.peer-legend i,.peer-readout i,.peer-tooltip i{display:inline-block;width:12px;height:3px;background:var(--peer-color);vertical-align:middle;margin-right:4px}
+.peer-legend i,.peer-readout i,.peer-hover-company i{display:inline-block;width:12px;height:3px;background:var(--peer-color);vertical-align:middle;margin-right:4px}
 .peer-legend label:has(input:checked),.peer-events button[aria-pressed="true"]{background:#e3eee5;border-color:#456b5c}
 .peer-actions{display:flex;gap:5px}
 .peer-frame,.price-scroll{position:relative}
@@ -127,17 +127,23 @@ table.grouped-matrix td:first-child{position:static;min-width:98px;background:in
 .peer-marker{cursor:pointer}
 .peer-marker line{pointer-events:none}
 .peer-marker[aria-pressed="true"] circle,.peer-marker:focus-visible circle{fill:#57233b;stroke:#fff;stroke-width:2}
+.peer-hover-bar{height:40px;display:flex;align-items:center;gap:10px;padding:0 8px;border-block:1px solid #dbe5de;background:#f6faf7;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.peer-hover-bar time{font-weight:750;color:#1f4e41}
+.peer-hover-values{display:flex;align-items:center;gap:10px;min-width:0;overflow-x:auto;scrollbar-width:thin}
+.peer-hover-values span{flex:none}
+.peer-hover-company{font-weight:700}
 .peer-cursor{pointer-events:none}
+.peer-cursor .peer-hover-line{stroke:#315f51;stroke-width:1.25;vector-effect:non-scaling-stroke}
 .peer-cursor line{stroke:#557168;stroke-dasharray:3 3}
 .peer-cursor circle{fill:white;stroke-width:2}
 .price-tooltip{position:absolute;top:8px;z-index:2;max-width:calc(100% - 16px);padding:8px 11px;background:#fcfffd;border:1px solid #74968a;border-radius:6px;box-shadow:0 3px 10px #173e3026;font-size:13px;pointer-events:none}
 .price-tooltip[hidden]{display:none}
 .actual-close{display:block;color:var(--muted);font-size:11px}
 .peer-readout{min-height:56px;padding:8px 10px;background:#f2f7f3;border-radius:5px;overflow-x:auto}
-.peer-readout table,.peer-tooltip table{width:auto;border-collapse:collapse;margin-top:4px;font-size:13px}
-.peer-readout :is(th,td),.peer-tooltip :is(th,td){padding:3px 8px;text-align:left;white-space:nowrap;border-bottom:1px solid #dce5dd}
+.peer-readout table{width:auto;border-collapse:collapse;margin-top:4px;font-size:13px}
+.peer-readout :is(th,td){padding:3px 8px;text-align:left;white-space:nowrap;border-bottom:1px solid #dce5dd}
 .peer-events button{text-align:left}
-@media(max-width:670px){.peer-tooltip{display:none}}
+
 
 </style>
 <style>
@@ -156,7 +162,7 @@ table.grouped-matrix td:first-child{position:static;min-width:98px;background:in
 .report-stage{scroll-margin-top:82px}
 .peer-chart .peer-events button{background:transparent;border:0;padding:3px 0}
 .peer-chart .peer-events button[aria-pressed=true]{color:#7c302b;background:transparent;font-weight:700}
-.peer-response-jump{font-size:12px;margin-left:10px}.peer-tooltip .peer-response-jump{display:none}.peer-tooltip{max-height:75%;overflow:hidden}
+.peer-response-jump{font-size:12px;margin-left:10px}
 @media(pointer:coarse){.peer-day-control{position:static;width:auto;height:auto;overflow:visible;clip-path:none}.chart-gestures{display:none}}
 </style>
 <style>
@@ -178,7 +184,7 @@ table.grouped-matrix td:first-child{position:static;min-width:98px;background:in
 .policy-layout .peer-chart{margin:0;min-width:0;border-radius:10px}
 .policy-layout .peer-controls{background:#f8faf8;margin-top:10px}
 .policy-layout .peer-plot svg{min-width:0}
-.policy-layout .peer-tooltip{pointer-events:none;max-height:none}
+
 .policy-layout .peer-marker line{stroke:#99a99d;stroke-opacity:.32}
 .policy-layout .peer-marker circle{fill:#e2ebe4;stroke:#759481;stroke-width:1}
 .policy-layout .peer-marker text{fill:#254b38}
@@ -882,7 +888,7 @@ function policyPriceComparison(name, companies, dates) {
  peerSelection.set(name, selected);
  const series = allSeries.filter(s => selected.has(s.company.id));
  const legend = allSeries.map(s => '<label><input type="checkbox" data-peer-company="'+s.company.id+'"'+(selected.has(s.company.id)?' checked':'')+'><i style="--peer-color:'+s.color+'"></i>'+e(s.caption)+' <small>'+e(s.symbol+(s.baseDay!==startDay&&s.baseDay?' · '+s.baseDay+' 起':''))+'</small></label>').join('');
- const header='<section class="report-calendar peer-chart" id="policy-prices"><h2 tabindex="-1">政策节点与股价走势（起点 100）</h2><p class="chart-gestures">滚轮缩放，拖动平移，双击复位。</p>'+
+ const header='<section class="report-calendar peer-chart" id="policy-prices"><h2 tabindex="-1">政策节点与股价走势（起点 100）</h2><p class="chart-gestures">点击锁定日期，滚轮缩放，拖动平移，双击复位。</p>'+
   '<div class="peer-controls"><div class="peer-legend" role="group" aria-label="选择公司">'+legend+'</div><div class="peer-actions"><button type="button" data-peer-all>全选</button><button type="button" data-peer-clear>清空</button></div></div>';
  const days = [...new Set(allSeries.flatMap(s => s.prices.map(([day]) => day)))].filter(day=>day>=startDay).sort();
  series.forEach(s => {
@@ -934,7 +940,7 @@ function policyPriceComparison(name, companies, dates) {
   return '<li class="policy-entry'+(main?' policy-entry-key':'')+'"><button type="button" data-peer-event="'+i+'" aria-pressed="false"><span class="policy-entry-meta"><b>'+(i+1)+'</b><time datetime="'+e(d.date)+'">'+e(d.date)+'</time><span>'+e(d.kind)+'</span></span><span class="policy-entry-title">'+e(d.title)+'</span></button>'+link(d.source_url,sourceLabel)+'</li>';
  }).join('');
  return '<div class="policy-layout"><section class="policy-chronology" aria-label="政策时间线"><header><h2>政策时间线</h2><p>按日期排列。选择一项查看各公司股价。</p></header><ol class="peer-events">'+eventKey+'</ol></section>'+header+
- '<div class="peer-frame"><div class="peer-plot" tabindex="0" role="region" aria-label="股价走势图"><svg viewBox="0 0 970 302" role="group" aria-label="'+e(name)+'各公司股价走势，起点 100"><rect x="68" y="8" width="878" height="259" fill="transparent"/><g class="peer-grid">'+ticks+'</g>'+paths+marks+'<g class="peer-cursor" aria-hidden="true"></g></svg></div><div class="price-tooltip peer-tooltip" aria-hidden="true" hidden></div></div>'+
+ '<div class="peer-hover-bar" role="group" aria-label="图表日期和行情"><time></time><div class="peer-hover-values"></div></div><div class="peer-frame"><div class="peer-plot" tabindex="0" role="region" aria-label="股价走势图"><svg viewBox="0 0 970 302" role="group" aria-label="'+e(name)+'各公司股价走势，起点 100"><rect x="68" y="8" width="878" height="259" fill="transparent"/><g class="peer-grid">'+ticks+'</g>'+paths+marks+'<g class="peer-cursor" aria-hidden="true"></g></svg></div></div>'+
  '<label class="price-scrubber peer-day-control">选择交易日<input id="peer-day-slider" type="range" min="0" max="'+(days.length-1)+'" value="0"></label>'+
  '<p class="peer-note">各股从 '+e(startDay)+' 起，以首个有成交的交易日收盘设为 100。120 表示较起点上涨 20%。曲线用前复权价计算，计入拆并股、ADS 比例变更及税前现金分红。图用对数刻度。行情来源 '+allSeries.map(s=>link('https://finance.yahoo.com/quote/'+encodeURIComponent(s.symbol)+'/history/',s.symbol)).join(' · ')+'。异常行情用腾讯财经及其他历史行情复核。</p>'+
  '<div class="peer-readout"></div></section></div>';
@@ -947,8 +953,32 @@ function peerQuotesAt(series,day,event){
  }
  return quoteSessions(series,day,policyTiming[day],true).map(([i,label])=>[series.rows.get(series.prices[i][0]),label]).filter(([row])=>row);
 }
-function showPeerQuote(panel, selection, hover=false) {
- const {series, days, milestones, caption, x, y} = peerChart;
+function drawPeerCursor(panel,day,quotes,companyId,hover=false){
+ const {x,y}=peerChart;
+ const xx=x(day);
+ const line=xx<peerLeft||xx>peerLeft+peerWidth?'':'<line '+(hover?'class="peer-hover-line" ':'')+'x1="'+xx+'" x2="'+xx+'" y1="'+(hover?8:88)+'" y2="265"/>';
+ const dots=quotes.filter(([,row])=>row?.indexed!=null&&x(row.day)>=peerLeft&&x(row.day)<=peerLeft+peerWidth).map(([series,row])=>
+  '<circle cx="'+x(row.day)+'" cy="'+y(row.indexed)+'" r="'+(series.company.id===companyId?5:4)+'" stroke="'+series.color+'"/>').join('');
+ panel.querySelector('.peer-cursor').innerHTML=line+dots;
+}
+function showPeerToolbar(panel,day,quote){
+ const bar=panel.querySelector('.peer-hover-bar');
+ const date=bar.querySelector('time');
+ date.dateTime=day;
+ date.textContent=day;
+ bar.querySelector('.peer-hover-values').innerHTML=quote?peerToolbarValues(...quote):'';
+}
+function peerToolbarValues(series,row){
+ const noTrade=series.noTrades.has(row.day);
+ return '<span class="peer-hover-company"><i style="--peer-color:'+series.color+'"></i>'+e(series.caption)+'</span>'+
+  (row.indexed==null?'':'<span>走势 <b>'+priceNumber(row.indexed)+'</b></span>')+
+  '<span>'+(noTrade?'沿用收盘':'实际收盘')+' <b>'+closeNumber(series.actualCloses.get(row.day))+' '+e(series.currency)+'</b></span>'+
+  '<span>当日 '+priceChangeMarkup(row.close,row.prior,noTrade)+'</span>'+
+  '<span>随后 5 日 '+priceChangeMarkup(row.later??row.close,row.later==null||noTrade?undefined:row.close)+'</span>';
+}
+
+function showPeerQuote(panel, selection) {
+ const {series, days, milestones} = peerChart;
  const event = milestones[selection.eventIndex];
  const day = event?.date ?? selection.day;
  const quotes = series.flatMap(s => {
@@ -959,21 +989,19 @@ function showPeerQuote(panel, selection, hover=false) {
  });
  const focusedQuote=quotes.find(([s])=>s.company.id===selection.companyId);
  const focusedCompany=focusedQuote?.[0];
- const showWindow=Boolean(hover||event||focusedCompany);
+ const showWindow=Boolean(event||focusedCompany);
  const rows = quotes.map(([s,row,label]) => '<tr'+(s===focusedCompany?' class="peer-quote-focused"':'')+'><th scope="row"><i style="--peer-color:'+s.color+'"></i>'+e(s.caption)+'</th>'+
   (row ? '<td>'+row.day+(label?'<small class="actual-close">'+e(label)+'</small>':'')+'</td><td>'+(row.indexed==null?'—':priceNumber(row.indexed))+'</td><td>'+adjustedCloseNumber(row.close)+' '+s.currency+'<small class="actual-close">'+(s.noTrades.has(row.day)?'沿用收盘 ':'实际 ')+closeNumber(s.actualCloses.get(row.day))+'</small>'+'</td><td>'+priceChangeMarkup(row.close,row.prior,s.noTrades.has(row.day))+'</td>'+
    (showWindow?'<td>'+priceChangeMarkup(row.later??row.close,row.later==null||s.noTrades.has(row.day)?undefined:row.close)+'</td>':'') :
    '<td colspan="'+(showWindow?5:4)+'">'+label+'</td>')+'</tr>').join('');
- const stage=event&&!hover?reportStages[state.industry].find(([, ,start,end])=>day>=start&&(!end||day<end)):null;
+ const stage=event?reportStages[state.industry].find(([, ,start,end])=>day>=start&&(!end||day<end)):null;
  const responseLink=stage?'<a class="peer-response-jump" href="#disclosures-'+e(stage[2])+'">看此阶段的公司回应</a>':'';
- const heading=hover?'<strong>'+e(day+(event?' · '+caption(event):''))+'</strong>':
-  '<div class="policy-reaction-heading"><time datetime="'+e(day)+'">'+e(day)+'</time><strong>'+e(event?event.title:focusedCompany?focusedCompany.caption+' · 交易日行情':'交易日行情')+'</strong>'+responseLink+'</div>';
+ const heading='<div class="policy-reaction-heading"><time datetime="'+e(day)+'">'+e(day)+'</time><strong>'+e(event?event.title:focusedCompany?focusedCompany.caption+' · 交易日行情':'交易日行情')+'</strong>'+responseLink+'</div>';
  const table = rows ? '<table><thead><tr><th scope="col">公司</th><th scope="col">收盘日期</th><th scope="col">走势（起点 100）</th><th scope="col">前复权收盘价</th><th scope="col">当日涨跌</th>'+
   (showWindow?'<th scope="col">随后5个交易日</th>':'')+'</tr></thead><tbody>'+rows+'</tbody></table>' : '<p>请选择要显示的公司。</p>';
- const readout=panel.querySelector(hover?'.peer-tooltip':'.peer-readout');
+ const readout=panel.querySelector('.peer-readout');
  const note=event?(policyTiming[day]?.[2]==='生效日期'?'按政策生效日期取各市场首个收盘。 ':policyTiming[day]?link(policyTiming[day][1],policyTiming[day][2]+' · 北京时间 '+policyTiming[day][0].slice(11,16))+'。 ':'公布时刻未核实。参考收盘仅用于对照。 '):'';
- readout.innerHTML=heading+table+(showWindow&&!hover?'<p class="peer-note">'+note+'5 日累计涨跌从表中收盘日期算起。0.00% 表示前复权收盘持平。</p>':'');
- if(hover)return;
+ readout.innerHTML=heading+table+(showWindow?'<p class="peer-note">'+note+'5 日累计涨跌从表中收盘日期算起。0.00% 表示前复权收盘持平。</p>':'');
  const slider = panel.querySelector('input[type="range"]');
  const next = days.findIndex(date => date >= day);
  slider.value = Math.max(0, next);
@@ -982,10 +1010,12 @@ function showPeerQuote(panel, selection, hover=false) {
   const active = Number(el.dataset.peerEvent) === selection.eventIndex;
   el.setAttribute('aria-pressed', String(active));
  });
- const xx = x(day);
- panel.querySelector('.peer-cursor').innerHTML = xx<peerLeft||xx>peerLeft+peerWidth?'':'<line x1="'+xx+'" x2="'+xx+'" y1="88" y2="265"/>'+
-  quotes.filter(([,row]) => row?.indexed!=null && x(row.day)>=peerLeft && x(row.day)<=peerLeft+peerWidth).map(([s,row]) => '<circle cx="'+x(row.day)+'" cy="'+y(row.indexed)+'" r="'+(s===focusedCompany?6:4)+'" stroke="'+s.color+'"/>').join('');
+ const toolbarCompany=focusedCompany??quotes.find(([,row])=>row)?.[0];
+ const toolbarQuote=quotes.findLast(([series,row])=>series===toolbarCompany&&row);
+ showPeerToolbar(panel,toolbarQuote?.[1].day??day,toolbarQuote);
+ drawPeerCursor(panel,day,quotes,selection.companyId);
  peerChart.active = selection;
+ peerChart.hovering=false;
 }
 
 function defaultPeerSelection(){
@@ -1031,50 +1061,57 @@ function positionPriceTooltip(tooltip, frame, event) {
  tooltip.style.right = nearLeft ? '8px' : 'auto';
 }
 
-function trackPeerPointer(event) {
- const svg = event.target.closest('.peer-plot svg');
- if (!svg) return;
- const panel = svg.closest('.peer-chart'), tooltip = panel.querySelector('.peer-tooltip');
- const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse());
- if (point.x < peerLeft || point.x > peerLeft + peerWidth || point.y < 8 || point.y > 267) {
-  tooltip.hidden = true;
+function restorePeerToolbar(panel){
+ if(!peerChart.hovering)return;
+ peerChart.hovering=false;
+ if(peerChart.active)showPeerQuote(panel,peerChart.active);
+}
+function trackPeerPointer(event,pin=false) {
+ const svg=event.target.closest('.peer-plot svg');
+ if(!svg)return;
+ const panel=svg.closest('.peer-chart');
+ const point=new DOMPoint(event.clientX,event.clientY).matrixTransform(svg.getScreenCTM().inverse());
+ const marker=event.target.closest('[data-peer-event]');
+ const {visibleDays,milestones,series,x,y}=peerChart;
+ if(point.x<peerLeft||point.x>peerLeft+peerWidth||point.y<8||point.y>267||(!marker&&!visibleDays.length)){
+  restorePeerToolbar(panel);
   return;
  }
- const marker = event.target.closest('[data-peer-event]');
- const {visibleDays,milestones,series,x,y}=peerChart;
- if(!marker&&!visibleDays.length){tooltip.hidden=true;return;}
- const selection=marker?{eventIndex:Number(marker.dataset.peerEvent)}:{
-  day:visibleDays.reduce((nearest,candidate)=>
-   Math.abs(x(candidate)-point.x)<Math.abs(x(nearest)-point.x)?candidate:nearest)
- };
- const policyEvent=milestones[selection.eventIndex];
- const day=policyEvent?.date??selection.day;
- let distance=Infinity;
+ const policyEvent=marker?milestones[Number(marker.dataset.peerEvent)]:null;
+ const day=policyEvent?.date??visibleDays.reduce((nearest,candidate)=>
+  Math.abs(x(candidate)-point.x)<Math.abs(x(nearest)-point.x)?candidate:nearest);
+ let closest,distance=Infinity;
  for(const company of series){
-  if(day<company.listed)continue;
-  const quote=peerQuotesAt(company,day,policyEvent).at(-1)?.[0];
-  if(quote?.indexed==null)continue;
-  const offset=Math.abs(y(quote.indexed)-point.y);
-  if(offset<distance){
-   distance=offset;
-   selection.companyId=company.company.id;
+  for(const [row] of peerQuotesAt(company,day,policyEvent)){
+   if(row.indexed==null)continue;
+   const offset=Math.hypot(x(row.day)-point.x,y(row.indexed)-point.y);
+   if(offset<distance){
+    distance=offset;
+    closest=[company,row];
+   }
   }
  }
- const key=day+'|'+(selection.eventIndex??'')+'|'+(selection.companyId??'');
- if(tooltip.dataset.quote!==key||tooltip.hidden){
-  showPeerQuote(panel,selection,true);
-  tooltip.dataset.quote=key;
+ if(pin){
+  const selection={day,companyId:closest?.[0].company.id};
+  pickedPolicies.set(peerContext.name,selection);
+  peerChart.hovering=false;
+  showPeerQuote(panel,selection);
+  return;
  }
- tooltip.hidden = false;
- positionPriceTooltip(tooltip, panel.querySelector('.peer-frame'), event);
+ const quoteDay=closest?.[1].day??day;
+ const key=quoteDay+'|'+day+'|'+(closest?.[0].company.id??'');
+ if(peerChart.hovering===key)return;
+ peerChart.hovering=key;
+ showPeerToolbar(panel,quoteDay,closest);
+ drawPeerCursor(panel,quoteDay,closest?[closest]:[],closest?.[0].company.id,true);
 }
 
-document.addEventListener('pointermove', event => {
- if (!timelineDrag && event.pointerType !== 'touch') trackPeerPointer(event);
+document.addEventListener('pointermove',event=>{
+ if(!timelineDrag&&event.pointerType!=='touch')trackPeerPointer(event);
 });
-document.addEventListener('pointerout', event => {
- const plot = event.target.closest('.peer-plot');
- if (plot && !plot.contains(event.relatedTarget)) plot.parentElement.querySelector('.peer-tooltip').hidden = true;
+document.addEventListener('pointerout',event=>{
+ const plot=event.target.closest('.peer-plot');
+ if(plot&&!plot.contains(event.relatedTarget))restorePeerToolbar(plot.closest('.peer-chart'));
 });
 document.addEventListener('change', event => {
  const id = event.target.dataset.peerCompany;
@@ -1105,7 +1142,7 @@ document.addEventListener('keydown', event => {
 document.addEventListener('click', event => {
  const target = event.target.closest('[data-peer-all],[data-peer-clear],[data-peer-event]');
  if (!target) {
-  if (event.pointerType === 'touch') trackPeerPointer(event);
+  trackPeerPointer(event,true);
   return;
  }
  if (target.hasAttribute('data-peer-event')) selectPeerEvent(target);
@@ -1141,8 +1178,10 @@ function redrawTimeline(kind, range) {
  const svg = panel.querySelector(selector), next = template.content.querySelector(selector);
  svg.innerHTML = next.innerHTML;
  for(const attribute of next.attributes) svg.setAttribute(attribute.name,attribute.value);
- panel.querySelector('.price-tooltip').hidden=true;
- if(companyChart) showPriceDay(Number(companySlider.value),activeMarker?Number(activeMarker.dataset.pricePoint):undefined);
+ if(companyChart){
+  panel.querySelector('.price-tooltip').hidden=true;
+  showPriceDay(Number(companySlider.value),activeMarker?Number(activeMarker.dataset.pricePoint):undefined);
+ }
  else if(active) showPeerQuote(panel,active);
 }
 function revealTimelineDay(kind,day) {
