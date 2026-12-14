@@ -222,9 +222,9 @@ button.response-price:focus-visible{outline:2px solid #386e59;outline-offset:2px
 [data-quote-id]:hover{background:#e6f1ea}
 .quote-pick{display:inline-flex;align-items:center;border:0;background:transparent;color:inherit;cursor:pointer;font:inherit;padding:2px 0}
 .quote-pick{text-align:left}
-.quote-symbol{margin-left:4px;color:#50645a;font-size:12px;font-weight:500}
+.quote-symbol{display:none}.peer-readout td.ticker-column{font-weight:650;color:#194736;font-variant-numeric:tabular-nums}
 @media(max-width:700px){
-.quote-symbol{display:block;margin-left:0;font-size:11px}
+.peer-readout .ticker-column{display:none}.quote-symbol{display:block;color:#194736;font-size:11px;font-weight:650}
 .policy-layout .peer-readout{padding:8px 4px}
 .peer-readout :is(th,td){padding:4px 3px;font-size:12px}
 .peer-readout thead th{white-space:normal}
@@ -1072,13 +1072,13 @@ function showPeerQuote(panel, selection) {
  const focusedQuote=quotes.find(([s])=>s.company.id===selection.companyId);
  const focusedCompany=focusedQuote?.[0];
 
- const rows = quotes.map(([s,row,label]) => '<tr data-quote-id="'+s.company.id+'"'+(s===focusedCompany?' class="peer-quote-focused"':'')+'><th scope="row"><button class="quote-pick" aria-pressed="'+(s===focusedCompany)+'"><i style="--peer-color:'+s.color+'"></i><span>'+e(s.caption)+' <small class="quote-symbol">'+e(s.symbol)+'</small></span></button></th>'+
+ const rows = quotes.map(([s,row,label]) => '<tr data-quote-id="'+s.company.id+'"'+(s===focusedCompany?' class="peer-quote-focused"':'')+'><th scope="row"><button class="quote-pick" aria-pressed="'+(s===focusedCompany)+'"><i style="--peer-color:'+s.color+'"></i><span>'+e(s.caption)+' <small class="quote-symbol">'+e(s.symbol)+'</small></span></button></th><td class="ticker-column">'+e(s.symbol)+'</td>'+
   (row ? '<td>'+row.day+(label?'<small class="actual-close">'+e(label)+'</small>':'')+'</td><td>'+sessionChange(s,row.day,row.close,row.prior)+'</td><td>'+fiveSessionChange(s,row.day,row.close,row.quoteIndex)+'</td>' :
    '<td colspan="3">'+label+'</td>')+'</tr>').join('');
  const stage=event?reportStages[state.industry].find(([, ,start,end])=>day>=start&&(!end||day<end)):null;
  const responseLink=stage?'<a class="peer-response-jump" href="#disclosures-'+e(stage[2])+'">查看本阶段相关披露</a>':'';
  const heading='<div class="policy-reaction-heading"><time datetime="'+e(day)+'">'+e(day)+'</time><strong>'+e(event?event.title:focusedCompany?focusedCompany.caption+' · 交易日行情':'交易日行情')+'</strong>'+responseLink+'</div>';
- const table = rows ? '<table><thead><tr><th scope="col">公司</th><th scope="col">收盘日期</th><th scope="col">当日涨跌幅</th><th scope="col">随后 5 个交易日累计涨跌幅</th>'+
+ const table = rows ? '<table><thead><tr><th scope="col">公司</th><th scope="col" class="ticker-column">股票代码</th><th scope="col">收盘日期</th><th scope="col">当日涨跌幅</th><th scope="col">随后 5 个交易日累计涨跌幅</th>'+
   '</tr></thead><tbody>'+rows+'</tbody></table>' : '<p>请选择要显示的公司。</p>';
  const readout=panel.querySelector('.peer-readout');
  readout.innerHTML=heading+table+(rows?'<p class="peer-note">累计涨跌幅以表列收盘价为基准，计算至当地第 5 个交易日收盘。后续行情不足 5 个交易日时显示“—”。</p>':'');
