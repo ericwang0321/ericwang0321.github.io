@@ -359,7 +359,7 @@ function comparative(){
 }
 const outcomeDates={"EDU-03":"2021-08-02","TAL-07":"截至 2026-10-22","RLX-01":"2021年第二季度","RLX-05":"2021年第四季度 / 2022年第四季度","SMOORE-02":"2022财年","FINV-01":"2025-11-19 / 2025财年","FINV-05":"2025财年","FINV-12":"截至 2026-12-08","LX-03":"2024及2025财年","JFIN-02":"2025年11月 / 2025财年","JFIN-04":"2025年11月","JFIN-06":"2025年第四季度","JFIN-07":"2025财年","XYF-03":"2025年第四季度","RLX-11":"2022年10月","GOTU-07":"2021年第二季度 / 2021年9月","QFIN-11":"2025年11月","LX-13":"2025年11月","EDU-14":"2021-07-25","EDU-15":"2021-07-24","EDU-16":"2021年11月","EDU-17":"2022-04-26","TAL-10":"2021-07-25","GOTU-17":"2022年第二季度","RLX-17":"2022年第三季度","QFIN-16":"2025年第三季度","QFIN-19":"2026年第三季度电话会","QFIN-20":"2026年第二季度","QFIN-22":"2026年第三季度","QFIN-23":"截至 2026-12-08","FINV-17":"2025年11月","DAO-04":"2022年2月","COE-01":"2022-06-30","YRD-01":"2026-03-19","YRD-02":"2026-03-19"};
 const adversePolicyRecords=new Set(["EDU-03","EDU-04","EDU-05","EDU-06","EDU-08","EDU-11","EDU-12","EDU-16","TAL-02","TAL-03","TAL-04","TAL-05","GOTU-02","GOTU-03","GOTU-04","GOTU-15","GOTU-16","RLX-04","RLX-06","RLX-10","RLX-14","RLX-16","RLX-18","SMOORE-04","SMOORE-09","FINV-05","FINV-06","QFIN-12","QFIN-13","LX-07","LX-14","LX-15","JFIN-07","JFIN-13","XYF-08","XYF-10","DAO-03","DAO-05","COE-01","COE-03","EAST-01","VFIN-01","VFIN-02","YRD-03","YRD-07"]);
-const adversePhrases=/取消(?:原定|原订)?(?:季度财报发布(?:、电话会及直播)?|董事会会议(?:及业绩发布)?|财报(?:发布|电话会)|[^，。；]{0,18}业绩发布|[^，。；]{0,10}电话会)|暂停[^，。；]{0,17}(?:指引|门店|扩店|新品|新产品)|(?:未给|没有|不给|不发|不再提供|不提供|下调|撤回)[^，。；]{0,20}(?:指引|预期|目标|区间|范围)|停止[^，。；]{0,24}(?:培训|辅导|服务|撮合)|退出(?:成本|[^，。；]{0,15}(?:业务|培训|辅导))|终止(?:经营|业务)|(?:出售|转让)[^，。；]{0,23}(?:业务|培训)|重大不利影响|退租[^，。；]{0,8}费用|(?:无形资产)?减值|收入(?:同比)?下降|净收入[^，。；]{0,22}低于|(?:服务费率?|毛利率|利润率|占比)[^，。；]{0,15}(?:下降|降至|下滑)|(?:收紧|缩减|减少|压降)[^，。；]{0,22}(?:放贷|投放|撮合|贷款|授信|信贷)|难以维持[^，。；]{0,15}|停止K-9学科培训/g;
+const adversePhrases=/法院尚未就该动议作出裁决|取消(?:原定|原订)?(?:季度财报发布(?:、电话会及直播)?|董事会会议(?:及业绩发布)?|财报(?:发布|电话会)|[^，。；]{0,18}业绩发布|[^，。；]{0,10}电话会)|暂停[^，。；]{0,17}(?:指引|门店|扩店|新品|新产品)|(?:未给|没有|不给|不发|不再提供|不提供|下调|撤回)[^，。；]{0,20}(?:指引|预期|目标|区间|范围)|停止[^，。；]{0,24}(?:培训|辅导|服务|撮合)|退出(?:成本|[^，。；]{0,15}(?:业务|培训|辅导))|终止(?:经营|业务)|(?:出售|转让)[^，。；]{0,23}(?:业务|培训)|重大不利影响|退租[^，。；]{0,8}费用|(?:无形资产)?减值|收入(?:同比)?下降|净收入[^，。；]{0,22}低于|(?:服务费率?|毛利率|利润率|占比)[^，。；]{0,15}(?:下降|降至|下滑)|(?:收紧|缩减|减少|压降)[^，。；]{0,22}(?:放贷|投放|撮合|贷款|授信|信贷)|难以维持[^，。；]{0,15}|停止K-9学科培训/g;
 function highlightPolicyText(text){
  let html='',cursor=0;
  for(const match of text.matchAll(adversePhrases)){
@@ -869,7 +869,7 @@ function disclosurePrice(companyId,day,records){
   sessionChange(market,date,close,prior)+'<span class="five-label">随后 5 个交易日累计 '+fiveSessionChange(market,date,close,index)+'</span><span aria-hidden="true">↗</span></button></div>';
 }
 function reportDisclosure(r){
- const adverse=adversePolicyRecords.has(r.record_id);
+ const adverse=adversePolicyRecords.has(r.record_id)||r.disclosed_information.includes("法院尚未就该动议作出裁决");
  const text=adverse?highlightPolicyText(r.disclosed_information):e(r.disclosed_information);
  const result=r.previous_statement&&r.subcategory_id===10?' '+e(r.previous_statement):'';
  return '<li><span class="report-meta">'+e(reportSource(r))+'</span> '+text+result+' '+reportOriginal(r)+'</li>';
