@@ -467,7 +467,9 @@ body:has(#touch-source[open]){overflow:hidden}
 .case-head span{font-size:12px;line-height:1.6;padding:2px 8px;border-radius:5px;color:var(--tone);background:var(--pale);font-weight:600}
 .case-line{padding:12px 0;overflow-wrap:anywhere}
 .case-line+.case-line{border-top:1px solid #e7eee9}
-.brief .case-line a.primary-ref{color:#a62f38;font-weight:650;text-decoration:underline;text-decoration-color:#d8a9ab;text-underline-offset:3px}
+#lawsuits .case-line a.primary-ref{color:inherit;font-weight:inherit;text-decoration:underline;text-decoration-color:#8ca09a;text-underline-offset:3px;white-space:normal;overflow-wrap:anywhere}
+#lawsuits .allegation{color:#a62f38;font-weight:650}
+#lawsuits .allegation a.primary-ref{text-decoration-color:#d8a9ab}
 .brief .case-line a.primary-ref:hover{background:#fff0eb}
 @media(max-width:850px){
 .policy-report .section-nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:13px}
@@ -1932,16 +1934,16 @@ const findings={"双减":[["政策公布前的风险提示",["[TAL-pre 好未来
 const litigation={
 '双减':[
  ['success','法院支持驳回诉请',[
- ['好未来 · 纽约南区','全案驳回','FY2026 20-F “Commitments and Contingencies” 披露，[TAL-nycase 投资者指控公司]在“双减”前对教培法规和自身合规情况作出误导性陈述。法院[TAL-nydismiss 两次驳回修订诉状]后，认为原告仍未提出充分事实，证明管理层知悉更多政策细节并故意误导投资者。2026 年 9 月，法院[TAL-07 再次驳回诉请]。原告放弃修改诉状，法院于 11 月 20 日[ta2 最终结案]。'],
- ['高途 · 纽约东区','部分诉请驳回','投资者质疑管理层在 2021 年 3 月 5 日电话会上对行业前景过于乐观。法院认定，当时的表述属于一般性商业展望，原告未能指出具体的重大虚假陈述。法院于 2025 年 2 月 6 日[gd 驳回这部分诉请]。']]],
+ ['好未来 · 纽约南区','全案驳回','FY2026 20-F “Commitments and Contingencies” 披露，投资者指控公司在“双减”前{[TAL-nycase 对教培法规和自身合规情况作出误导性陈述]}。法院[TAL-nydismiss 两次驳回修订诉状]后，认为原告仍未提出充分事实，证明管理层知悉更多政策细节并故意误导投资者。2026 年 9 月，法院[TAL-07 再次驳回诉请]。原告放弃修改诉状，法院于 11 月 20 日[ta2 最终结案]。'],
+ ['高途 · 纽约东区','部分诉请驳回','投资者质疑管理层在 2021 年 3 月 5 日{[gd 电话会上对行业前景过于乐观]}。法院认定，当时的表述属于一般性商业展望，原告未能指出具体的重大虚假陈述。法院于 2025 年 2 月 6 日[gd 驳回这部分诉请]。']]],
  ['failure','驳回动议未获支持',[
- ['高途 · 纽约东区','其余诉请继续审理','FY2025 20-F “Contingencies” 披露，投资者指控高途[GOTU-case 遗漏新规及其业务影响]。法院认为，原告列出的具体事实足以支持继续审查 4 月 26 日的年报风险提示、5 月 26 日的电话会及 7 月 23 日的公告是否淡化了已知风险。法院[gd 拒绝驳回这些诉请]。公司在 “Legal Proceedings” 中披露，[GOTU-order 双方已进入证据交换阶段]。']]],
+ ['高途 · 纽约东区','其余诉请继续审理','FY2025 20-F “Contingencies” 披露，{[GOTU-case 投资者指控高途遗漏新规及其业务影响]}。法院认为，原告列出的具体事实足以支持继续审查 4 月 26 日的年报风险提示、5 月 26 日的电话会及 7 月 23 日的公告是否淡化了已知风险。法院[gd 拒绝驳回这些诉请]。公司在 “Legal Proceedings” 中披露，[GOTU-order 双方已进入证据交换阶段]。']]],
  ['other','和解及待裁定案件',[
- ['好未来 · 新泽西区','和解获初步批准','FY2026 20-F “Commitments and Contingencies” 披露，投资者质疑“双减”后公司[TAL-njcase 对外披露的合规情况]与实际经营不符。双方拟以 [sett 1,410 万美元]和解。法院于 2026 年 4 月 28 日[TAL-njorder 初步批准方案]，[ta 最终批准听证会]定于 2027 年 1 月 14 日。'],
- ['新东方 · 纽约南区','驳回动议待裁定','投资者指控公司在业务经营和合规披露中作出失实陈述并遗漏重要信息。新东方在 2026 年 9 月提交的 [ed 20-F] 中披露，法院已听取双方辩论，截至年报披露日尚未裁定是否驳回。']]]
+ ['好未来 · 新泽西区','和解获初步批准','FY2026 20-F “Commitments and Contingencies” 披露，{[TAL-njcase 投资者质疑“双减”后公司对外披露的合规情况与实际经营不符]}。双方拟以 [sett 1,410 万美元]和解。法院于 2026 年 4 月 28 日[TAL-njorder 初步批准方案]，[ta 最终批准听证会]定于 2027 年 1 月 14 日。'],
+ ['新东方 · 纽约南区','驳回动议待裁定','投资者指控公司在{[ed 业务经营和合规披露中作出失实陈述并遗漏重要信息]}。新东方在 2026 年 9 月提交的 [ed 20-F] 中披露，法院已听取双方辩论，截至年报披露日尚未裁定是否驳回。']]]
 ],
 '电子烟':[['success','法院支持驳回诉请',[
- ['雾芯科技 · 纽约南区','二审维持驳回','FY2023 20-F “Legal Proceedings” 披露，投资者指控招股书未充分提示[RLX-case 电子烟将面临与烟草制品同等严格的监管]。一审法院认为，原告未充分说明公司对财务数据或监管趋严前景作出了哪些虚假陈述，遂[RLX-order 驳回全部诉请]。2023 年 11 月，上诉法院[RLX-11 维持原判]。']]]],
+ ['雾芯科技 · 纽约南区','二审维持驳回','FY2023 20-F “Legal Proceedings” 披露，投资者指控{[RLX-case 招股书未充分提示电子烟将面临与烟草制品同等严格的监管]}。一审法院认为，原告未充分说明公司对财务数据或监管趋严前景作出了哪些虚假陈述，遂[RLX-order 驳回全部诉请]。2023 年 11 月，上诉法院[RLX-11 维持原判]。']]]],
 '助贷':[['other','已立案',[
  ['奇富科技 · 纽约东区','证券诉讼','2026 年 9 月 28 日，纽约东区联邦法院[QFIN-claim 登记起诉状]，案号为 1:26-cv-06024。']]]]
 };
@@ -1955,7 +1957,7 @@ function evidenceText(body){
 function overviewNotes(name){
  const factList=groups=>groups.map(([label,rows])=>'<div class="finding"><b>'+label+'</b><div>'+rows.map(t=>'<div class="company-fact">'+evidenceText(t)+'</div>').join('')+'</div></div>').join('');
  const groups=factList(findings[name]);
- const cases=litigation[name].map(([tone,title,rows])=>'<div class="case-set '+tone+'"><h3>'+title+'</h3><div>'+rows.map(([company,status,body])=>'<div class="case-line"><div class="case-head"><b>'+company+'</b><span>'+status+'</span></div><div>'+evidenceText(body)+'</div></div>').join('')+'</div></div>').join('');
+ const cases=litigation[name].map(([tone,title,rows])=>'<div class="case-set '+tone+'"><h3>'+title+'</h3><div>'+rows.map(([company,status,body])=>'<div class="case-line"><div class="case-head"><b>'+company+'</b><span>'+status+'</span></div><div>'+evidenceText(body).replace(/[{]([^{}]+)[}]/g,'<strong class="allegation">$1</strong>')+'</div></div>').join('')+'</div></div>').join('');
  return '<section class="brief" id="highlights"><div class="brief-title"><h2>披露要点</h2></div><p class="subnote">点击红字，查看下方公司披露或监管通报。</p>'+groups+'</section><section class="brief" id="lawsuits"><div class="brief-title"><h2>诉讼结果</h2><button data-jump="section-nav">返回导航 ↑</button></div><p class="subnote">'+(name==='双减'?'按公司请求法院驳回诉请的结果分类。高途案按争议陈述分别列示。拒绝驳回的部分仍需审理。':'点击红字，查看下方对应的披露或法院文件。')+'</p>'+cases+'</section>';
 }
 function evidenceFor(id){
