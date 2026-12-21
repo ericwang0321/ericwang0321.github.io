@@ -655,6 +655,9 @@ html:has(#directory-drawer[open]),body:has(#directory-drawer[open]){overflow:hid
 #chronology .policy-entry-key button,#chronology .policy-entry-key .policy-entry-title,#chronology .policy-entry-key .policy-entry-meta{color:#a02430}
 #chronology .policy-entry-key button{background:#fff5f3}
 #chronology .policy-entry-key button[aria-pressed=true]{background:#fce7e3}
+#chronology[data-policy="助贷"] .policy-entry-key button{background:#fce7e3;box-shadow:inset 0 0 0 1px #bd686e}
+#chronology[data-policy="助贷"] .policy-entry-key::before{display:none}
+#chronology[data-policy="助贷"] .policy-entry-key :is(.policy-entry-meta,a){background:transparent}
 .steps20{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:14px 0 18px;padding:11px 0;background:#fcf7f4;border-radius:6px}
 .steps20>div{padding:0 15px;line-height:1.65;font-size:13px}
 .steps20>div+div{border-left:1px solid #ecd6cd}
@@ -1727,7 +1730,7 @@ function policyPriceComparison(name, companies, dates) {
   const main=isKey(name,d.date);
   return '<li class="policy-entry'+(main?' policy-entry-key':'')+'"><button type="button" data-peer-event="'+i+'" aria-pressed="false"><span class="policy-entry-meta"><b>'+(i+1)+'</b><time datetime="'+e(d.date)+'">'+e(d.date)+'</time><span>'+e(d.kind)+'</span></span><span class="policy-entry-title">'+e(d.title)+'</span></button>'+link(d.source_url,sourceLabel)+'</li>';
  }).join('');
- return '<div class="policy-layout"><section class="policy-chronology" id="chronology" aria-label="政策时间线"><header><h2>政策时间线</h2><p>选择政策节点可查看各公司同期股价表现。</p><div class="mobile-step"><button type="button" aria-label="上一项政策" data-step="-1">‹</button><span aria-live="polite"></span><button type="button" aria-label="下一项政策" data-step="1">›</button></div></header><ol class="peer-events">'+eventKey+'</ol></section>'+header+
+ return '<div class="policy-layout"><section class="policy-chronology" id="chronology" data-policy="'+e(name)+'" aria-label="政策时间线"><header><h2>政策时间线</h2><p>选择政策节点可查看各公司同期股价表现。</p><div class="mobile-step"><button type="button" aria-label="上一项政策" data-step="-1">‹</button><span aria-live="polite"></span><button type="button" aria-label="下一项政策" data-step="1">›</button></div></header><ol class="peer-events">'+eventKey+'</ol></section>'+header+
  '<div class="peer-hover-bar" role="group" aria-label="图表日期和行情"><time></time><div class="peer-hover-values"></div></div><div class="peer-frame"><div class="peer-plot" tabindex="0" role="region" aria-label="股价走势图"><svg viewBox="0 0 '+canvasWidth+' 422" role="group" aria-label="'+e(name)+'各公司股价走势，起点 100"><rect x="'+peerLeft+'" y="8" width="'+peerWidth+'" height="379" fill="transparent"/><g class="peer-grid">'+ticks+'</g>'+paths+marks+'<g class="peer-cursor" aria-hidden="true"></g></svg></div></div>'+
  '<label class="price-scrubber peer-day-control">选择交易日<input id="peer-day-slider" type="range" min="0" max="'+(days.length-1)+'" value="0"></label>'+
  '<p class="peer-note">基准日为 '+e(startDay)+'。各股以基准日或其后首个有成交的交易日的前复权收盘价为 100，纵轴采用线性刻度。复权调整涵盖拆股、合股、美国存托股（ADS）比例变更及税前现金分红。</p>'+
