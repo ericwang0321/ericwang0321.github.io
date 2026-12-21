@@ -733,11 +733,6 @@ html:has(#directory-drawer[open]),body:has(#directory-drawer[open]){overflow:hid
  .grid20.forecast22 tbody tr>td:nth-child(6){display:flex;align-items:center;gap:8px;padding-top:7px}
  .grid20.annual22 tbody tr>td:nth-child(2):before{content:"2024 年报"}
 }
-.view23[hidden]{display:none}
-.switch23{display:flex;align-items:center;flex-wrap:wrap;gap:20px;border-bottom:1px solid #dce7e0;margin:0 0 12px}
-.switch23 button,.switch23 button[aria-pressed]{font:inherit;font-size:14px;color:#4a655d;cursor:pointer;padding:8px 1px;background:transparent;border:0;box-shadow:none;border-bottom:2px solid transparent;border-radius:0;margin:0 0 -1px}
-.switch23 button[aria-pressed=true]{border-bottom-color:#14644d;color:#0c533e;font-weight:650}
-.switch23 button:hover{color:#0b4a39}
 .loan .lead23{font-size:14px;line-height:1.65;color:#294c40;margin:10px 0 13px}
 .grid20.filing23 thead th:first-child,.grid20.cases23 thead th:first-child{width:12%}
 .grid20.filing23 thead th:nth-child(2){width:18%}
@@ -749,10 +744,6 @@ html:has(#directory-drawer[open]),body:has(#directory-drawer[open]){overflow:hid
 .grid20.cases23 thead th:nth-child(3),.grid20.cases23 thead th:nth-child(4){width:13%}
 .grid20.cases23 td small.loss23{color:#a42b3a}
 .grid20.cases23 td small.gain23{color:#106443}
-.cause23{display:flex;gap:10px;align-items:baseline}
-.cause23+.cause23{margin-top:4px}
-.cause23 b{flex:none;font-size:12px;color:#406052}
-.grid20.cases23 .shot23{margin-left:34px}
 #annual #separate{margin-top:12px}
 @media(max-width:850px){
  .grid20.filing23 tbody td{display:block;padding:6px}
@@ -770,15 +761,38 @@ html:has(#directory-drawer[open]),body:has(#directory-drawer[open]){overflow:hid
  .grid20.cases23 tbody tr>td:last-child{padding-top:10px}
  .grid20 .shot23{padding:3px 0}
 }
-@media print{.switch23{display:none}.view23[hidden]{display:block}.view23:before{display:block;content:attr(aria-label);font-weight:600;margin-top:12px}}
-#practice .switch23{align-items:center;gap:9px 20px}
-.periodPicker23{display:flex;gap:7px;align-items:center;margin-left:auto;color:#456354;font-size:12px}
-.periodPicker23 select{border:1px solid #cfdfd7;color:#183e34;border-radius:5px;font:inherit;font-size:13px;padding:4px 6px;background:white}
-#practice:has(#guides23:not([hidden])) .periodPicker23{display:none}
-@media(max-width:650px){
- .periodPicker23{width:100%;margin:1px 0 9px}
- .periodPicker23 select{min-height:34px}
+.laws24{background:#f5f8f6;padding:5px 13px;margin:12px 0 18px;border-radius:6px}
+#annual .laws24 p{display:grid;grid-template-columns:61px minmax(0,1fr) auto;gap:6px;align-items:baseline;padding:8px 0;margin:0;font-size:13px;line-height:1.6}
+.laws24 p+p{border-top:1px solid #dfe9e2}
+.laws24 b,.loan .alert24,.loan .alert24 strong{color:#a12a34}
+.laws24 time{color:#3f5d53;font-variant-numeric:tabular-nums;white-space:nowrap}
+.group24{margin:16px 0 20px;scroll-margin-top:80px}
+.group24 h3,#annual #separate h3{font-size:16px;font-weight:650;line-height:1.5;color:#163f34;margin:0 0 8px;border-left:3px solid #26735b;padding-left:9px}
+.group24 .lead23{font-size:13px;margin:5px 0 10px;color:#395b50}
+.periodGroup24{margin:14px 0 20px}
+.periodGroup24 h4{color:#245943;font-weight:650;font-size:14px;margin:0 0 4px}
+.periodGroup24+.periodGroup24{padding-top:15px;border-top:1px solid #d4e3db}
+#annual #separate{border-top:1px solid #dce7e0;padding-top:14px}
+.loan .grid20 a.summary24{color:#154d3f;display:inline;font:inherit;line-height:1.68;margin:0;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#b2cec4;text-decoration-thickness:1px;cursor:zoom-in}
+.loan .grid20 a.summary24:hover,.loan .grid20 a.summary24:focus-visible{color:#07684e;text-decoration-color:currentColor}
+.grid20 .excerpt23 q{font-size:12.5px;line-height:1.48;color:#53665e;margin:6px 0 0;display:block}
+#annual .grid20.filing23 thead th:nth-child(2){width:19%}
+.grid20.cases23 thead th:nth-child(2){width:12%}
+.grid20.cases23 thead th:nth-child(3),.grid20.cases23 thead th:nth-child(4){width:12%}
+.grid20.forecast22 thead th:first-child{width:14%}
+.grid20.forecast22 thead th:nth-child(2){width:16%}
+.grid20.forecast22 thead th:nth-child(3){width:20%}
+.grid20.forecast22 thead th:nth-child(4){width:19%}
+.grid20.forecast22 thead th:nth-child(5){width:17%}
+.grid20.forecast22 thead th:nth-child(6){width:14%}
+@media(max-width:850px){
+ #annual .laws24 p{grid-template-columns:52px minmax(0,1fr);gap:4px}
+ .laws24 time{grid-column:2;font-size:12px;white-space:normal}
+ #annual .grid20.filing23 tbody td:nth-child(2) small{margin:1px 0 0;display:block}
+ .group24 .grid20.filing23 td:nth-child(2){line-height:1.4}
+ .periodGroup24 h4{font-size:14px}
 }
+@media print{.group24 h3,.periodGroup24 h4,.lead23{break-after:avoid}.grid20 tr{break-inside:avoid}}
 </style></head>
 <body>
 <dialog id="touch-source" aria-label="原文截图"><div class="shot-nav"><strong>原文截图</strong><button type="button">放大</button><a target="_blank" rel="noopener">打开来源</a><button type="button">关闭</button></div><a class="shot-body" target="_blank" rel="noopener"></a></dialog>
@@ -2529,8 +2543,6 @@ document.addEventListener('click',ev=>{
  if(ev.target.closest('.primary-ref')){ev.preventDefault();jumpToEvidence(id);return}
  const el=$(id);
  if(!el)return;
- const which=ev.target.closest('[data-view23]')?.dataset.view23;
- if(which)select23(which);
  if(id==='company-records')el.open=true;
  if((id==='company-records')&&!peerSelection.get(peerContext.name).size)$('policy-prices').querySelector('[data-peer-all]').click();
  const bar=document.querySelector('.topbar');
@@ -2624,7 +2636,7 @@ const peerResults={"EDU":[null,[[1190.498,126.642],[923.221,117.224],"https://ww
 Object.assign(metrics,peerResults);
 const focusSections=[['highlights','披露要点'],['chronology','政策时间线'],['policy-prices','股价走势'],['annual','政策披露'],['earnings','业绩变化'],['practice','业绩披露'],['company-records','完整披露记录'],['lawsuits','诉讼结果']];
 const menuItems=()=>focusSections;
-const jumpLoan=(id,v)=>`<button type="button" class="loanlink" data-jump="${id}"${v==='业绩波动前'?' data-view23="guides23"':v==='业绩波动后'?' data-view23="causes23"':''}>${v}</button>`;
+const jumpLoan=(id,v)=>`<button type="button" class="loanlink" data-jump="${id}">${v}</button>`;
 const loanBlock=(id,title,content)=>`<section class="brief loan" id="${id}"><div class="brief-title"><h2>${title}</h2>${jumpLoan('section-nav','返回导航')}</div>${content}</section>`;
 const tableLoan=(cols,rows)=>`<div class="ltwrap"><table class="lt"><thead><tr>${cols.map(c=>'<th>'+c+'</th>').join('')}</tr></thead><tbody>${rows.map(row=>'<tr>'+row.map((c,i)=>i?'<td>'+c+'</td>':'<th scope="row">'+c+'</th>').join('')+'</tr>').join('')}</tbody></table></div>`;
 const reference20={"qfin-rate":"https://www.sec.gov/Archives/edgar/data/1741530/000141057825000441/qfin-20241231x20f.htm","FINV-prior":"https://www.sec.gov/Archives/edgar/data/1691445/000119312524113868/d587370d20f.htm","LX-prior":"https://www.sec.gov/Archives/edgar/data/1708259/000095017024049424/lx-20231231.htm","JFIN-prior":"https://www.sec.gov/Archives/edgar/data/1743102/000095017024049940/jfin-20231231.htm","XYF-prior":"https://www.sec.gov/Archives/edgar/data/1725033/000110465924053982/xyf-20231231x20f.htm","YRD-prior":"https://www.sec.gov/Archives/edgar/data/1631761/000110465924061967/yrd-20231231x20f.htm","QFIN-03":"https://www.sec.gov/Archives/edgar/data/1741530/000110465925113876/tm2531460d1_ex99-1.htm","FINV-05":"https://www.sec.gov/Archives/edgar/data/1691445/000149315225024403/ex99-1.htm","JFIN-07":"https://www.sec.gov/Archives/edgar/data/1743102/000119312525294453/jfin-ex99.htm","XYF-03":"https://www.sec.gov/Archives/edgar/data/1725033/000110465925114648/tm2531559d1_ex99-1.htm","YRD-02":"https://www.sec.gov/Archives/edgar/data/1631761/000110465925116150/tm2532175d1_ex99-1.htm","QFIN-07":"https://www.sec.gov/Archives/edgar/data/1741530/000110465926029652/tm269052d1_ex99-1.htm","FINV-10":"https://www.sec.gov/Archives/edgar/data/1691445/000149315226010820/ex99-1.htm","XYF-07":"https://www.sec.gov/Archives/edgar/data/1725033/000110465926034596/tm269673d1_ex99-1.htm","XYF-08":"https://www.sec.gov/Archives/edgar/data/1725033/000110465926034596/tm269673d1_ex99-1.htm","VFIN-01":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400659_c.pdf","YRD-03":"https://www.sec.gov/Archives/edgar/data/1631761/000121390026032058/ea028239601ex99-1.htm","YRD-04":"https://www.sec.gov/Archives/edgar/data/1631761/000121390026032058/ea028239601ex99-1.htm","EDU-compare":"https://www.sec.gov/Archives/edgar/data/1372920/000119312520247160/d159290d20f.htm","TAL-pre":"https://www.sec.gov/Archives/edgar/data/1499620/000110465921063077/tal-20210228x20f.htm","GOTU-pre":"https://www.sec.gov/Archives/edgar/data/1768259/000119312521130440/d22444d20f.htm","DAO-compare":"https://www.sec.gov/Archives/edgar/data/1781753/000119312521135545/d18074d20f.htm","COE-compare":"https://www.sec.gov/Archives/edgar/data/1659494/000110465921047321/coe-20201231x20f.htm","EAST-compare":"https://www.hkexnews.hk/listedco/listconews/sehk/2020/0914/2020091400891.pdf","EDU-16":"https://www.sec.gov/Archives/edgar/data/1372920/000119312521223579/d193664dex991.htm","TAL-09":"https://www.sec.gov/Archives/edgar/data/1499620/000110465921095563/tm2123217d1_ex99-2.htm","GOTU-12":"https://www.sec.gov/Archives/edgar/data/1768259/000119312521223766/d193278dex992.htm","DAO-01":"https://www.sec.gov/Archives/edgar/data/1781753/000095010321011107/dp155024_ex9901.htm","COE-105":"https://www.sec.gov/Archives/edgar/data/1659494/000110465921095596/tm2123218d1_ex99-1.htm","EAST-06":"https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0726/2021072600115.pdf","DAO-02":"https://www.sec.gov/Archives/edgar/data/1781753/000095010321015048/dp158996_ex9901.htm","EDU-08":"https://www.sec.gov/Archives/edgar/data/1372920/000119312522014336/d297968dex991.htm","TAL-04":"https://www.sec.gov/Archives/edgar/data/1499620/000110465921139112/tm2132934d1_ex99-1.htm","TAL-05":"https://www.sec.gov/Archives/edgar/data/1499620/000110465921139112/tm2132934d1_ex99-1.htm","GOTU-17":"https://www.sec.gov/Archives/edgar/data/1768259/000095017022011218/gotu-ex99_1.htm","DAO-05":"https://www.sec.gov/Archives/edgar/data/1781753/000119312522127645/R10.htm","EAST-01":"https://www1.hkexnews.hk/listedco/listconews/sehk/2021/1025/2021102500978_c.pdf","EAST-ar":"https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0826/2022082601488_c.pdf","RLX-prereg":"https://www.sec.gov/Archives/edgar/data/1828365/000110465921054146/a21-11046_120f.htm","SM-prereg":"https://www.hkexnews.hk/listedco/listconews/sehk/2021/0426/2021042600997_c.pdf","JJ-prereg":"https://static.cninfo.com.cn/finalpage/2021-04-17/1209713403.PDF","RLX-06":"https://filecache.investorroom.com/mr5ir_rlx/389/download/2021Q3%20Transcript.pdf","RLX-15":"https://www.sec.gov/Archives/edgar/data/1828365/000110465922081817/tm2221650d1_ex99-1.htm","SMOORE-03":"https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0720/2022072001172.pdf","JINJIA-01":"https://static.cninfo.com.cn/finalpage/2022-04-28/1213193496.PDF","JINJIA-05":"https://static.cninfo.com.cn/finalpage/2022-08-20/1214344691.PDF","RLX-14":"https://www.sec.gov/Archives/edgar/data/1828365/000110465923030772/tm239125d1_ex99-1.htm","Rfin":"https://www.sec.gov/Archives/edgar/data/1691445/000164117225005409/form20-f.htm","Rji":"https://www.sec.gov/Archives/edgar/data/1743102/000095017025058942/jfin-20241231.htm","Rlx":"https://www.sec.gov/Archives/edgar/data/1708259/000095017025055749/lx-20241231.htm","Rqf":"https://www.sec.gov/Archives/edgar/data/1741530/000141057825000441/qfin-20241231x20f.htm","Ryr":"https://www.sec.gov/Archives/edgar/data/1631761/000141057825000931/yrd-20241231x20f.htm","Rxy":"https://www.sec.gov/Archives/edgar/data/1725033/000141057825000892/xyf-20241231x20f.htm","Qex":"https://www.sec.gov/Archives/edgar/data/1741530/000110465926029652/tm269052d1_ex99-1.htm","Jex":"https://www.sec.gov/Archives/edgar/data/1743102/000119312526133154/jfin-ex99_1.htm","Jact":"https://www.sec.gov/Archives/edgar/data/1743102/000119312526133154/jfin-ex99_1.htm","Fex":"https://www.sec.gov/Archives/edgar/data/1691445/000149315226010820/ex99-1.htm","Lwarn":"https://www.sec.gov/Archives/edgar/data/1708259/000119312526375383/lx-ex99_1.htm","Lact":"https://www.sec.gov/Archives/edgar/data/1708259/000119312526487668/lx-ex99_1.htm","Lexp":"https://www.sec.gov/Archives/edgar/data/1708259/000119312526487668/lx-ex99_1.htm","V23":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0424/2024042400781_c.pdf#page=6","V24":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0424/2025042400625_c.pdf#page=40","V25H":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0919/2025091900296_c.pdf#page=6","Vwarn":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0213/2026021301166_c.pdf#page=1","Vwarn2":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0805/2026080501039_c.pdf#page=1","Vex2":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0805/2026080501039_c.pdf#page=2","Vfy":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0331/2026033103896_c.pdf#page=1","Vhy":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082401722_c.pdf#page=1","Treal":"https://www.sec.gov/Archives/edgar/data/1499620/000110465922053522/tm2214017d1_ex99-1.htm","Greal":"https://www.sec.gov/Archives/edgar/data/1768259/000095017022018211/gotu-ex99_1.htm","Gex":"https://www.sec.gov/Archives/edgar/data/1768259/000095017022018211/gotu-ex99_1.htm","Cwarn":"https://www.sec.gov/Archives/edgar/data/1659494/000110465921119904/tm2128627d1_ex99-1.htm","Cact":"https://www.sec.gov/Archives/edgar/data/1659494/000110465922037286/tm2210117d1_ex99-1.htm","Cex":"https://www.sec.gov/Archives/edgar/data/1659494/000110465922037286/tm2210117d1_ex99-1.htm","Ereal":"https://www.sec.gov/Archives/edgar/data/1372920/000119312523008943/d430427dex991.htm","Dact":"https://www.sec.gov/Archives/edgar/data/1781753/000095010322003141/dp167602_ex9901.htm","Ract":"https://www.sec.gov/Archives/edgar/data/1828365/000110465922119296/tm2230692d1_ex99-1.htm","Ewarn":"https://www.sec.gov/Archives/edgar/data/1372920/000119312522014336/d297968dex991.htm","SMwarn":"https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0715/2022071501379_c.pdf","SMact":"https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0824/2022082401563.pdf#page=2","JJwarn":"https://static.cninfo.com.cn/finalpage/2023-01-20/1215668246.PDF","JJwhy":"https://static.cninfo.com.cn/finalpage/2023-01-20/1215668246.PDF","JJact":"https://static.cninfo.com.cn/finalpage/2023-04-15/1216415620.PDF#page=9","Eact":"https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0826/2022082601488_c.pdf"};
@@ -2632,7 +2644,7 @@ Object.assign(articleShots,{"Rfin":["shots20/Rfin.webp"],"Rji":["shots20/Rji1.we
 const summary20={
  '助贷':[
  '2024 财年，五家年报提及 9 号文。2025 财年，七家均提及 9 号文，其中六家也提及 2 号文。',
- '未发现专门回应 9 号文或 2 号文的独立公告。',
+ '<strong class="alert24">未发现专门回应 9 号文或 2 号文的独立公告。</strong>',
  '维信金科两次单独发布盈利警告。乐信在二季报预警下季可能亏损。',
  '宜人智科说明费率下调及撮合量收缩，小赢科技指出撮合收入减少、信用拨备增加。'],
  '双减':[
@@ -2649,7 +2661,7 @@ const summary20={
 function highlightsView(name){
  const titles=[name==='助贷'?'年报披露':'政策发布前','政策发布后','业绩波动前','业绩波动后'];
  const prompts=[name==='助贷'?'哪些年报提及新规？':'年报提示了什么风险？','是否单独回应新规？','如何提前预告？','如何解释实际结果？'];
- return loanBlock('highlights','披露要点',tableLoan(['阶段','核心问题','同行披露实践'],summary20[name].map((v,i)=>[jumpLoan(['annual','separate','practice','practice'][i],titles[i]),prompts[i],v])))
+ return loanBlock('highlights','披露要点',tableLoan(['阶段','核心问题','同行披露实践'],summary20[name].map((v,i)=>[jumpLoan(['annual','separate','guides23','causes23'][i],titles[i]),prompts[i],v])))
 }
 function evidence20(code,title){
  const url=reference20[code];
@@ -2666,73 +2678,63 @@ function grid20(cols,rows,extra=''){
 }
 Object.assign(reference20,{"AFINV2": "https://www.sec.gov/Archives/edgar/data/1691445/000149315226019597/form20-f.htm", "AFINV9": "https://www.sec.gov/Archives/edgar/data/1691445/000149315226019597/form20-f.htm", "AJFIN2": "https://www.sec.gov/Archives/edgar/data/1743102/000119312526183485/jfin-20251231.htm", "AJFIN9": "https://www.sec.gov/Archives/edgar/data/1743102/000119312526183485/jfin-20251231.htm", "ALX2": "https://www.sec.gov/Archives/edgar/data/1708259/000119312526189256/lx-20251231.htm", "ALX9": "https://www.sec.gov/Archives/edgar/data/1708259/000119312526189256/lx-20251231.htm", "AQFIN2": "https://www.sec.gov/Archives/edgar/data/1741530/000110465926049501/qfin-20251231x20f.htm", "AQFIN9": "https://www.sec.gov/Archives/edgar/data/1741530/000110465926049501/qfin-20251231x20f.htm", "AVFIN9": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400659_c.pdf#page=4", "AVFINperf": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400659_c.pdf#page=7", "AXYF2": "https://www.sec.gov/Archives/edgar/data/1725033/000110465926052016/xyf-20251231x20f.htm", "AXYF9": "https://www.sec.gov/Archives/edgar/data/1725033/000110465926052016/xyf-20251231x20f.htm", "AYRD2": "https://www.sec.gov/Archives/edgar/data/1631761/000121390026049159/ea0287206-20f_yirendigi.htm", "AYRD9": "https://www.sec.gov/Archives/edgar/data/1631761/000121390026049159/ea0287206-20f_yirendigi.htm", "BFINV0": "https://www.sec.gov/Archives/edgar/data/1691445/000149315226010820/ex99-1.htm", "BFINV1": "https://www.sec.gov/Archives/edgar/data/1691445/000149315226010820/ex99-1.htm", "BJFIN0": "https://www.sec.gov/Archives/edgar/data/1743102/000119312526133154/jfin-ex99_1.htm", "BJFIN1": "https://www.sec.gov/Archives/edgar/data/1743102/000119312526133154/jfin-ex99_1.htm", "BLX0": "https://www.sec.gov/Archives/edgar/data/1708259/000119312526115113/lx-ex99_1.htm", "BLX1": "https://www.sec.gov/Archives/edgar/data/1708259/000119312526115113/lx-ex99_1.htm", "BQFIN0": "https://www.sec.gov/Archives/edgar/data/1741530/000110465926029652/tm269052d1_ex99-1.htm", "BQFIN1": "https://www.sec.gov/Archives/edgar/data/1741530/000110465926029652/tm269052d1_ex99-1.htm", "BXYF0": "https://www.sec.gov/Archives/edgar/data/1725033/000110465926034596/tm269673d1_ex99-1.htm", "BYRD0": "https://www.sec.gov/Archives/edgar/data/1631761/000121390026032058/ea028239601ex99-1.htm", "BYRD1": "https://www.sec.gov/Archives/edgar/data/1631761/000121390026032058/ea028239601ex99-1.htm"});
 Object.assign(articleShots,{"AFINV2": ["shots20/AFINV2.webp"], "AFINV9": ["shots20/AFINV9.webp"], "AJFIN2": ["shots20/AJFIN2.webp"], "AJFIN9": ["shots20/AJFIN9.webp"], "ALX2": ["shots20/ALX2.webp"], "ALX9": ["shots20/ALX9.webp"], "AQFIN2": ["shots20/AQFIN2.webp"], "AQFIN9": ["shots20/AQFIN9.webp"], "AVFIN9": ["shots20/AVFIN9.webp"], "AVFINperf": ["shots20/AVFIN9.webp", "shots20/AVFINperf.webp"], "AXYF2": ["shots20/AXYF2.webp"], "AXYF9": ["shots20/AXYF9.webp"], "AYRD2": ["shots20/AYRD2.webp"], "AYRD9": ["shots20/AYRD9.webp"], "BFINV0": ["shots20/BFINV0.webp", "shots20/BFINV1.webp"], "BFINV1": ["shots20/BFINV1.webp"], "BJFIN0": ["shots20/BJFIN0.webp", "shots20/BJFIN1.webp"], "BJFIN1": ["shots20/BJFIN1.webp"], "BLX0": ["shots20/BLX0.webp", "shots20/BLX1.webp"], "BLX1": ["shots20/BLX1.webp"], "BQFIN0": ["shots20/BQFIN0.webp", "shots20/BQFIN1.webp"], "BQFIN1": ["shots20/BQFIN1.webp"], "BXYF0": ["shots20/BXYF0.webp"], "BYRD0": ["shots20/BYRD0.webp", "shots20/BYRD1.webp"], "BYRD1": ["shots20/BYRD1.webp"]});
-const filingEvidence23={
+const filingEvidence24={
  QFIN:[
- ['Rqf','未提及 9 号文。年报在公布前提交，已提示贷款定价可能超过监管上限。','The pricing of loans facilitated through our platform may be deemed to exceed interest rate limits imposed by regulations.'],
- ['AQFIN9','未能进入或留在银行合作名单，可能导致资金方终止合作。','…our financial institution partners may cease their cooperation with us.'],
- ['AQFIN2','贷款人须监督包括信贷科技平台在内的合作方，确保其遵守披露要求。','…the lenders’ responsibility to supervise their cooperative partners, including Credit-Tech platforms…']],
+  ['Rqf','未见提及 9 号文。奇富在新规公布前提交年报，已提示平台撮合的贷款定价可能超过监管利率上限。','The pricing of loans facilitated through our platform may be deemed to exceed interest rate limits imposed by regulations.'],
+  ['AQFIN9','奇富将 9 号文的名单制列为资金合作风险。若未能进入或留在银行名单内，资金方可能终止合作。','…our financial institution partners may cease their cooperation with us.'],
+  ['AQFIN2','奇富指出，2 号文要求贷款人监督包括信贷科技平台在内的合作方，确保平台也遵守费用披露要求。','…the lenders’ responsibility to supervise their cooperative partners, including Credit-Tech platforms, to ensure full compliance…']],
  FINV:[
- ['Rfin','提及 9 号文。部分业务做法可能未完全合规，公司计划采取补救措施。','Some of our business practices may not be fully compliant. We are planning to take certain remedial measures.'],
- ['AFINV9','可能再次调整与资金方及服务商的合作模式，特别是收费披露和信贷风控。','The notice may necessitate further revisions to our cooperation model with funding partners…'],
- ['AFINV2','需逐项列示息费和收款方。公司提示监管措施及新增合规成本风险。','…achieving compliance may involve additional costs.']],
+  ['Rfin','信也列出 9 号文对银行公示合作名单、平台收费和信息披露的要求。公司称部分做法可能未完全合规，计划采取补救措施。','Some of our business practices may not be fully compliant. We are planning to take certain remedial measures.'],
+  ['AFINV9','信也称，9 号文可能要求公司进一步调整与资金方和服务商的合作方式，尤其是收费信息披露和信用风险控制流程。','The notice may necessitate further revisions to our cooperation model…'],
+  ['AFINV2','信也列明 2 号文要求逐项披露利率、分期费、增信费和收款方。公司提示，披露不全可能招致监管措施，合规也可能增加成本。','Failure to fully comply with these detailed disclosure requirements may result in regulatory measures…']],
  LX:[
- ['Rlx','提及 9 号文。可能调整资金合作模式、收费、信息披露及风控流程。','The notice may require further adjustments to our cooperation model with our funding partners and service providers…'],
- ['ALX9','继续提示收费、信息披露和信贷风控流程可能需要调整。','…particularly in relation to fee collection, information disclosure practices and credit risk control protocols.'],
- ['ALX2','分期消费场景应明确告知，已披露项目以外不再另收息费。','…no other interest or fees will be charged.']],
+  ['Rlx','乐信称，9 号文可能改变公司与资金方和服务商的合作模式，进而影响收费、信息披露和信贷风控流程。','The notice may require further adjustments to our cooperation model with our funding partners and service providers…'],
+  ['ALX9','乐信在 9 号文施行后仍将调整合作模式列为潜在风险，指出收费、信息披露和信贷风控流程可能影响经营及财务表现。','The notice may require further adjustments to our cooperation model…'],
+  ['ALX2','乐信以线上消费分期为例，说明 2 号文要求列明本金、分期安排、收费主体和年化综合融资成本，并明示不得收取已披露项目以外的息费。','…no other interest or fees will be charged.']],
  VFIN:[
- ['V24','未提及 9 号文。仅提示新规可能要求公司调整业务流程。','當頒佈影響業務及營運的新規定時，本集團須調整業務營運及程式以符合新規定。'],
- ['AVFIN9','新规施行后业务规模收缩，公司明确指出财务表现承压。','隨著互聯網新助貸規則於2025年10月正式實施，行業進入結構性調整階段，業務規模出現一定程度收縮，對我們的財務表現構成壓力。'],
- [null,'未见明确提及 2 号文。年报另列《小额贷款公司综合融资成本管理工作指引》。']],
+  ['V24','未见提及 9 号文。维信仅说明，当新规影响业务时，公司须调整经营流程以符合要求。','當頒佈影響業務及營運的新規定時，本集團須調整業務營運及程式以符合新規定。'],
+  ['AVFIN9','维信称，9 号文施行后行业进入结构性调整阶段，公司业务规模收缩，财务表现承压。','隨著互聯網新助貸規則於2025年10月正式實施，行業進入結構性調整階段，業務規模出現一定程度收縮，對我們的財務表現構成壓力。'],
+  [null,'未见提及 2 号文。']],
  XYF:[
- ['Rxy','提及 9 号文。银行须公示合作名单并设定费用上限，实际影响取决于执行情况。','The implementation of Notice 9 may impact our cooperation with commercial banks…'],
- ['AXYF9','银行实行名单制管理。公司提示被移出名单可能限制资金渠道。','Notice 9 mandates Whitelist management by commercial bank partners.'],
- ['AXYF2','签约前须按统一格式醒目展示借款人承担的费用，并取得明确确认。','…before loan execution, with prominent display and explicit borrower confirmation.']],
+  ['Rxy','小赢指出，9 号文要求银行公示合作名单、合理确定合作费用上限。公司与银行的合作可能受影响，当时尚无法判断具体影响。','The implementation of Notice 9 may impact our cooperation with commercial banks…'],
+  ['AXYF9','小赢将 9 号文的名单制与融资渠道直接联系起来，提示被银行移出名单可能显著限制资金来源。','Notice 9 mandates Whitelist management by commercial bank partners.'],
+  ['AXYF2','小赢说明，2 号文要求贷款人在签约前用统一格式醒目列示借款人承担的全部费用，并取得借款人明确确认。','The Provisions require lenders to clearly disclose all borrower-borne costs in a standardized format before loan execution…']],
  JFIN:[
- ['Rji','提及 9 号文。资金方须评估平台，未达到要求可能终止合作。','…they may terminate their cooperation with us, which could materially and adversely affect our business and operating results.'],
- ['AJFIN9','银行须公示合作名单，平台不得向借款人收取息费。','…online lending platforms are prohibited from charging interest or other fees to borrowers…'],
- ['AJFIN2','贷款人须向借款人出示综合融资成本明示表，明确不得另收未列费用。','…lenders shall present a comprehensive financing cost disclosure statement to borrowers.']],
+  ['Rji','嘉银称，按 9 号文等规定，银行等资金方须对平台进行评估。若发现不足，资金方可能终止合作，影响公司经营和业绩。','If any of our institutional funding partners identifies any inadequacies in our evaluation and review, they may terminate their cooperation with us…'],
+  ['AJFIN9','嘉银列出 9 号文的合作和收费限制。银行总行须公示合作平台名单，平台不得向借款人收取利息或其他费用。','…online lending platforms are prohibited from charging interest or other fees to borrowers…'],
+  ['AJFIN2','嘉银说明，2 号文要求贷款人向借款人出示综合融资成本明示表，载明贷款人及合作机构均不得收取表外息费。','…lenders shall present a comprehensive financing cost disclosure statement to borrowers.']],
  YRD:[
- ['Ryr','提及 9 号文。平台须满足银行准入和尽调要求，且不得向借款人额外收费。','Specifically, loan facilitation companies must meet the commercial banks’ enhanced access standards and undergo thorough due diligence.'],
- ['AYRD9','平台须满足银行准入要求，不得额外收费或不当干预审批。','…prohibited from charging borrowers additional fees or inappropriately intervening in the banks’ loan approval processes.'],
- ['AYRD2','贷款人和助贷机构须在签约前以醒目、易懂的方式披露总成本。','…in a prominent and readily understandable manner…']]
+  ['Ryr','宜人称，9 号文提高了平台的银行准入和尽调要求。平台不得额外收费，增信服务费也须计入综合融资成本。','Specifically, loan facilitation companies must meet the commercial banks’ enhanced access standards and undergo thorough due diligence.'],
+  ['AYRD9','宜人指出，9 号文收紧平台与银行合作的条件。除接受尽调外，平台不得额外收费或不当干预银行审批。','…prohibited from charging borrowers additional fees…'],
+  ['AYRD2','宜人明确把助贷参与方列为 2 号文的披露责任主体，须与贷款人一样，在签约前以醒目易懂的方式说明贷款总成本。','The Provisions require lenders and loan facilitation participants to clearly disclose to borrowers the all-in cost of personal loans…']]
 };
+function summaryLink24(id,text){
+ return id?evidence20(id,text).replace('class="source20"','class="source20 summary24" data-preview23="true" aria-haspopup="dialog"'):e(text);
+}
 function quote23([id,summary,original]){
- const shot=id?evidence20(id,'原文截图').replace('class="source20"','class="source20 shot23" data-preview23="true"'):'';
- return '<div class="excerpt23">'+e(summary)+(original?'<q>'+e(original)+'</q>':'')+shot+'</div>'
+ return '<div class="excerpt23">'+summaryLink24(id,summary)+(original?'<q>'+e(original)+'</q>':'')+'</div>'
 }
-function switch23(label,items,active){
- return '<div class="switch23" role="group" aria-label="'+label+'">'+items.map(([id,v])=>'<button type="button" data-panel23="'+id+'" aria-controls="'+id+'" aria-pressed="'+(id===active)+'">'+v+'</button>').join('')+'</div>'
-}
-function annualGrid23(year){
+function annualGrid24(year){
  const later=year===2025;
  const dates=k=>k==='VFIN'?(later?'2026-04-24':'2025-04-24'):reports[k][later?2:1][0];
- const rows=Object.keys(filingEvidence23).sort((a,b)=>dates(a).localeCompare(dates(b))).map(k=>{
-  const date=dates(k),timing=later?'⑦ 公布后、⑧ 施行前':date<'2025-04-03'?'⑤ 9 号文公布前':'⑤ 公布后、⑥ 施行前';
-  const [prior,first,second]=filingEvidence23[k];
+ const rows=Object.keys(filingEvidence24).sort((a,b)=>dates(a).localeCompare(dates(b))).map(k=>{
+  const date=dates(k),timing=later?'2 号文公布后、施行前':date<'2025-04-03'?'9 号文公布前':'9 号文公布后、施行前';
+  const [prior,first,second]=filingEvidence24[k];
   const disclosure='<time datetime="'+date+'">'+date+'</time><small>'+timing+'</small>';
   return [k,disclosure,...(later?[quote23(first),quote23(second)]:[quote23(prior)])]
  });
  const names=['公司','年报披露日及时点','9 号文 · 互联网助贷'];
  if(later)names.push('2 号文 · 综合融资成本明示');
- const lead=later?'七家均提及 9 号文，其中六家同时提及 2 号文。维信金科未明确提及 2 号文。':'五家提及 9 号文。奇富在⑤公布前提交，维信金科未提及。七份年报均早于⑦ 2 号文公布。';
- return '<div id="fy'+year+'" class="view23" aria-label="'+year+' 财年"'+(later?'':' hidden')+'><p class="lead23">'+lead+'</p>'+grid20(names,rows,'filing23')+
- (later?'':'<p class="eventNote20">维信金科在⑥施行前的 '+evidence20('V25H','2025.09.19 中报')+' 中明确提及 9 号文，随后在 '+evidence20('Vwarn','2026.02.13 盈利警告')+' 中说明实施后的短期影响。</p>')+'</div>'
+ const lead=later?'七家公司均提及 9 号文，其中六家也提及 2 号文。':'五家公司提及 9 号文。奇富的年报早于 9 号文公布，维信的年报在公布后披露但未见提及。当时 2 号文尚未公布。';
+ return '<section id="fy'+year+'" class="group24"><h3>'+year+' 财年年报</h3><p class="lead23">'+lead+'</p>'+grid20(names,rows,'filing23')+'</section>'
 }
 function loanAnnual20(){
- return switch23('年报财年',[['fy2024','2024 财年'],['fy2025','2025 财年']],'fy2025')+annualGrid23(2024)+annualGrid23(2025)+
- '<div id="separate"><h3>专项公告</h3><p>未发现以回应 9 号文或 2 号文为主题的独立公告。</p><p class="scopeLoan"><b>核查范围</b>　2025.04.03–2026.12.21　上表六家美股公司的 6-K 及奇富科技、维信金科的港交所公告。</p></div>'
-}
-function select23(id){
- const panel=$(id);
- if(!panel)return;
- const root=panel.parentElement;
- for(const el of root.querySelectorAll('.view23'))el.hidden=el!==panel;
- for(const btn of root.querySelectorAll('[data-panel23]'))btn.setAttribute('aria-pressed',String(btn.dataset.panel23===id));
- hideDisclosurePreview()
+ return '<div class="laws24"><p><b>9 号文</b><span>《关于加强商业银行互联网助贷业务管理 提升金融服务质效的通知》</span><time>2025.04.03 公布　2025.10.01 施行</time></p>'+
+ '<p><b>2 号文</b><span>《个人贷款业务明示综合融资成本规定》</span><time>2026.03.15 公布　2026.08.01 施行</time></p></div>'+
+ annualGrid24(2024)+annualGrid24(2025)+
+ '<div id="separate"><h3>专项公告</h3><p class="alert24"><strong>未发现专门回应 9 号文或 2 号文的独立公告。</strong></p><p class="scopeLoan"><b>核查范围</b>　2025.04.03–2026.12.21　上表六家美股公司的 6-K 及奇富科技、维信金科的港交所公告。</p></div>'
 }
 document.addEventListener('click',ev=>{
- const b=ev.target.closest('[data-panel23]');
- if(b)select23(b.dataset.panel23);
  const shot=ev.target.closest('[data-preview23]');
  if(shot&&!ev.defaultPrevented&&!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey){
   ev.preventDefault();openTouchSource(shot)
@@ -2800,15 +2802,14 @@ function compare22(v){
   status:below?'低于下限':above?(pct?'降幅超上限':'高于上限'):min===null?'未超上限':'区间内'};
 }
 function forecast23(name){
- const rows=events20[name].map(([k,d,kind,period,metric,before,actual,values,why,reason,note])=>{
+ const rows=events20[name].map(([k,d,kind,period,metric,before,actual,values,,,note])=>{
   const item=compare22(values);
   const extra=t=>t?'<small>'+e(t)+'</small>':'';
   return [k,'<time>'+d+'</time>'+extra(kind),e(period)+extra(metric),
    evidence20(before,item.forecast)+extra(note),evidence20(actual,item.actual)+extra(item.sub),
-   '<span class="check22 '+item.tone+'">'+item.status+'</span>',
-   reason+' '+evidence20(why,'原文')]
+   '<span class="check22 '+item.tone+'">'+item.status+'</span>']
  });
- return grid20(['公司','预告日期及形式','期间及指标','事前预告','实际结果','对照结果','披露背景'],rows,'forecast22')
+ return grid20(['公司','预告日期及形式','期间及指标','事前预告','实际结果','对照结果'],rows,'forecast22')
 }
 const caseData23={
  '助贷':[
@@ -2823,10 +2824,10 @@ const caseData23={
  '双减':[
  ['EDU',4,'公司在半年盈利警告中说明，停止部分培训业务对营收造成重大不利影响。','关闭学习中心、退租和裁员带来额外成本。','EDU-08'],
  ['TAL',5,'停止义务教育阶段学科培训。公司此前披露，受影响业务贡献了上财年绝大部分收入。','本季仍录得净亏损，亏损额同比收窄。','TAL-05'],
- ['COE',5,'内地不符合新规的课程消耗未计入收入。','相关授课成本仍在当期确认。',null],
+ ['COE',5,'公司将已消耗的不合规课程款 4,800 万美元记为或有负债，未确认收入。','相关授课成本仍在当期确认。',null],
  ['EAST',3,'义务教育业务列入终止经营，业务重心转向直播电商。','全年直播电商分部收入 2,460 万元。','EAST-ar'],
  ['GOTU',6,'为满足监管要求，公司调整组织和业务，停止相关学科培训。','收入超过此前指引上限，仍同比下降。','Gex'],
- ['DAO',6,'成人课程需求减弱，学习服务收入下降。','已退出的学科培训业务单列为终止经营。',null]
+ ['DAO',6,'公司将学习服务收入下滑归因于疫情反复导致成人课程需求减弱。','已退出的学科培训业务单列为终止经营。',null]
  ],
  '电子烟':[
  ['SMOORE',2,'中国市场销售下滑，一季度深圳部分地区的疫情防控措施影响生产。','产品结构变化压低毛利率，研发支出上升。','SMwarn'],
@@ -2855,7 +2856,7 @@ const later23={
  ['LX',6,'表外放款量及年化利率下降，表内贷款余额减少。','或有担保负债拨备由 8.02 亿增至 10.52 亿元。'],
  ['JFIN',6,'交易量下滑，贷款撮合服务收入减少。','公司将当季亏损主要归因于业务规模收缩。'],
  ['XYF',6,'贷款撮合及发放规模同比下降约七成。','经营利润减少，经营成本和信用拨备下降抵消了部分影响。'],
- ['YRD',6,'行业落实新规期间，撮合量下滑，收入下降。','部分关联方贷款应收款计提信用损失，数字资产及相关投资市值下跌。'],
+ ['YRD',6,'行业落实新规期间，撮合量下滑，收入下降。','公司重新评估部分关联方贷款的可收回性，计提信用损失。'],
  ['VFIN',2,'贷款量下降，其他收入增加仅抵消部分影响。','公司在预警中指出，流动性偏紧，新规持续影响放款。','Vwarn2']
  ],
  7:[
@@ -2866,29 +2867,69 @@ const later23={
  ['XYF',7,'贷款撮合服务费同比减少 95.3%。','所得税费用 1.85 亿元，联营企业投资亏损 0.71 亿元，合计超过税前利润。']
  ]
 };
-function reasonSelector23(){
- return '<label class="periodPicker23">报告期<select id="reasonPeriod23">'+[4,5,6,7].map(i=>'<option value="'+i+'">'+['2025 Q4 / 下半年','2026 Q1','2026 Q2 / 上半年','2026 Q3'][i-4]+'</option>').join('')+'</select></label>'
-}
-document.addEventListener('change',ev=>{
- if(ev.target.id==='reasonPeriod23'){
-  hideDisclosurePreview();
-  $('causeRows23').innerHTML=causes23('助贷',Number(ev.target.value))
- }
-});
-function causes23(name,period=4){
- const rows=(name==='助贷'&&period>4?later23[period]:caseData23[name]).map(([k,i,rev,profit,ref])=>{
-  const doc=ref?evidence20(ref,'原文截图').replace('class="source20"','class="source20 shot23" data-preview23="true"'):'';
+const reasonRefs24={"VFIN2": "TVFIN", "COE5": "TCOE", "DAO6": "TDAO", "LX5": "TLX5", "LX6": "TLX6", "LX7": "TLX7", "QFIN5": "TQFIN5", "QFIN6": "TQFIN6", "QFIN7": "TQFIN7", "FINV5": "TFINV5", "FINV6": "TFINV6", "FINV7": "TFINV7", "YRD5": "TYRD5", "YRD6": "TYRD6", "JFIN5": "TJFIN5", "JFIN6": "TJFIN6", "JFIN7": "TJFIN7", "XYF5": "TXYF5", "XYF6": "TXYF6", "XYF7": "TXYF7"};
+Object.assign(reference20,{"TVFIN": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082401722_c.pdf#page=6", "TCOE": "https://www.sec.gov/Archives/edgar/data/1659494/000110465922074079/tm2219284d1_ex99-2.htm", "TDAO": "https://www.sec.gov/Archives/edgar/data/1781753/000095010322014159/dp178850_ex9901.htm", "TLX5": "https://www.sec.gov/Archives/edgar/data/1708259/000119312526237752/lx-ex99_1.htm", "TLX6": "https://www.sec.gov/Archives/edgar/data/1708259/000119312526375383/lx-ex99_1.htm", "TLX7": "https://www.sec.gov/Archives/edgar/data/1708259/000119312526487668/lx-ex99_1.htm", "TQFIN5": "https://www.sec.gov/Archives/edgar/data/1741530/000110465926066408/tm2615601d1_ex99-1.htm", "TQFIN6": "https://www.sec.gov/Archives/edgar/data/1741530/000110465926100792/tm2623873d1_ex99-1.htm", "TQFIN7": "https://www.sec.gov/Archives/edgar/data/1741530/000110465926131684/tm2630464d1_ex99-1.htm", "TFINV5": "https://www.sec.gov/Archives/edgar/data/1691445/000149315226025134/ex99-1.htm", "TFINV6": "https://www.sec.gov/Archives/edgar/data/1691445/000149315226040491/ex99-1.htm", "TFINV7": "https://www.sec.gov/Archives/edgar/data/1691445/000149315226054441/ex99-1.htm", "TYRD5": "https://www.sec.gov/Archives/edgar/data/1631761/000121390026072295/ea029591401ex99-1.htm", "TYRD6": "https://www.sec.gov/Archives/edgar/data/1631761/000121390026104849/ea030683601ex99-1.htm", "TJFIN5": "https://www.sec.gov/Archives/edgar/data/1743102/000119312526278439/jfin-ex99.htm", "TJFIN6": "https://www.sec.gov/Archives/edgar/data/1743102/000119312526372019/jfin-ex99.htm", "TJFIN7": "https://www.sec.gov/Archives/edgar/data/1743102/000119312526487644/jfin-ex99.htm", "TXYF5": "https://www.sec.gov/Archives/edgar/data/1725033/000110465926067000/tm2615613d1_ex99-1.htm", "TXYF6": "https://www.sec.gov/Archives/edgar/data/1725033/000110465926099830/tm2623589d1_ex99-1.htm", "TXYF7": "https://www.sec.gov/Archives/edgar/data/1725033/000110465926132240/tm2630459d1_ex99-1.htm"});
+Object.assign(articleShots,{"TVFIN": ["shots20/TVFIN.webp"], "TCOE": ["shots20/TCOE.webp"], "TDAO": ["shots20/TDAO.webp"], "TLX5": ["shots20/TLX5.webp", "shots20/TLX5b.webp"], "TLX6": ["shots20/TLX6.webp", "shots20/TLX6b.webp"], "TLX7": ["shots20/TLX7.webp", "shots20/TLX7b.webp"], "TQFIN5": ["shots20/TQFIN5.webp", "shots20/TQFIN5b.webp"], "TQFIN6": ["shots20/TQFIN6.webp", "shots20/TQFIN6b.webp"], "TQFIN7": ["shots20/TQFIN7.webp", "shots20/TQFIN7b.webp"], "TFINV5": ["shots20/TFINV5.webp", "shots20/TFINV5b.webp"], "TFINV6": ["shots20/TFINV6.webp", "shots20/TFINV6b.webp"], "TFINV7": ["shots20/TFINV7.webp", "shots20/TFINV7b.webp"], "TYRD5": ["shots20/TYRD5.webp"], "TYRD6": ["shots20/TYRD6.webp", "shots20/TYRD6b.webp"], "TJFIN5": ["shots20/TJFIN5.webp", "shots20/TJFIN5b.webp"], "TJFIN6": ["shots20/TJFIN6.webp", "shots20/TJFIN6b.webp"], "TJFIN7": ["shots20/TJFIN7.webp", "shots20/TJFIN7b.webp"], "TXYF5": ["shots20/TXYF5.webp"], "TXYF6": ["shots20/TXYF6.webp"], "TXYF7": ["shots20/TXYF7.webp", "shots20/TXYF7b.webp"]});
+articleShots.TVFIN.push('shots20/Vex2.webp');
+const resultWords24={
+ QFIN4:'The year-over-year and sequential decreases were primarily due to the decreases in capital-heavy loan facilitation volume.',
+ FINV4:'The decrease was primarily due to decreases in the transaction volume and average rate of transaction service fees in the China market […]',
+ LX4:'The decrease was primarily due to the decrease in the APR of off-balance sheet loans and the decrease in origination of off-balance sheet loans.',
+ JFIN4:'The decrease was primarily due to decreases in loan facilitation volume and facilitation service fee rates.',
+ XYF4:'…lower loan facilitation revenue and significantly higher credit-related provisions — which together reduced pre-tax income by RMB509.6 million year-over-year.',
+ YRD4:'The decrease was mainly attributed to a decline in service fee rate under the new regulatory framework and a proactive, strategic scale-back […]',
+ VFIN1:'主要由於新助貸規則落地實施，行業正處於轉型過渡期，從而令到市場流動性及貸款規模有所收縮。',
+ QFIN5:'The year-over-year and sequential decreases were primarily due to the decreases in capital-heavy loan facilitation volume.',
+ FINV5:'The decrease was primarily due to decreases in the transaction volume and average rate of transaction service fees in the Chinese Mainland market […]',
+ LX5:'The decrease was primarily due to the decrease in the APR of off-balance sheet loans and the decrease in origination of off-balance sheet loans.',
+ JFIN5:'The decrease was primarily attributable to lower transaction volume, as well as the service fee adjustments.',
+ XYF5:'The decline was primarily driven by a sharp reduction in loan facilitation service fees […] and a RMB136.3 million increase in provision for contingent guarantee liabilities.',
+ YRD5:'The year-over-year change was mainly attributable to reduced credit solution business scale, reflecting lower overall loan origination volume, lower service fee rates […]',
+ QFIN6:'The year-over-year and sequential decreases were primarily due to lower capital-heavy loan facilitation volume.',
+ FINV6:'The decrease was primarily due to decreases in transaction volume in the Chinese Mainland market […]',
+ LX6:'The decrease was primarily due to the decrease in the APR of off-balance sheet loans and the decrease in origination of off-balance sheet loans.',
+ JFIN6:'The Company recorded a net loss of RMB183.6 million during the quarter, primarily due to the contraction of our business scale.',
+ XYF6:'Net income was primarily affected by the substantially lower operating contribution, partially offset by lower operating costs and credit-related provisions.',
+ YRD6:'The year-over-year decrease primarily reflected lower loan facilitation volume amid the industry’s implementation of revised regulatory requirements for online loan facilitation.',
+ VFIN2:'主要是由於貸款量減少，部分被來自其他收入來源的貢獻增加所抵銷。',
+ QFIN7:'The year-over-year decrease was primarily due to the decrease in capital-heavy loan facilitation volume.',
+ FINV7:'The decrease was primarily due to the decrease in transaction volume in the Chinese Mainland market.',
+ LX7:'The decrease was primarily due to the decrease in origination of off-balance sheet loans.',
+ JFIN7:'The decrease was primarily due to lower transaction volume.',
+ XYF7:'The net loss primarily reflected income tax expense of RMB184.6 million and a loss from equity in affiliates, net of tax, of RMB70.9 million […]',
+ EDU4:'…we have incurred considerable costs in connection with the termination of our lease agreements in relation to the closure of our learning centers and employee layoffs…',
+ TAL5:'…the revenues from offering K9 Academic AST Services accounted for a substantial majority of the Company’s total revenues in the year.',
+ COE5:'We did not recognize US$48.0 million non-compliant lesson consumptions as revenues and recorded the amount as contingent liabilities instead.',
+ EAST3:'我们的直播电商分部总营收于2022财年为人民币24.6百万元。',
+ GOTU6:'The decrease was mainly due to the organizational adjustments and business restructuring to comply with the government regulations, including the cessation of academic subject tutoring […]',
+ DAO6:'The decrease was mainly attributable to the decline in revenues from adult courses resulting from the decrease in demand due to the resurgence of COVID-19.',
+ SMOORE2:'收入相對於比較期間有所下降，下降的主要原因是來自於中國市場的收入下降。',
+ RLX6:'…our gross margin in the fourth quarter decreased sequentially as a result of the imposition of a 36% excise tax on e-cigarette products…',
+ JINJIA6:'受国内外宏观经济、市场竞争等因素影响，公司主要产品销量及价格有所下滑，导致利润下降。'
+};
+function reasons24(name,period){
+ const group=period>4?later23[period]:caseData23[name];
+ const rows=group.map(([k,i,rev,profit,ref])=>{
+  const key=k+i,shot=reasonRefs24[key]||ref;
   const when=terms(k,i).replace(/(\d)Q/,'$1 Q');
-  return [k,'<div class="period23">'+when+'</div>'+link(metrics[k][i][2],'财报'),figure23(k,i,0),figure23(k,i,1),
-   '<div class="cause23"><b>收入</b><span>'+rev+'</span></div><div class="cause23"><b>'+(name==='助贷'?'利润':'补充')+'</b><span>'+profit+'</span></div>'+doc]
+  const report='<div class="period23">'+when+'</div>'+link(metrics[k][i][2],'财报');
+  return [k,report,figure23(k,i,0),figure23(k,i,1),quote23([shot,rev+profit,resultWords24[key]])]
  });
- const intro={'助贷':'⑥ 9 号文施行后，六家美股公司 2025 年第四季度、维信金科 2025 年下半年的营收和净利润均同比下降。','双减':'停课影响收入确认，退租、人员调整等成本进一步影响利润。','电子烟':'公司分别披露了销售下滑、消费税和商誉减值对业绩的影响。'};
- const detail={5:'六家美股公司净利润均同比下降。乐信营收增长，但或有担保负债拨备增加。',6:'七家公司营收均同比下降，嘉银科技、宜人智科录得净亏损。',7:'本表收录五家已披露数据的美股公司，其中乐信、嘉银科技和小赢科技录得净亏损。'};
- return '<p class="lead23">'+(detail[period]||intro[name])+'</p>'+grid20(['公司','报告期','营收及同比','净利润及同比','公司披露的变动原因'],rows,'cases23')
+ const desc={
+  4:'9 号文施行后，七家公司营收及净利润均同比下降。宜人智科和维信金科由盈转亏。',
+  5:'六家美股公司净利润均同比下降。乐信营收增长，但或有担保负债拨备增加。',
+  6:'七家公司营收均同比下降，嘉银科技和宜人智科录得净亏损。',
+  7:'本期收录的五家公司中，乐信、嘉银科技和小赢科技由盈转亏。'
+ };
+ const titles={4:'2025 年第四季度及下半年',5:'2026 年第一季度',6:'2026 年第二季度及上半年',7:'2026 年第三季度'};
+ const intro={'双减':'停止学科培训影响收入确认，退租和人员调整增加了部分公司的支出。','电子烟':'公司分别披露了中国市场销售下滑、消费税开征及商誉减值对业绩的影响。'};
+ const head=name==='助贷'?'<h4>'+titles[period]+'</h4>':'';
+ return '<section class="periodGroup24">'+head+'<p class="lead23">'+(intro[name]||desc[period])+'</p>'+grid20(['公司','报告期','营收及同比','净利润及同比','公司解释及原文'],rows,'cases23')+'</section>'
 }
 function practiceView(name){
- return loanBlock('practice','业绩披露',switch23('业绩披露内容',[['causes23','业绩变动原因'],['guides23','预告与实际']],'causes23').replace('</div>',(name==='助贷'?reasonSelector23():'')+'</div>')+
- '<div id="causes23" class="view23" aria-label="业绩变动原因"><div id="causeRows23">'+causes23(name)+'</div></div><div id="guides23" class="view23" aria-label="预告与实际" hidden>'+forecast23(name)+'</div>')
+ const tables=(name==='助贷'?[4,5,6,7]:[4]).map(i=>reasons24(name,i)).join('');
+ return loanBlock('practice','业绩披露','<section id="guides23" class="group24"><h3>预告与实际</h3>'+forecast23(name)+'</section>'+
+ '<section id="causes23" class="group24"><h3>业绩变动原因</h3>'+tables+'</section>')
 }
 const vcPositive='https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0806/2025080601203_c.pdf';
 const vcWarning='https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0805/2026080501039_c.pdf';
@@ -3186,7 +3227,7 @@ function showCell(col,n){
 window.addEventListener('hashchange',fromHash);
 document.addEventListener('click',async ev=>{
  const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.panel23||b.closest('#loanCard,.actions20')||d.quarter||d.loan||d.indicator!==undefined||d.jump||b.id==='directory-open'||b.id==='directory-close')return;
+ if(b.closest('#loanCard,.actions20')||d.quarter||d.loan||d.indicator!==undefined||d.jump||b.id==='directory-open'||b.id==='directory-close')return;
  if(d.quoteCompany)return jumpToDisclosureQuote(d.quoteCompany,d.quoteDay);
  if(b.id==='close')return $('dialog').close();
  if(b.id==='print')return window.print();
