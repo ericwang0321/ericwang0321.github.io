@@ -793,6 +793,56 @@ html:has(#directory-drawer[open]),body:has(#directory-drawer[open]){overflow:hid
  .periodGroup24 h4{font-size:14px}
 }
 @media print{.group24 h3,.periodGroup24 h4,.lead23{break-after:avoid}.grid20 tr{break-inside:avoid}}
+.title25{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;align-items:baseline}
+.title25>span,.missing25,.from25,.grid20.matched25 small{font-size:12px;color:#52665d;font-weight:400}
+.nav25{display:flex;align-items:center;gap:5px 12px;flex-wrap:wrap;border-bottom:1px solid #dae6df;padding-bottom:8px}
+#practice .nav25 button{font-size:13px;padding:2px 0;text-underline-offset:3px}
+#practice .matched25 :is(th,td){padding:10px 8px}
+.matched25 thead th:first-child{width:14%}
+.matched25 thead th:nth-child(2){width:49%}
+.from25{font-variant-numeric:tabular-nums;margin-top:8px}
+.matched25 .from25 small{margin:0}
+.item25,.head25{display:grid;grid-template-columns:1.1fr 1.12fr 1fr .78fr;gap:6px;align-items:baseline}
+.matched25 .item25{padding:6px 0}
+.matched25 .item25+.item25{border-top:1px solid #edf1ef}
+.item25 span:first-child{color:#2c4d41;font-weight:500}
+.matched25 .item25 a,.matched25 .item25 a.summary24,.pending25 a.summary24{color:#185744;text-decoration:underline;text-decoration-color:#abcbc0;text-underline-offset:3px;font:inherit;cursor:pointer}
+.matched25 .item25 a.summary24,.pending25 a.summary24{cursor:zoom-in}
+.matched25 .item25 a:hover,.pending25 a.summary24:hover{color:#096741;text-decoration-color:currentColor}
+.item25 small{display:block;font-size:11.5px;line-height:1.5;margin-top:2px}
+.item25 .check22{display:table;font-size:11.5px;padding:1px 5px}
+.item25 .check22.outside{color:#a02c36}
+.item25 .check22.inside{color:#116346}
+.item25 .red25,.item25 .red25 small{color:#a02c36}
+.item25 .green25{color:#106443}
+.item25 .muted25{color:#88978e}
+.item25 span:nth-child(3)>a{font-weight:550;color:#1a4034}
+.stats25 .head25{display:none}
+#practice .matched25 .stats25{padding-top:5px}
+#practice .periodGroup24 h4{font-size:15px}
+#practice .missing25{font-size:12.5px;margin:6px 0;color:#52665d}
+#practice .pending25{margin:4px 0;line-height:1.8}
+.pending25 a{display:block}
+@media(max-width:850px){
+ #practice .matched25 tr{padding-bottom:14px}
+ #practice .matched25 th{padding:7px 5px}
+ #practice .matched25 th>small{display:inline;margin:0}
+ .matched25 .from25{margin:0 0 0 auto;font-size:11.5px;text-align:right;display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+ #practice .matched25 td{display:block;padding:5px 4px}
+ #practice .matched25 td:before{display:none}
+ .stats25 .head25{display:grid;color:#52665d;font-size:12px;padding-top:4px}
+ .item25,.head25{grid-template-columns:1fr 1.1fr 1fr .86fr;gap:4px;font-size:12px}
+ .item25 :is(a,span){overflow-wrap:anywhere;min-width:0}
+ .item25 .check22{padding:1px 3px}
+ .item25 small{font-size:11px}
+ .grid20.matched25 .why25{border-top:1px solid #e5ece8;padding-top:8px}
+}
+@media(max-width:550px){.matched25 .from25{display:block}.matched25 .from25 small{display:block;font-size:11px}.nav25{gap:4px 10px}}
+@media print{.nav25{display:none}}
+.grid20.matched25 thead th span{color:inherit}
+.grid20.matched25 .check22{border-radius:3px;display:table!important;padding:1px 6px!important}
+.grid20.matched25 .check22.inside{background:#e5f4ec!important}
+.grid20.matched25 .check22.outside{background:#fbeae9!important}
 </style></head>
 <body>
 <dialog id="touch-source" aria-label="原文截图"><div class="shot-nav"><strong>原文截图</strong><button type="button">放大</button><a target="_blank" rel="noopener">打开来源</a><button type="button">关闭</button></div><a class="shot-body" target="_blank" rel="noopener"></a></dialog>
@@ -2645,13 +2695,13 @@ const summary20={
  '助贷':[
  '2024 财年，五家年报提及 9 号文。2025 财年，七家均提及 9 号文，其中六家也提及 2 号文。',
  '<strong class="alert24">未发现专门回应 9 号文或 2 号文的独立公告。</strong>',
- '维信金科两次单独发布盈利警告。乐信在二季报预警下季可能亏损。',
- '宜人智科说明费率下调及撮合量收缩，小赢科技指出撮合收入减少、信用拨备增加。'],
+ '七家均有预告。奇富给出净利润区间，嘉银、小赢预告撮合或放款额，宜人、信也预告收入。乐信提示放款下滑及亏损风险，维信两次单独发布盈利警告。',
+ '七家均解释业绩变动。奇富、小赢提到撮合收入下降及拨备上升，嘉银、信也提到交易量下降，宜人提到费率下调，乐信提到信用成本上升，维信提到逾期增加及放款收缩。'],
  '双减':[
  '六家公司均已在年报中提示收费、资质或监管变化风险。',
  '六家公司在两天内单独回应，提示学科培训受限及潜在财务影响。',
- '新东方单独预告亏损，高途先暂停指引，后给出下季收入区间。',
- '公司说明停课、退租及裁员成本，部分公司单列终止经营损益。'],
+ '新东方单独预告亏损，51Talk 和高途给出收入区间。好未来、有道和新东方在线披露停课或转让安排，未给出对应业绩区间。',
+ '新东方说明退租和裁员成本，好未来及高途说明停课影响，51Talk 说明收入确认调整，有道和新东方在线单列终止经营损益。'],
  '电子烟':[
  '三家公司均已在年报中说明许可要求或监管规则变化。',
  '思摩尔和雾芯单独公告获证，劲嘉在中报披露子公司获证情况。',
@@ -2845,13 +2895,13 @@ const later23={
  5:[
  ['QFIN',5,'重资本模式撮合量减少，撮合及服务费下降。','应收贷款拨备由 8.23 亿增至 12.35 亿元。'],
  ['FINV',5,'内地交易量和平均服务费率下降，海外增长抵消部分影响。','表内贷款余额增加，带动贷款拨备上升，催收开支亦有增加。'],
- ['LX',5,'分期电商等业务拉动收入增长，但表外贷款年化利率及放款量下降。','或有担保负债拨备由 6.77 亿增至 9.59 亿元。'],
- ['JFIN',5,'交易量下降及服务费调整导致撮合服务收入减少。','获客开支下降，销售及营销费用同比减少 49.6%，公司仍录得净亏损。'],
+ ['LX',5,'分期电商等业务带动放款增长，但表外放款量及年化利率下降。','或有担保负债拨备由 6.77 亿增至 9.59 亿元。'],
+ ['JFIN',5,'公司确认交易额符合此前撮合额指引。交易量下降及服务费调整导致撮合服务收入减少。','获客开支下降，销售及营销费用同比减少 49.6%，公司仍录得净亏损。'],
  ['XYF',5,'贷款规模收缩，贷款撮合服务费同比减少 74.9%。','或有担保负债拨备同比增加 1.36 亿元。'],
  ['YRD',5,'新规下费率调低，放款量下降，信贷业务收缩。','公司将业绩下滑归因于业务收缩及信用相关成本上升。']
  ],
  6:[
- ['QFIN',6,'重资本模式撮合量减少，服务费下降。','应收贷款拨备由 7.74 亿增至 9.32 亿元。'],
+ ['QFIN',6,'资金收紧，公司收紧风控。重资本模式撮合量减少，服务费下降。','应收贷款拨备由 7.74 亿增至 9.32 亿元。'],
  ['FINV',6,'内地交易量下滑，海外增长未能完全抵消影响。','质量保障承诺信用损失由 9.87 亿增至 11.09 亿元。'],
  ['LX',6,'表外放款量及年化利率下降，表内贷款余额减少。','或有担保负债拨备由 8.02 亿增至 10.52 亿元。'],
  ['JFIN',6,'交易量下滑，贷款撮合服务收入减少。','公司将当季亏损主要归因于业务规模收缩。'],
@@ -2862,8 +2912,8 @@ const later23={
  7:[
  ['QFIN',7,'重资本模式撮合量减少，相关服务费下降。','应收贷款拨备由 8.38 亿增至 10.42 亿元。'],
  ['FINV',7,'资金收紧，内地交易量同比下降 66.8%，拖累撮合收入。','应收贷款拨备由 1.92 亿增至 3.44 亿元。'],
- ['LX',7,'表外放款减少，表内贷款余额下降，撮合服务费和融资收入均减少。','部分表外贷款表现转弱，或有担保负债拨备由 7.60 亿增至 8.11 亿元。'],
- ['JFIN',7,'交易量下降，贷款撮合服务收入减少。','获客及佣金开支减少，销售及营销费用下降 79.5%，仍录得净亏损。'],
+ ['LX',7,'资金收紧，公司主动缩减放款规模。','资产质量恶化推高信用成本，组织调整带来一次性支出。'],
+ ['JFIN',7,'公司优先保障资产质量和流动性，交易量下降，撮合服务收入减少。','获客及佣金开支减少，销售及营销费用下降 79.5%，仍录得净亏损。'],
  ['XYF',7,'贷款撮合服务费同比减少 95.3%。','所得税费用 1.85 亿元，联营企业投资亏损 0.71 亿元，合计超过税前利润。']
  ]
 };
@@ -2894,8 +2944,8 @@ const resultWords24={
  VFIN2:'主要是由於貸款量減少，部分被來自其他收入來源的貢獻增加所抵銷。',
  QFIN7:'The year-over-year decrease was primarily due to the decrease in capital-heavy loan facilitation volume.',
  FINV7:'The decrease was primarily due to the decrease in transaction volume in the Chinese Mainland market.',
- LX7:'The decrease was primarily due to the decrease in origination of off-balance sheet loans.',
- JFIN7:'The decrease was primarily due to lower transaction volume.',
+ LX7:'…higher credit costs due to industry-wide asset quality deterioration, and one-time expenses incurred with our organizational optimization.',
+ JFIN7:'…we prioritized asset quality, liquidity and cost efficiency over short-term scale…',
  XYF7:'The net loss primarily reflected income tax expense of RMB184.6 million and a loss from equity in affiliates, net of tax, of RMB70.9 million […]',
  EDU4:'…we have incurred considerable costs in connection with the termination of our lease agreements in relation to the closure of our learning centers and employee layoffs…',
  TAL5:'…the revenues from offering K9 Academic AST Services accounted for a substantial majority of the Company’s total revenues in the year.',
@@ -2927,10 +2977,125 @@ function reasons24(name,period){
  return '<section class="periodGroup24">'+head+'<p class="lead23">'+(intro[name]||desc[period])+'</p>'+grid20(['公司','报告期','营收及同比','净利润及同比','公司解释及原文'],rows,'cases23')+'</section>'
 }
 function practiceView(name){
+ if(name==="助贷")return joint25();
  const tables=(name==='助贷'?[4,5,6,7]:[4]).map(i=>reasons24(name,i)).join('');
  return loanBlock('practice','业绩披露','<section id="guides23" class="group24"><h3>预告与实际</h3>'+forecast23(name)+'</section>'+
  '<section id="causes23" class="group24"><h3>业绩变动原因</h3>'+tables+'</section>')
 }
+Object.assign(reference20,{"P25QFIN4": "https://www.sec.gov/Archives/edgar/data/1741530/000110465925113876/tm2531460d1_ex99-1.htm", "P25QFIN5": "https://www.sec.gov/Archives/edgar/data/1741530/000110465926029652/tm269052d1_ex99-1.htm", "P25QFINFY": "https://www.sec.gov/Archives/edgar/data/1741530/000110465926029652/tm269052d1_ex99-1.htm", "P25QFIN6": "https://www.sec.gov/Archives/edgar/data/1741530/000110465926066408/tm2615601d1_ex99-1.htm", "P25QFIN7": "https://www.sec.gov/Archives/edgar/data/1741530/000110465926100792/tm2623873d1_ex99-1.htm", "P25QFIN8": "https://www.sec.gov/Archives/edgar/data/1741530/000110465926131684/tm2630464d1_ex99-1.htm", "P25FINV4": "https://www.sec.gov/Archives/edgar/data/1691445/000149315225024403/ex99-1.htm", "P25FINV5": "https://www.sec.gov/Archives/edgar/data/1691445/000149315226010820/ex99-1.htm", "P25FINVFY": "https://www.sec.gov/Archives/edgar/data/1691445/000149315226010820/ex99-1.htm", "P25FINV6": "https://www.sec.gov/Archives/edgar/data/1691445/000149315226025134/ex99-1.htm", "P25FINV7": "https://www.sec.gov/Archives/edgar/data/1691445/000149315226040491/ex99-1.htm", "P25FINV8": "https://www.sec.gov/Archives/edgar/data/1691445/000149315226054441/ex99-1.htm", "P25LX4": "https://www.sec.gov/Archives/edgar/data/1708259/000119312525291962/lx-ex99_1.htm", "P25LX5": "https://www.sec.gov/Archives/edgar/data/1708259/000119312526115113/lx-ex99_1.htm", "P25LXFY": "https://www.sec.gov/Archives/edgar/data/1708259/000119312526115113/lx-ex99_1.htm", "P25LX6": "https://www.sec.gov/Archives/edgar/data/1708259/000119312526237752/lx-ex99_1.htm", "P25LX7": "https://www.sec.gov/Archives/edgar/data/1708259/000119312526375383/lx-ex99_1.htm", "P25LX8": "https://www.sec.gov/Archives/edgar/data/1708259/000119312526487668/lx-ex99_1.htm", "P25JFIN4": "https://www.sec.gov/Archives/edgar/data/1743102/000119312525294453/jfin-ex99.htm", "P25JFIN5": "https://www.sec.gov/Archives/edgar/data/1743102/000119312526133154/jfin-ex99_1.htm", "P25JFINFY": "https://www.sec.gov/Archives/edgar/data/1743102/000119312526133154/jfin-ex99_1.htm", "P25JFIN6": "https://www.sec.gov/Archives/edgar/data/1743102/000119312526278439/jfin-ex99.htm", "P25XYF4": "https://www.sec.gov/Archives/edgar/data/1725033/000110465925114648/tm2531559d1_ex99-1.htm", "P25XYF5": "https://www.sec.gov/Archives/edgar/data/1725033/000110465926034596/tm269673d1_ex99-1.htm", "P25XYFFY": "https://www.sec.gov/Archives/edgar/data/1725033/000110465926034596/tm269673d1_ex99-1.htm", "P25XYF6": "https://www.sec.gov/Archives/edgar/data/1725033/000110465926067000/tm2615613d1_ex99-1.htm", "P25YRD4": "https://www.sec.gov/Archives/edgar/data/1631761/000110465925116150/tm2532175d1_ex99-1.htm", "P25VFINFY": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0331/2026033103896_c.pdf#page=9", "P25YRDH2": "https://www.sec.gov/Archives/edgar/data/1631761/000121390026072295/ea029591401ex99-1.htm"});
+Object.assign(articleShots,{"P25QFIN4": ["shots20/P25QFIN4.webp"], "P25QFIN5": ["shots20/P25QFIN5.webp"], "P25QFINFY": ["shots20/P25QFINFY.webp"], "P25QFIN6": ["shots20/P25QFIN6.webp"], "P25QFIN7": ["shots20/P25QFIN7.webp"], "P25QFIN8": ["shots20/P25QFIN8.webp"], "P25FINV4": ["shots20/P25FINV4.webp"], "P25FINV5": ["shots20/P25FINV5.webp"], "P25FINVFY": ["shots20/P25FINVFY.webp"], "P25FINV6": ["shots20/P25FINV6.webp"], "P25FINV7": ["shots20/P25FINV7.webp"], "P25FINV8": ["shots20/P25FINV8.webp"], "P25LX4": ["shots20/P25LX4.webp"], "P25LX5": ["shots20/P25LX5.webp"], "P25LXFY": ["shots20/P25LXFY.webp"], "P25LX6": ["shots20/P25LX6.webp"], "P25LX7": ["shots20/P25LX7.webp"], "P25LX8": ["shots20/P25LX8.webp", "shots20/P25LX8b.webp"], "P25JFIN4": ["shots20/P25JFIN4.webp"], "P25JFIN5": ["shots20/P25JFIN5.webp"], "P25JFINFY": ["shots20/P25JFINFY.webp"], "P25JFIN6": ["shots20/P25JFIN6.webp"], "P25XYF4": ["shots20/P25XYF4.webp"], "P25XYF5": ["shots20/P25XYF5.webp"], "P25XYFFY": ["shots20/P25XYFFY.webp"], "P25XYF6": ["shots20/P25XYF6.webp"], "P25YRD4": ["shots20/P25YRD4.webp"], "P25VFINFY": ["shots20/P25VFINFY.webp"], "P25YRDH2": ["shots20/P25YRDH2.webp"]});
+articleShots.TLX7.unshift('shots20/P25moreLX7.webp');
+articleShots.TLX5.unshift('shots20/P25moreLX5.webp');
+articleShots.TJFIN5.unshift('shots20/P25moreJFIN5.webp');
+articleShots.TJFIN7.unshift('shots20/P25moreJFIN7.webp');
+articleShots.TQFIN6.unshift('shots20/P25moreQFIN6.webp');
+// Values in RMB 100 million. The YoY comparator is the same metric and same reporting period.
+function joint25(){
+ const dates={
+  QFIN:['2025.11.18','2026.03.17','2026.05.26','2026.08.25','2026.11.24'],
+  JFIN:['2025.11.25','2026.03.31','2026.06.23','2026.08.28','2026.12.04'],
+  LX:['2025.11.24','2026.03.19','2026.05.25','2026.08.31','2026.12.03'],
+  XYF:['2025.11.20','2026.03.25','2026.05.27','2026.08.24','2026.11.27'],
+  FINV:['2025.11.19','2026.03.16','2026.05.25','2026.08.27','2026.11.25'],
+  YRD:['2025.11.25','2026.03.19','2026.06.25','2026.09.30']
+ };
+ const net='净利润',adj='调整后净利润',rev='营业收入',vol='放款额',match='贷款撮合额',fac='撮合及发放额';
+ const m=(metric,guide,v,yoy,sub='')=>({metric,guide,v,yoy,sub});
+ const same=(metric,guide,v,prev,sub)=>m(metric,guide,v,growth(v,prev),sub);
+ const actual=(k,i,j,guide,sub)=>{
+  const v=metrics[k][i][0][j],prev=metrics[k][i][1][j];
+  return same(j?net:rev,guide,v/100,prev/100,sub)
+ };
+ const earn=(k,i)=>[actual(k,i,0),actual(k,i,1)];
+ const q=(i,a,b,x,y,v,p)=>[actual('QFIN',i,1,[a,b]),same('Non-GAAP 净利润',[x,y],v,p),actual('QFIN',i,0)];
+ const loans={
+  QFIN4:q(4,9.2,11.2,10,12,10.70596,19.72387),
+  QFIN5:q(5,8.3,8.8,9,9.5,9.45902,19.26213),
+  QFIN6:q(6,8.3,9.1,9,9.8,4.54851,18.48964),
+  QFIN7:q(7,3.6,4.6,4,5,4.16538,15.08244),
+  FINV4:earn('FINV',4),FINV5:earn('FINV',5),FINV6:earn('FINV',6),
+  FINV7:[m('内地交易额','大幅收缩',158,-66.8),...earn('FINV',7)],
+  LX4:[m('交易额','环比下降',null,null),m(vol,null,500,-3.8,'环比 −1.8%'),actual('LX',4,1,'环比下降','环比 −58.9%'),actual('LX',4,0)],
+  LX5:[m(vol,'持平',579,12.2,'环比 +15.9%'),...earn('LX',5)],
+  LX6:[m(vol,'基本持平',554,4.8,'环比 −4.3%'),...earn('LX',6)],
+  LX7:[m(vol,'环比大幅下降',121,-76.2,'环比 −78.2%'),actual('LX',7,1,'可能亏损'),actual('LX',7,0)],
+  JFIN4:[m(match,[230,250],242,-12.6),...earn('JFIN',4)],
+  JFIN5:[m(match,[185,195],193,-45.8,'本期称交易额'),...earn('JFIN',5)],
+  JFIN6:[m('交易额',[95,105],95,-74.4),...earn('JFIN',6)],
+  JFIN7:earn('JFIN',7),
+  XYF4:[m(fac,[210,230],227.68,-29.5),...earn('XYF',4)],
+  XYF5:[m(fac,[145,155],146.26,-58.4),...earn('XYF',5)],
+  XYF6:[m(fac,[115,125],116.28,-70.2),...earn('XYF',6)],
+  XYF7:earn('XYF',7),
+  YRD4:[actual('YRD',4,0,[14,16]),actual('YRD',4,1)],
+  YRD5:earn('YRD',5),YRD6:earn('YRD',6),
+  VFIN1:earn('VFIN',1),
+  VFIN2:[m(net,[null,0.15],0.1198,-94.5),m(adj,[0.05,0.2],0.16855,-92.3),actual('VFIN',2,0)],
+  QFINFY:[same(net,[58.8,60.8],59.75643,62.48116),same('Non-GAAP 净利润',[62.8,64.8],63.54017,64.15729)],
+  FINVFY:[m('总收入',[131,137],135.69483,3.8,'原指引 144–150')],
+  LXFY:[same(net,'同比显著增长',16.77077,11.0046)],
+  JFINFY:[m(match,[1278,1298],1290,28,'原指引 1,370–1,420'),same('Non-GAAP 营业利润',[19.9,20.6],19.55267,13.07137)],
+  XYFFY:[m(fac,[1288,1308],1305.52,24.5)],
+  VFINFY:[same(net,[-6,-5],-5.59819,4.78163),same(adj,[-6,-5],-5.5205,4.78674)]
+ };
+ const annual={
+  QFIN:['表内放款增加，应收贷款拨备从 27.73 亿增至 36.25 亿元。','…the growth in loan origination volume of on-balance-sheet loans…'],
+  FINV:['撮合服务费、净利息收入和其他收入增长，抵消了担保及贷后服务收入下降的影响。','…increases in loan facilitation service fees, net interest income and other revenue…'],
+  LX:['随贷款偿还，担保责任解除。相关公允价值变动由上年亏损 9.79 亿元转为收益 5.08 亿元。','…the release of guarantee obligation as loans are repaid…'],
+  JFIN:['机构资金方撮合量增加，撮合收入增长 27.4%。公司未单独解释调整后营业利润为何低于指引。','…increased loan facilitation volume from the Company’s institutional funding partners.'],
+  XYF:['全年撮合及发放额增长 24.5%。公司未单独解释全年增幅。','…an increase of 24.5% from RMB104,889 million for fiscal year 2024.'],
+  VFIN:['公司将经营亏损归因于还款逾期率上升和下半年放款减少。','主要是由於 (i) 償還貸款的逾期率增加；及 (ii) 本集團於本年度下半年的貸款實現量減少。']
+ };
+ const entries={};
+ for(const group of [caseData23['助贷'],...Object.values(later23)]){
+  for(const [k,i,a,b,ref] of group){
+   const key=k+i;
+   entries[key]=[reasonRefs24[key]||ref,a+b,resultWords24[key]]
+  }
+ }
+ for(const [k,v] of Object.entries(annual))entries[k+'FY']=['P25'+k+'FY',...v];
+ const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2,minimumFractionDigits:Number.isInteger(n)?0:2});
+ function line(row,id,url){
+  const {metric,guide,v,yoy,sub}=row;
+  let forecast='—',tag='';
+  if(Array.isArray(guide)){
+   const [lo,hi]=guide;
+   forecast=lo==null?'≤ '+fmt(hi):hi<0?'亏损 '+fmt(-hi)+'–'+fmt(-lo):fmt(lo)+'–'+fmt(hi);
+   const below=lo!=null&&v<lo,above=v>hi;
+   tag='<small class="check22 '+(below||above?'outside':'inside')+'">'+(below?'低于下限':above?'高于上限':lo===null?'未超上限':'区间内')+'</small>';
+  }else if(guide)forecast=guide;
+  const pct=yoy==null?'—':(yoy>0?'+':'')+yoy.toFixed(1)+'%';
+  const actualText=v==null?'未单列':(v<0?'亏损 ':'')+fmt(Math.abs(v));
+  const detail=sub?'<small>'+e(sub)+'</small>':'';
+  return '<div class="item25"><span>'+metric+'</span><span>'+(guide?summaryLink24(id,forecast):'<span class="muted25">—</span>')+(sub?.startsWith('原指引')?detail:'')+'</span><span>'+(v==null?actualText:link(url,actualText))+tag+(sub?.startsWith('原指引')?'':detail)+'</span><span class="'+(yoy==null?'muted25':yoy<0?'red25':'green25')+'">'+pct+(v<0&&yoy<-100?'<small>由盈转亏</small>':'')+'</span></div>'
+ }
+ const head='<div class="head25"><span>指标</span><span>事前预告</span><span>实际结果</span><span>同比</span></div>';
+ const noGuide={FINV4:'仅全年指引',FINV5:'仅全年指引',FINV6:'仅全年指引',VFIN1:'仅全年预警',YRD5:'未见单季指引',YRD6:'未见单季指引',JFIN7:'未见单季指引',XYF7:'未见单季指引'};
+ function row(k,i){
+  const key=k+i,fy=i==='FY',hk=k==='VFIN',j=fy?4:i;
+  const prev=['三季报','四季报','一季报','二季报'][j-4];
+  const id=hk?(fy?'Vwarn':'Vwarn2'):'P25'+k+j;
+  const url=metrics[k][hk?(fy?1:i):j][2];
+  const date=hk?(fy?'2026.02.13':'2026.08.05'):dates[k][j-4];
+  const from=k==='FINV'&&j<=6&&!fy?'<time>'+date+'</time><small>'+prev+'</small>'+summaryLink24(id,j===4?'全年 131–137':'全年 115–129'):noGuide[key]?'<span class="none25">'+noGuide[key]+'</span>':'<time>'+date+'</time><small>'+(hk?'单独盈利警告':prev)+'</small>';
+  return '<tr data-key="'+key+'"><th scope="row">'+company20(k)+'<div class="from25">'+from+'</div></th><td class="stats25">'+head+loans[key].map(v=>line(v,id,url)).join('')+'</td><td class="why25">'+quote23(entries[key])+'</td></tr>'
+ }
+ const periods=[
+  [4,'2025 年第四季度','四家给出季度区间。奇富、嘉银和小赢符合预期，宜人收入低于下限。乐信预告交易额和净利润环比下降，季报单列放款额。',['QFIN','JFIN','XYF','YRD','LX','FINV']],
+  [1,'2025 年下半年','维信金科单独发布的是全年盈利警告，全年对照见下表。',['VFIN']],
+  ['FY','2025 年全年','嘉银撮合额达标，调整后营业利润低于下限。维信预告的两项亏损均在区间内。',['QFIN','JFIN','XYF','LX','FINV','VFIN']],
+  [5,'2026 年第一季度','奇富、嘉银及小赢均落在预告区间内。乐信预计放款持平，实际环比增长 15.9%。',['QFIN','JFIN','XYF','LX','FINV','YRD']],
+  [6,'2026 年第二季度','奇富净利润和调整后净利润均低于下限。嘉银交易额处于下限，小赢撮合及发放额在区间内。',['QFIN','JFIN','XYF','LX','FINV','YRD']],
+  [2,'2026 年上半年','维信单独预警后，净利润未超过预告上限，调整后净利润落在区间内。',['VFIN']],
+  [7,'2026 年第三季度','奇富两项利润均在区间内。乐信预警后录得净亏损，信也内地交易额同比下降 66.8%。',['QFIN','LX','FINV','JFIN','XYF']]
+ ];
+ const sections=periods.map(([i,title,desc,keys])=>'<section id="r25'+i+'" class="periodGroup24"><h4>'+title+'</h4><p class="lead23">'+desc+'</p><table class="grid20 matched25" aria-label="'+title+'"><thead><tr><th>公司及预告来源</th><th>'+head+'</th><th>公司解释及原文</th></tr></thead><tbody>'+keys.map(k=>row(k,i)).join('')+'</tbody></table></section>').join('');
+ const nav=periods.map(([i,t])=>jumpLoan('r25'+i,t.replace(' 年第',' Q').replace('季度','').replace('一','1').replace('二','2').replace('三','3').replace('四','4').replace(' 年',''))).join('');
+ return loanBlock('practice','业绩披露','<section id="guides23" class="group24"><div class="title25"><h3>业绩预告、实际表现及变动原因</h3><span>单位为人民币亿元</span></div><div class="nav25">'+nav+'</div><div id="causes23">'+sections+
+ '<p class="missing25">宜人智科的<a href="https://ir.yiren.com/Quarterly-Results" target="_blank" rel="noopener">季度业绩页</a>截至 2026.12.21 未列示三季度业绩。</p>'+
+ '<section class="periodGroup24"><h4>2026 年尚待公布的业绩</h4><p class="pending25">'+summaryLink24('P25YRDH2','宜人在一季报中预计下半年盈利能力进一步改善，未给出具体区间。')+summaryLink24('P25QFIN8','奇富预计四季度净利润 2.1–3.1 亿元，Non-GAAP 净利润 2.5–3.5 亿元。')+summaryLink24('P25LX8','乐信预计四季度放款额环比下降、净亏损环比收窄。')+summaryLink24('P25FINV8','信也预计四季度资金仍偏紧，维持全年收入 115–129 亿元的指引。')+'</p></section></div></section>')
+}
+
 const vcPositive='https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0806/2025080601203_c.pdf';
 const vcWarning='https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0805/2026080501039_c.pdf';
 const vc25Interim='https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0825/2025082502130_c.pdf';
