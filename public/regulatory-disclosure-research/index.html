@@ -794,7 +794,7 @@ html:has(#directory-drawer[open]),body:has(#directory-drawer[open]){overflow:hid
 }
 @media print{.group24 h3,.periodGroup24 h4,.lead23{break-after:avoid}.grid20 tr{break-inside:avoid}}
 .title25{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;align-items:baseline}
-.title25>span,.missing25,.from25,.grid20.matched25 small{font-size:12px;color:#52665d;font-weight:400}
+.title25>span,.from25,.grid20.matched25 small{font-size:12px;color:#52665d;font-weight:400}
 .nav25{display:flex;align-items:center;gap:5px 12px;flex-wrap:wrap;border-bottom:1px solid #dae6df;padding-bottom:8px}
 #practice .nav25 button{font-size:13px;padding:2px 0;text-underline-offset:3px}
 #practice .matched25 :is(th,td){padding:10px 8px}
@@ -806,9 +806,9 @@ html:has(#directory-drawer[open]),body:has(#directory-drawer[open]){overflow:hid
 .matched25 .item25{padding:6px 0}
 .matched25 .item25+.item25{border-top:1px solid #edf1ef}
 .item25 span:first-child{color:#2c4d41;font-weight:500}
-.matched25 .item25 a,.matched25 .item25 a.summary24,.pending25 a.summary24{color:#185744;text-decoration:underline;text-decoration-color:#abcbc0;text-underline-offset:3px;font:inherit;cursor:pointer}
-.matched25 .item25 a.summary24,.pending25 a.summary24{cursor:zoom-in}
-.matched25 .item25 a:hover,.pending25 a.summary24:hover{color:#096741;text-decoration-color:currentColor}
+.matched25 .item25 a,.matched25 .item25 a.summary24{color:#185744;text-decoration:underline;text-decoration-color:#abcbc0;text-underline-offset:3px;font:inherit;cursor:pointer}
+.matched25 .item25 a.summary24{cursor:zoom-in}
+.matched25 .item25 a:hover:hover{color:#096741;text-decoration-color:currentColor}
 .item25 small{display:block;font-size:11.5px;line-height:1.5;margin-top:2px}
 .item25 .check22{display:table;font-size:11.5px;padding:1px 5px}
 .item25 .check22.outside{color:#a02c36}
@@ -820,9 +820,6 @@ html:has(#directory-drawer[open]),body:has(#directory-drawer[open]){overflow:hid
 .stats25 .head25{display:none}
 #practice .matched25 .stats25{padding-top:5px}
 #practice .periodGroup24 h4{font-size:15px}
-#practice .missing25{font-size:12.5px;margin:6px 0;color:#52665d}
-#practice .pending25{margin:4px 0;line-height:1.8}
-.pending25 a{display:block}
 @media(max-width:850px){
  #practice .matched25 tr{padding-bottom:14px}
  #practice .matched25 th{padding:7px 5px}
@@ -843,6 +840,12 @@ html:has(#directory-drawer[open]),body:has(#directory-drawer[open]){overflow:hid
 .grid20.matched25 .check22{border-radius:3px;display:table!important;padding:1px 6px!important}
 .grid20.matched25 .check22.inside{background:#e5f4ec!important}
 .grid20.matched25 .check22.outside{background:#fbeae9!important}
+.grid20.matched25 small.unit26{color:#356052;font-size:11.5px;line-height:1.45;margin:3px 0;display:block}
+@media(max-width:850px){
+ #practice .matched25 th:has(.unit26){display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1px 6px}
+ #practice .matched25 th .unit26{grid-column:1/3;grid-row:2;margin:0}
+ #practice .matched25 th:has(.unit26) .from25{grid-column:3;grid-row:1/3;align-self:center}
+}
 </style></head>
 <body>
 <dialog id="touch-source" aria-label="原文截图"><div class="shot-nav"><strong>原文截图</strong><button type="button">放大</button><a target="_blank" rel="noopener">打开来源</a><button type="button">关闭</button></div><a class="shot-body" target="_blank" rel="noopener"></a></dialog>
@@ -2700,13 +2703,13 @@ const summary20={
  '双减':[
  '六家公司均已在年报中提示收费、资质或监管变化风险。',
  '六家公司在两天内单独回应，提示学科培训受限及潜在财务影响。',
- '新东方单独预告亏损，51Talk 和高途给出收入区间。好未来、有道和新东方在线披露停课或转让安排，未给出对应业绩区间。',
+ '新东方单独预告亏损。51Talk 先预告收入，后改报海外净收款额。高途暂停后恢复收入指引。好未来提示停课将影响收入，有道和新东方在线披露业务调整。',
  '新东方说明退租和裁员成本，好未来及高途说明停课影响，51Talk 说明收入确认调整，有道和新东方在线单列终止经营损益。'],
  '电子烟':[
  '三家公司均已在年报中说明许可要求或监管规则变化。',
  '思摩尔和雾芯单独公告获证，劲嘉在中报披露子公司获证情况。',
- '雾芯暂停指引，思摩尔发布中期盈利警告，劲嘉预告年度利润下滑。',
- '雾芯提到产品切换及消费税，思摩尔说明内销下滑，劲嘉披露商誉减值。']
+ '雾芯暂停指引，思摩尔分别发布半年和全年盈利警告，劲嘉发布年度业绩预告。',
+ '雾芯解释停售旧品和消费税的影响，思摩尔说明企业客户收入与毛利率下降，劲嘉披露商誉减值。']
 };
 function highlightsView(name){
  const titles=[name==='助贷'?'年报披露':'政策发布前','政策发布后','业绩波动前','业绩波动后'];
@@ -2814,53 +2817,6 @@ function disclosureView(name){
  });
  return loanBlock('annual','政策披露','<div id="separate">'+grid20(['公司','年报披露日及时点','年报风险提示','公布后 · 公司回应'],rows,'filing23')+'<p class="scopeLoan"><b>核查范围</b>　'+(edu?'2021.07.24–07.30　五家美股公司的 6-K 及新闻稿、新东方在线港交所公告。':'2022.03.11–09.30　雾芯科技 6-K、思摩尔国际港交所公告、劲嘉股份公告及投资者关系记录。')+'</p></div>')
 }
-const events20={
- '助贷':[
- ['QFIN','2025.11.18','三季报','2025 Q4','净利润','QFIN-03','QFIN-07',[9.2,11.2,10.16,'亿元'],'Qex','流动性收紧、风险上升，公司收紧风控并调整业务结构。'],
- ['FINV','2025.11.19','三季报','2025 全年','总收入','FINV-05','FINV-10',[131,137,136,'亿元'],'Fex','中国市场宏观及监管环境承压，集团全年收入仍增长 3.8%。','原为 144–150 亿元'],
- ['XYF','2025.11.20','三季报','2025 Q4','贷款撮合及发放额','XYF-03','XYF-07',[210,230,228,'亿元'],'XYF-08','提高核心渠道贷款质量要求，收紧授信标准。'],
- ['JFIN','2025.11.25','三季报','2025 全年','贷款撮合额','JFIN-07','Jact',[1278,1298,1290,'亿元'],'Jex','监管过渡期流动性收紧，公司优先保障资产质量。','原为 1,370–1,420 亿元'],
- ['YRD','2025.11.25','三季报','2025 Q4','收入','YRD-02','YRD-04',[14,16,9.58,'亿元'],'YRD-03','新规下服务费率下降，公司主动压缩贷款撮合规模。'],
- ['VFIN','2026.02.13','单独盈利警告','2025 全年','净亏损','Vwarn','Vfy',[5,6,5.6,'亿元',0,2],'VFIN-01','新规实施后收紧信贷政策，放款量下降。'],
- ['VFIN','2026.08.05','单独盈利警告','2026 上半年','净利润','Vwarn2','Vhy',[null,1500,1200,'万元'],'Vex2','受 9 号文和流动性偏紧影响，公司主动缩减放款，净利润同比下降 94.5%。'],
- ['LX','2026.08.31','二季报','2026 Q3','净利润','Lwarn','Lact',{forecast:'可能出现净亏损',actual:'净亏损 5.96 亿元'},'Lexp','信贷相关撮合及服务费、融资收入下降。','预计放款量环比大幅下降']
- ],
- '双减':[
- ['COE','2021.09.28','二季报','2021 Q3','收入','Cwarn','Cact',[5.50,5.55,5.74,'亿元',2],'Cex','考虑新规及经营环境变化，公司计提商誉和无形资产减值。'],
- ['DAO','2021.09.30','业务调整公告','学科培训业务','转让安排','DAO-02','Dact',{forecast:'已申请转让',actual:'单列终止经营'},'DAO-05','业务退出后，将相关历史业绩归入终止经营。'],
- ['EAST','2021.10.25','停业公告','2022 财年','净亏损','EAST-01','Eact',{forecast:'宣布停止内地义务教育学科培训',actual:'5.34 亿元'},'EAST-ar','单列终止经营，披露直播电商分部收入 2,460 万元。'],
- ['TAL','2021.11.12','业务调整公告','2022 年 2 月止季度','收入同比','TAL-04','Treal',{forecast:'年底前停止幼儿园至九年级学科培训',actual:'下降 60.3%'},'TAL-05','停课前已说明，受影响业务贡献了此前财年的绝大部分收入。'],
- ['EDU','2022.01.21','单独盈利警告','2021 年 11 月止半年','净亏损','Ewarn','Ereal',{forecast:'8–9 亿美元',actual:'合并 9.08 亿美元',sub:'归母 8.76 亿美元',status:'口径未明'},'EDU-08','预警提及停课、退租和裁员成本，未明确净亏损是否按归母口径。'],
- ['GOTU','2022.06.06','一季报','2022 Q2','净收入','GOTU-17','Greal',[4.38,4.58,5.38,'亿元'],'Gex','为符合监管要求调整组织和业务，停止相关培训，收入同比下降 75.9%。','恢复量化指引']
- ],
- '电子烟':[
- ['RLX','2021.12.03','三季度电话会','2022 Q3','收入同比','RLX-06','Ract',{forecast:'暂停当季及次年指引',actual:'下降 37.7%',status:'暂停指引'},'RLX-14','暂停扩店并停售旧品。第四季度进一步说明消费税开征压低毛利率。'],
- ['SMOORE','2022.07.15','单独盈利警告','2022 上半年','溢利及全面收益总额同比降幅','SMwarn','SMact',[46,54.1,51.9,'%',1],'SMwarn','公司在预警中指出，中国市场收入下降是主要原因。'],
- ['JINJIA','2023.01.20','年度业绩预告','2022 全年','归母净利润同比降幅','JJwarn','JJact',[70,80,80.65,'%'],'JJwhy','主要产品量价下滑，预计计提商誉减值。']
- ]
-};
-function compare22(v){
- if(!Array.isArray(v))return {tone:'neutral',status:'未量化',...v};
- const [min,max,value,unit,fd=0,ad=0]=v;
- const fmt=(x,n)=>x.toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:3});
- const pct=unit==='%';
- const suffix=pct?unit:' '+unit;
- const below=min!==null&&value<min,above=value>max;
- const start=min===null?'≤ ':fmt(min,fd)+(pct?'%':'')+'–';
- return {forecast:start+fmt(max,fd)+suffix,actual:fmt(value,ad)+suffix,
-  tone:below||above?'outside':'inside',
-  status:below?'低于下限':above?(pct?'降幅超上限':'高于上限'):min===null?'未超上限':'区间内'};
-}
-function forecast23(name){
- const rows=events20[name].map(([k,d,kind,period,metric,before,actual,values,,,note])=>{
-  const item=compare22(values);
-  const extra=t=>t?'<small>'+e(t)+'</small>':'';
-  return [k,'<time>'+d+'</time>'+extra(kind),e(period)+extra(metric),
-   evidence20(before,item.forecast)+extra(note),evidence20(actual,item.actual)+extra(item.sub),
-   '<span class="check22 '+item.tone+'">'+item.status+'</span>']
- });
- return grid20(['公司','预告日期及形式','期间及指标','事前预告','实际结果','对照结果'],rows,'forecast22')
-}
 const caseData23={
  '助贷':[
  ['QFIN',4,'重资本模式下的撮合量下降，相关服务费减少。','表内贷款发放量增加，应收贷款拨备由 5.98 亿增至 11.90 亿元。','BQFIN0'],
@@ -2885,12 +2841,6 @@ const caseData23={
  ['JINJIA',6,'公司在年度预告中指出，主要产品销售量及价格下滑。','公司预计计提商誉减值，进一步影响全年利润。','JJwhy']
  ]
 };
-function figure23(k,i,j){
- const [now,base]=metrics[k][i],v=now[j],b=base[j],chg=growth(v,b);
- const pct=chg==null?'—':(chg>0?'+':'')+chg.toFixed(1)+'%';
- const label=j===0?pct:v<0&&b>0?'由盈转亏':v>0&&b<0?'扭亏为盈':v<0&&b<0?(v>b?'亏损收窄':'亏损扩大'):pct;
- return '<span class="num23">'+valLoan(v)+(money(k,i)==='美元'?' 亿美元':' 亿元')+'</span><small class="'+(chg<0?'loss23':'gain23')+'">'+label+'</small>'
-}
 const later23={
  5:[
  ['QFIN',5,'重资本模式撮合量减少，撮合及服务费下降。','应收贷款拨备由 8.23 亿增至 12.35 亿元。'],
@@ -2957,31 +2907,6 @@ const resultWords24={
  RLX6:'…our gross margin in the fourth quarter decreased sequentially as a result of the imposition of a 36% excise tax on e-cigarette products…',
  JINJIA6:'受国内外宏观经济、市场竞争等因素影响，公司主要产品销量及价格有所下滑，导致利润下降。'
 };
-function reasons24(name,period){
- const group=period>4?later23[period]:caseData23[name];
- const rows=group.map(([k,i,rev,profit,ref])=>{
-  const key=k+i,shot=reasonRefs24[key]||ref;
-  const when=terms(k,i).replace(/(\d)Q/,'$1 Q');
-  const report='<div class="period23">'+when+'</div>'+link(metrics[k][i][2],'财报');
-  return [k,report,figure23(k,i,0),figure23(k,i,1),quote23([shot,rev+profit,resultWords24[key]])]
- });
- const desc={
-  4:'9 号文施行后，七家公司营收及净利润均同比下降。宜人智科和维信金科由盈转亏。',
-  5:'六家美股公司净利润均同比下降。乐信营收增长，但或有担保负债拨备增加。',
-  6:'七家公司营收均同比下降，嘉银科技和宜人智科录得净亏损。',
-  7:'本期收录的五家公司中，乐信、嘉银科技和小赢科技由盈转亏。'
- };
- const titles={4:'2025 年第四季度及下半年',5:'2026 年第一季度',6:'2026 年第二季度及上半年',7:'2026 年第三季度'};
- const intro={'双减':'停止学科培训影响收入确认，退租和人员调整增加了部分公司的支出。','电子烟':'公司分别披露了中国市场销售下滑、消费税开征及商誉减值对业绩的影响。'};
- const head=name==='助贷'?'<h4>'+titles[period]+'</h4>':'';
- return '<section class="periodGroup24">'+head+'<p class="lead23">'+(intro[name]||desc[period])+'</p>'+grid20(['公司','报告期','营收及同比','净利润及同比','公司解释及原文'],rows,'cases23')+'</section>'
-}
-function practiceView(name){
- if(name==="助贷")return joint25();
- const tables=(name==='助贷'?[4,5,6,7]:[4]).map(i=>reasons24(name,i)).join('');
- return loanBlock('practice','业绩披露','<section id="guides23" class="group24"><h3>预告与实际</h3>'+forecast23(name)+'</section>'+
- '<section id="causes23" class="group24"><h3>业绩变动原因</h3>'+tables+'</section>')
-}
 Object.assign(reference20,{"P25QFIN4": "https://www.sec.gov/Archives/edgar/data/1741530/000110465925113876/tm2531460d1_ex99-1.htm", "P25QFIN5": "https://www.sec.gov/Archives/edgar/data/1741530/000110465926029652/tm269052d1_ex99-1.htm", "P25QFINFY": "https://www.sec.gov/Archives/edgar/data/1741530/000110465926029652/tm269052d1_ex99-1.htm", "P25QFIN6": "https://www.sec.gov/Archives/edgar/data/1741530/000110465926066408/tm2615601d1_ex99-1.htm", "P25QFIN7": "https://www.sec.gov/Archives/edgar/data/1741530/000110465926100792/tm2623873d1_ex99-1.htm", "P25QFIN8": "https://www.sec.gov/Archives/edgar/data/1741530/000110465926131684/tm2630464d1_ex99-1.htm", "P25FINV4": "https://www.sec.gov/Archives/edgar/data/1691445/000149315225024403/ex99-1.htm", "P25FINV5": "https://www.sec.gov/Archives/edgar/data/1691445/000149315226010820/ex99-1.htm", "P25FINVFY": "https://www.sec.gov/Archives/edgar/data/1691445/000149315226010820/ex99-1.htm", "P25FINV6": "https://www.sec.gov/Archives/edgar/data/1691445/000149315226025134/ex99-1.htm", "P25FINV7": "https://www.sec.gov/Archives/edgar/data/1691445/000149315226040491/ex99-1.htm", "P25FINV8": "https://www.sec.gov/Archives/edgar/data/1691445/000149315226054441/ex99-1.htm", "P25LX4": "https://www.sec.gov/Archives/edgar/data/1708259/000119312525291962/lx-ex99_1.htm", "P25LX5": "https://www.sec.gov/Archives/edgar/data/1708259/000119312526115113/lx-ex99_1.htm", "P25LXFY": "https://www.sec.gov/Archives/edgar/data/1708259/000119312526115113/lx-ex99_1.htm", "P25LX6": "https://www.sec.gov/Archives/edgar/data/1708259/000119312526237752/lx-ex99_1.htm", "P25LX7": "https://www.sec.gov/Archives/edgar/data/1708259/000119312526375383/lx-ex99_1.htm", "P25LX8": "https://www.sec.gov/Archives/edgar/data/1708259/000119312526487668/lx-ex99_1.htm", "P25JFIN4": "https://www.sec.gov/Archives/edgar/data/1743102/000119312525294453/jfin-ex99.htm", "P25JFIN5": "https://www.sec.gov/Archives/edgar/data/1743102/000119312526133154/jfin-ex99_1.htm", "P25JFINFY": "https://www.sec.gov/Archives/edgar/data/1743102/000119312526133154/jfin-ex99_1.htm", "P25JFIN6": "https://www.sec.gov/Archives/edgar/data/1743102/000119312526278439/jfin-ex99.htm", "P25XYF4": "https://www.sec.gov/Archives/edgar/data/1725033/000110465925114648/tm2531559d1_ex99-1.htm", "P25XYF5": "https://www.sec.gov/Archives/edgar/data/1725033/000110465926034596/tm269673d1_ex99-1.htm", "P25XYFFY": "https://www.sec.gov/Archives/edgar/data/1725033/000110465926034596/tm269673d1_ex99-1.htm", "P25XYF6": "https://www.sec.gov/Archives/edgar/data/1725033/000110465926067000/tm2615613d1_ex99-1.htm", "P25YRD4": "https://www.sec.gov/Archives/edgar/data/1631761/000110465925116150/tm2532175d1_ex99-1.htm", "P25VFINFY": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0331/2026033103896_c.pdf#page=9", "P25YRDH2": "https://www.sec.gov/Archives/edgar/data/1631761/000121390026072295/ea029591401ex99-1.htm"});
 Object.assign(articleShots,{"P25QFIN4": ["shots20/P25QFIN4.webp"], "P25QFIN5": ["shots20/P25QFIN5.webp"], "P25QFINFY": ["shots20/P25QFINFY.webp"], "P25QFIN6": ["shots20/P25QFIN6.webp"], "P25QFIN7": ["shots20/P25QFIN7.webp"], "P25QFIN8": ["shots20/P25QFIN8.webp"], "P25FINV4": ["shots20/P25FINV4.webp"], "P25FINV5": ["shots20/P25FINV5.webp"], "P25FINVFY": ["shots20/P25FINVFY.webp"], "P25FINV6": ["shots20/P25FINV6.webp"], "P25FINV7": ["shots20/P25FINV7.webp"], "P25FINV8": ["shots20/P25FINV8.webp"], "P25LX4": ["shots20/P25LX4.webp"], "P25LX5": ["shots20/P25LX5.webp"], "P25LXFY": ["shots20/P25LXFY.webp"], "P25LX6": ["shots20/P25LX6.webp"], "P25LX7": ["shots20/P25LX7.webp"], "P25LX8": ["shots20/P25LX8.webp", "shots20/P25LX8b.webp"], "P25JFIN4": ["shots20/P25JFIN4.webp"], "P25JFIN5": ["shots20/P25JFIN5.webp"], "P25JFINFY": ["shots20/P25JFINFY.webp"], "P25JFIN6": ["shots20/P25JFIN6.webp"], "P25XYF4": ["shots20/P25XYF4.webp"], "P25XYF5": ["shots20/P25XYF5.webp"], "P25XYFFY": ["shots20/P25XYFFY.webp"], "P25XYF6": ["shots20/P25XYF6.webp"], "P25YRD4": ["shots20/P25YRD4.webp"], "P25VFINFY": ["shots20/P25VFINFY.webp"], "P25YRDH2": ["shots20/P25YRDH2.webp"]});
 articleShots.TLX7.unshift('shots20/P25moreLX7.webp');
@@ -2989,8 +2914,92 @@ articleShots.TLX5.unshift('shots20/P25moreLX5.webp');
 articleShots.TJFIN5.unshift('shots20/P25moreJFIN5.webp');
 articleShots.TJFIN7.unshift('shots20/P25moreJFIN7.webp');
 articleShots.TQFIN6.unshift('shots20/P25moreQFIN6.webp');
-// Values in RMB 100 million. The YoY comparator is the same metric and same reporting period.
-function joint25(){
+Object.assign(reference20,{"I26COE3": "https://www.sec.gov/Archives/edgar/data/1659494/000110465922037286/tm2210117d1_ex99-1.htm", "I26COE4": "https://www.sec.gov/Archives/edgar/data/1659494/000110465922037286/tm2210117d1_ex99-1.htm", "I26CG1": "https://www.sec.gov/Archives/edgar/data/1659494/000110465922037286/tm2210117d1_ex99-1.htm", "I26CG2": "https://www.sec.gov/Archives/edgar/data/1659494/000110465922074079/tm2219284d1_ex99-2.htm", "I26COE5": "https://www.sec.gov/Archives/edgar/data/1659494/000110465922074079/tm2219284d1_ex99-2.htm", "I26COE6": "https://www.sec.gov/Archives/edgar/data/1659494/000110465922095794/tm2224708d1_ex99-1.htm", "I26COE6b": "https://www.sec.gov/Archives/edgar/data/1659494/000110465922095794/tm2224708d1_ex99-1.htm", "I26Gstop": "https://www.sec.gov/Archives/edgar/data/1768259/000119312521280072/d227090dex991.htm", "I26GOTU3": "https://www.sec.gov/Archives/edgar/data/1768259/000095017022001680/gotu-ex99_1.htm", "I26GOTU4": "https://www.sec.gov/Archives/edgar/data/1768259/000095017022003170/gotu-ex99_1.htm", "I26GOTU5": "https://www.sec.gov/Archives/edgar/data/1768259/000095017022011218/gotu-ex99_1.htm", "I26DAO3": "https://www.sec.gov/Archives/edgar/data/1781753/000095010321017848/dp161805_ex9901.htm", "I26DAO4": "https://www.sec.gov/Archives/edgar/data/1781753/000095010322003141/dp167602_ex9901.htm", "I26DAO5": "https://www.sec.gov/Archives/edgar/data/1781753/000095010322009047/dp173628_ex9901.htm", "I26EDU5": "https://www.sec.gov/Archives/edgar/data/1372920/000119312522118753/d315717dex991.htm", "I26EDU6": "https://www.sec.gov/Archives/edgar/data/1372920/000119312522202595/d365280dex991.htm", "I26RLX3": "https://www.sec.gov/Archives/edgar/data/1828365/000110465922063135/tm2216176d1_ex99-1.htm", "I26RLX4": "https://www.sec.gov/Archives/edgar/data/1828365/000110465922102168/tm2226362d1_ex99-1.htm", "I26RLX5": "https://www.sec.gov/Archives/edgar/data/1828365/000110465922119296/tm2230692d1_ex99-1.htm", "I26RLX6": "https://www.sec.gov/Archives/edgar/data/1828365/000110465923030772/tm239125d1_ex99-1.htm", "I26TALstop": "https://www.sec.gov/Archives/edgar/data/1499620/000110465922025620/tm227329d1_ex99-1.htm", "I26DAO4b": "https://www.sec.gov/Archives/edgar/data/1781753/000095010322003141/dp167602_ex9901.htm", "I26TAL4": "https://www.sec.gov/Archives/edgar/data/1499620/000110465922025620/tm227329d1_ex99-1.htm", "I26TAL5": "https://www.sec.gov/Archives/edgar/data/1499620/000110465922053522/tm2214017d1_ex99-1.htm", "I26TAL6": "https://www.sec.gov/Archives/edgar/data/1499620/000110465922084449/tm2222232d1_ex99-1.htm", "I26EAH": "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0121/2022012101309_c.pdf#page=8", "I26EAF": "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0826/2022082601488_c.pdf#page=4", "I26SMguide": "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0715/2022071501379_c.pdf#page=2", "I26SMH": "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0824/2022082401563.pdf#page=7", "I26SMFguide": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0201/2023020103289_c.pdf#page=1", "I26SMF": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0320/2023032001935.pdf#page=12", "I26JJguide": "https://static.cninfo.com.cn/finalpage/2023-01-20/1215668246.PDF#page=1", "I26JJ1": "https://static.cninfo.com.cn/finalpage/2022-04-20/1212975363.PDF#page=2", "I26JJ2": "https://static.cninfo.com.cn/finalpage/2022-08-20/1214344691.PDF#page=14", "I26JJ3": "https://static.cninfo.com.cn/finalpage/2022-10-27/1214921995.PDF#page=3", "I26JJF": "https://static.cninfo.com.cn/finalpage/2023-04-15/1216415620.PDF#page=21", "I26JJFb": "https://static.cninfo.com.cn/finalpage/2023-04-15/1216415620.PDF#page=149"});
+Object.assign(articleShots,{"I26COE3": ["shots20/I26COE3.webp"], "I26COE4": ["shots20/I26COE4.webp"], "I26CG1": ["shots20/I26CG1.webp"], "I26CG2": ["shots20/I26CG2.webp"], "I26COE5": ["shots20/I26COE5.webp", "shots20/TCOE.webp"], "I26COE6": ["shots20/I26COE6.webp", "shots20/I26COE6b.webp"], "I26COE6b": ["shots20/I26COE6b.webp"], "I26Gstop": ["shots20/I26Gstop.webp"], "I26GOTU3": ["shots20/I26GOTU3.webp"], "I26GOTU4": ["shots20/I26GOTU4.webp"], "I26GOTU5": ["shots20/I26GOTU5.webp"], "I26DAO3": ["shots20/I26DAO3.webp", "disclosure-images/DAO-02.png"], "I26DAO4": ["shots20/I26DAO4.webp", "shots20/I26DAO4b.webp"], "I26DAO5": ["shots20/I26DAO5.webp"], "I26EDU5": ["shots20/I26EDU5.webp"], "I26EDU6": ["shots20/I26EDU6.webp"], "I26RLX3": ["shots20/I26RLX3.webp"], "I26RLX4": ["shots20/I26RLX4.webp"], "I26RLX5": ["shots20/I26RLX5.webp"], "I26RLX6": ["shots20/I26RLX6.webp", "disclosure-images/RLX-14.png"], "I26TALstop": ["shots20/I26TALstop.webp"], "I26DAO4b": ["shots20/I26DAO4b.webp"], "I26TAL4": ["shots20/I26TAL4.webp"], "I26TAL5": ["shots20/I26TAL5.webp", "shots20/I26TALstop.webp"], "I26TAL6": ["shots20/I26TAL6.webp"], "I26EAH": ["shots20/I26EAH.webp"], "I26EAF": ["shots20/I26EAF.webp", "excerpts/EAST-ar-0.png"], "I26SMguide": ["shots20/I26SMguide.webp"], "I26SMH": ["shots20/I26SMH.webp"], "I26SMFguide": ["shots20/I26SMFguide.webp"], "I26SMF": ["shots20/I26SMF.webp"], "I26JJguide": ["shots20/I26JJguide.webp"], "I26JJ1": ["shots20/I26JJ1.webp"], "I26JJ2": ["shots20/I26JJ2.webp"], "I26JJ3": ["shots20/I26JJ3.webp"], "I26JJF": ["shots20/I26JJF.webp", "shots20/I26JJFb.webp", "shots20/JJwhy.webp"], "I26JJFb": ["shots20/I26JJFb.webp"]});
+reference20.EDUhalf26=reference20['EDU-08'];articleShots.EDUhalf26=['disclosure-images/EDU-08.png','shots20/EduNet.webp'];
+function peerPeriods26(name){
+ const zh='人民币亿元',us='亿美元',usd='万美元';
+ const income='净利润',net='净收入';
+ const number=(metric,v,base,guide,sub='',extra={})=>({metric,guide,v,yoy:growth(v,base),sub,base,...extra});
+ const stat=(k,i,j,guide,metric=j?income:net)=>number(metric,metrics[k][i][0][j]/100,metrics[k][i][1][j]/100,guide);
+ const note=(date,kind,source)=>({date,kind,source});
+ const rec=(k,i,why,summary,quote,opts={})=>{
+  const {source,kind,date}=opts.notice||{};
+  const from=date?'<time>'+date+'</time><small>'+kind+'</small>':(opts.status||'未见单季指引');
+  const unit=name==='电子烟'?'':opts.unit||(['TAL','EDU'].includes(k)?us:zh);
+  const rows=opts.rows||[stat(k,i,0,opts.guide,opts.label),stat(k,i,1,null,opts.profit||income)];
+  return {k,key:k+(opts.key||i),from,unit,rows,source,url:metrics[k][i][2],explain:[why,summary,quote]}
+ };
+ const stop=note('2021.09.23','二季报','I26Gstop');
+ const tal=note('2022.02.22','三季报','I26TALstop');
+ const rlx=note('2021.12.03','三季报电话会','RLX-06');
+ const vape=(i,id,summary,quote)=>rec('RLX',i,id,summary,quote,{notice:rlx,guide:'暂停指引'});
+ const jj=(i,id,summary,quote,status)=>rec('JINJIA',i,id,summary,quote,{label:'营业收入',status});
+ if(name==='双减')return [
+  ['E3','2021 年第三季度','51Talk 净收入超过预告上限。高途暂停近期指引，有道披露学科培训业务转让安排。',[
+   rec('COE',3,'I26COE3','活跃学生增加带动收入增长，人均收入下降抵消了部分增幅。','…an increase in the number of active students, partially offset by a decrease in average revenue per active student.',{notice:note('2021.09.28','二季报','Cwarn'),guide:[5.5,5.55]}),
+   rec('GOTU',3,'I26GOTU3','公司将收入下降归因于新规下停止义务教育阶段培训服务。','The decrease was mainly due to the cessation of K-9 service as a result of the impact of the New Regulations.',{notice:stop,guide:'暂停指引'}),
+   rec('DAO',3,'I26DAO3','前期付费报名增长带动辅导业务收入上升。公司另行披露学科培训转让安排。','…increased revenues from tutoring services, which were further driven by the growth in paid student enrollments…')
+  ],'2021 Q3'],
+  ['EN','2021 年 11 月止季度及半年','新东方单独预警半年净亏损。预警未明确是否归母，实际归母亏损在预告区间内，合并亏损超过上限。',[
+   rec('EDU',4,'EDUhalf26','新东方在盈利警告中指出，停课影响营收，关闭学习中心带来退租和裁员成本。','…we have incurred considerable costs in connection with the termination of our lease agreements in relation to the closure of our learning centers and employee layoffs…',{notice:note('2022.01.21','单独盈利警告','Ewarn'),unit:'半年 · 亿美元',key:'H1',rows:[
+    number('净利润',-9.07960,1.78613,'亏损 8–9','合并口径'),number('归母净利润',-8.75980,2.28554,null),number(net,19.67132,18.74055)]}),
+   rec('EAST',2,'I26EAH','新东方在线逐步停止义务教育培训，营业成本同比下降 23.5%，半年亏损收窄。','主要由於新法規下我們逐漸終止 K-9 業務所致。',{status:'未见半年指引',unit:'半年 · 人民币亿元',label:'营业收入'}),
+   rec('TAL',4,'I26TAL4','好未来披露无形资产及商誉减值 4,620 万美元，上年同期为 3,570 万美元。','Impairment loss on intangible assets and goodwill was $46.2 million for the third quarter of fiscal year 2022…',{unit:'季度 · 亿美元'})
+  ],'2021 年 11 月'],
+  ['E4','2021 年第四季度','高途转为盈利。51Talk 合并发布三、四季报，有道将义务教育学科培训列为终止经营。',[
+   rec('GOTU',4,'I26GOTU4','义务教育学科培训停止后，收入同比下降。公司缩减人员及场地，相关费用减少。','…the cessation of K-9 academic subject tutoring services as a result of the impact of government policies…'),
+   rec('COE',4,'I26COE4','学生预订课时减少，活跃学生增加仅抵消部分影响。','The decrease was primarily attributed to a decrease in the number of lessons booked…'),
+   rec('DAO',4,'I26DAO4','付费报名增加带动学习服务收入增长。公司将已停止的学科培训单列为终止经营。','The Academic AST Business met the criteria of discontinued operations.',{label:'持续经营收入',profit:'合并净利润'})
+  ],'2021 Q4'],
+  ['EF','2022 年 2 月止季度','新东方和好未来的收入均同比下滑。好未来事前已提示停课将明显影响收入，未给出区间。',[
+   rec('EDU',5,'I26EDU5','新东方表示，按政策要求停止义务教育阶段学科培训是收入下滑的主因。','The decline was mainly due to the cessation of K-9 academic after-school tutoring services in order to comply with the government policies in China.'),
+   rec('TAL',5,'I26TAL5','好未来确认已按期停课。当季长期投资减值 9,780 万美元，上年同期为 620 万美元。','Impairment loss on long-term investments was US$97.8 million for the fourth quarter of fiscal year 2022…',{notice:tal,guide:'全年及以后收入承压'})
+  ],'2022 年 2 月'],
+  ['E5','2022 年第一季度','51Talk 改为预告海外净收款额，实际超过上限。高途由亏转盈，有道亏损收窄。',[
+   rec('COE',5,'I26COE5','海外净收款额环比增长 79.9%。内地不合规课程款 4,800 万美元计入或有负债，未确认收入。','We did not recognize US$48.0 million non-compliant lesson consumptions as revenues and recorded the amount as contingent liabilities instead.',{unit:usd,notice:note('2022.03.24','四季报','I26CG1'),rows:[number('海外净收款额',530,null,[440,460],'环比 +79.9%'),number(net,950.9,9241.6),number(income,-2117.1,123.6)]}),
+   rec('GOTU',5,'I26GOTU5','公司将收入下降归因于上年组织调整和业务重组，包括停止学科培训。','…the organizational adjustments and business restructuring the Company performed in 2021, including the cessation of academic subject tutoring services…'),
+   rec('DAO',5,'I26DAO5','学习服务活跃用户增加，带动该业务收入增长。','The year-over-year growth from learning services was driven by the growth in active users compared with the same period of 2021.',{label:'持续经营收入',profit:'合并净利润'})
+  ],'2022 Q1'],
+  ['EM','2022 年 5 月止季度及财年','新东方和好未来的季度收入继续下降。新东方在线披露全年合并亏损收窄 67.8%。',[
+   rec('EDU',6,'I26EDU6','新东方将收入下降主要归因于停止义务教育阶段学科培训。','The decline was mainly due to the cessation of K-9 academic after-school tutoring services in compliance with the government policies in China.',{unit:'季度 · 亿美元'}),
+   rec('TAL',6,'I26TAL6','好未来本季未计提无形资产及商誉减值，上年同期计提 1.394 亿美元。','Impairment loss on intangible assets and goodwill was nil for the first quarter of fiscal year 2023…',{unit:'季度 · 亿美元'}),
+   rec('EAST',3,'I26EAF','新东方在线终止中小学及学前业务，转向直播电商等新业务。合并收入下降，全年亏损收窄。','由於我們於報告期內終止K-12及學前業務，並將我們的戰略重點轉移至新業務分部…',{key:'FY',unit:'全年 · 人民币亿元',status:'未见全年指引',rows:[number('合并收入',8.98535,14.18655),number('合并净利润',-5.33964,-16.58392)]})
+  ],'2022 年 5 月'],
+  ['E6','2022 年第二季度','高途净收入和 51Talk 海外净收款额均超过预告上限。51Talk 从 2021 年 7 月开展海外业务，收款额仅有环比。',[
+   rec('GOTU',6,'Gex','公司称，为落实监管要求而进行的重组和停课导致收入同比下降。','The decrease was mainly due to the organizational adjustments and business restructuring to comply with the government regulations…',{notice:note('2022.06.06','一季报','GOTU-17'),guide:[4.38,4.58]}),
+   rec('COE',6,'I26COE6','海外付费学生环比增加 25%。合并亏损中，持续经营亏损约 460 万美元，终止经营亏损约 1,040 万美元。','The number of our paying students reached 8.1k, representing 25% sequential growth…',{unit:usd,notice:note('2022.06.24','一季报','I26CG2'),rows:[number('海外净收款额',780,null,[720,750],'环比 +46.5%'),number('持续经营收入',352.6,null),number('合并净利润',-1497.8,null)]}),
+   rec('DAO',6,'TDAO','公司称疫情反复导致成人课程需求减弱，学习服务收入下降。','The decrease was mainly attributable to the decline in revenues from adult courses resulting from the decrease in demand due to the resurgence of COVID-19.',{label:'持续经营收入',profit:'合并净利润'})
+  ],'2022 Q2']
+ ];
+ return [
+  ['V1','2022 年第一季度','雾芯未给出季度指引，收入同比下降。劲嘉营收和净利润均同比增长。',[
+   vape(3,'I26RLX3','深圳工厂受疫情影响，生产及发货受限，收入下降。','The decrease was primarily due to the impact of COVID-19 on our production plant in Shenzhen, which adversely affected our production and shipment volume.'),
+   jj(3,'I26JJ1','劲嘉分项解释利润变化。年初收回到期商业票据，信用减值损失项目转为收益。','年初商票到期收回款项所致')
+  ],'2022 Q1'],
+  ['V2','2022 年第二季度','雾芯暂停扩店和新品发布。劲嘉收入小幅增长，净利润下降。',[
+   vape(4,'I26RLX4','过渡期内暂停扩店及推出新品，影响当季销售。','The decrease was primarily due to the suspension of store expansions and new product launches during the transition period to comply with regulatory requirements.'),
+   jj(4,'I26JJ2','劲嘉在半年报中说明，股权激励成本增加，带动上半年管理费用同比增长 47.63%。','报告期股权激励成本增加所致')
+  ],'2022 Q2'],
+  ['VH','2022 年上半年','思摩尔单独发布盈利警告，全面收益总额与调整后净利润均在预告区间内。',[
+   rec('SMOORE',2,'I26SMH','思摩尔称，过渡期内市场参与者需申请许可及产品审评。剔除贸易商出口后，中国企业客户销售收入同比下降 40.1%。','…the revenue of corporate client oriented sales from the PRC market during the Review Period decreased by 40.1%…',{notice:note('2022.07.15','单独盈利警告','I26SMguide'),rows:[number('全面收益总额',13.84101,28.78816,[13.224,15.541],'',{guideNote:'降 46%–54.1%'}),number('调整后净利润',14.36304,29.75225,[13.746,16.063],'',{guideNote:'降 46%–53.8%'}),stat('SMOORE',2,0,null,'营业收入'),stat('SMOORE',2,1)]})
+  ],'2022 上半年'],
+  ['V3','2022 年第三季度','雾芯披露暂停扩店和停售旧品的影响。劲嘉披露股权激励费用增加。',[
+   vape(5,'I26RLX5','公司将收入下降归因于向新国标过渡期间暂停扩店及停售旧产品。','The decrease was primarily due to the suspension of store expansions and the discontinuation of older products during the transition to the new national standards.'),
+   jj(5,'I26JJ3','劲嘉在三季报中说明，摊销股权激励费用导致前三季度管理费用同比增加 40.74%。','报告期摊销股权激励费用所致')
+  ],'2022 Q3'],
+  ['V4','2022 年第四季度','雾芯及劲嘉均由盈转亏。劲嘉的盈利预告针对全年。',[
+   vape(6,'I26RLX6','雾芯将销售环比下降归因于疫情和新国标落地，并说明开征 36% 的消费税压低毛利率。','The sequential decrease in sales was largely due to the major impact of COVID-19 and the implementation of the new national standards.'),
+   jj(6,'I26JJF','劲嘉年报披露，全年对江苏顺泰计提约 2.54 亿元商誉减值。公司未单独量化四季度政策影响。','报告期内公司计提了较大金额的商誉减值损失…','仅全年预告')
+  ],'2022 Q4'],
+  ['VF','2022 年全年','劲嘉归母净利润低于预告下限，扣非归母净利润高于上限。思摩尔两项盈利指标均在区间内。',[
+   rec('JINJIA',6,'I26JJF','劲嘉预告指出，产品销量和售价下滑。年报确认江苏顺泰商誉减值约 2.54 亿元，低于预估的 3–4 亿元。','报告期内公司计提了较大金额的商誉减值损失…',{key:'FY',notice:note('2023.01.20','年度业绩预告','I26JJguide'),rows:[number('归母净利润',1.9731110021,10.1974327737,[2.039487,3.05923],'',{digits:2,guideNote:'降 70%–80%'}),number('扣非归母净利润',3.1118098182,8.2208749599,[1.890801,2.795098],'',{digits:2,guideNote:'降 66%–77%'}),number('基本每股收益（元）',0.14,0.70,[0.14,0.21]),number('营业收入',51.8864295168,50.6707717719)]}),
+   rec('SMOORE',3,'I26SMF','公司将盈利下降归因于企业客户收入减少、毛利率下降，以及销售、行政和研发费用增加。','…the decrease in revenue from corporate clients, the decline of gross profit margin, and the increase in selling, administrative and research and development expenses.',{key:'FY',notice:note('2023.02.01','单独盈利警告','I26SMFguide'),rows:[number('全面收益总额',24.94934,52.86991,[23.050,28.172],'',{guideNote:'降 46.7%–56.4%'}),number('调整后净利润',25.75122,54.42613,[23.852,28.974],'',{guideNote:'降 46.8%–56.2%'}),number('营业收入',121.4498,137.55242),number(income,25.10316,52.86967)]})
+  ],'2022 全年']
+ ]
+}
+
+function practiceView(name){
  const dates={
   QFIN:['2025.11.18','2026.03.17','2026.05.26','2026.08.25','2026.11.24'],
   JFIN:['2025.11.25','2026.03.31','2026.06.23','2026.08.28','2026.12.04'],
@@ -3064,23 +3073,27 @@ function joint25(){
    const below=lo!=null&&v<lo,above=v>hi;
    tag='<small class="check22 '+(below||above?'outside':'inside')+'">'+(below?'低于下限':above?'高于上限':lo===null?'未超上限':'区间内')+'</small>';
   }else if(guide)forecast=guide;
-  const pct=yoy==null?'—':(yoy>0?'+':'')+yoy.toFixed(1)+'%';
+  const pct=yoy==null?'—':(yoy>0?'+':'')+yoy.toFixed(row.digits??1)+'%';
   const actualText=v==null?'未单列':(v<0?'亏损 ':'')+fmt(Math.abs(v));
   const detail=sub?'<small>'+e(sub)+'</small>':'';
-  return '<div class="item25"><span>'+metric+'</span><span>'+(guide?summaryLink24(id,forecast):'<span class="muted25">—</span>')+(sub?.startsWith('原指引')?detail:'')+'</span><span>'+(v==null?actualText:link(url,actualText))+tag+(sub?.startsWith('原指引')?'':detail)+'</span><span class="'+(yoy==null?'muted25':yoy<0?'red25':'green25')+'">'+pct+(v<0&&yoy<-100?'<small>由盈转亏</small>':'')+'</span></div>'
+  return '<div class="item25"><span>'+metric+'</span><span>'+(guide?summaryLink24(id,forecast):'<span class="muted25">—</span>')+(row.guideNote?'<small>'+e(row.guideNote)+'</small>':sub?.startsWith('原指引')?detail:'')+'</span><span>'+(v==null?actualText:link(url,actualText))+tag+(sub?.startsWith('原指引')?'':detail)+'</span><span class="'+(yoy==null?'muted25':yoy<0?'red25':'green25')+'">'+pct+(row.base<0?'<small>'+(v>0?'扭亏为盈':yoy>0?'亏损收窄':yoy<0?'亏损扩大':'持平')+'</small>':v<0&&yoy<-100?'<small>由盈转亏</small>':'')+'</span></div>'
  }
  const head='<div class="head25"><span>指标</span><span>事前预告</span><span>实际结果</span><span>同比</span></div>';
  const noGuide={FINV4:'仅全年指引',FINV5:'仅全年指引',FINV6:'仅全年指引',VFIN1:'仅全年预警',YRD5:'未见单季指引',YRD6:'未见单季指引',JFIN7:'未见单季指引',XYF7:'未见单季指引'};
- function row(k,i){
+ function renderRow({k,key,from,unit,rows,source,url,explain}){
+  const unitText=unit?'<small class="unit26">'+unit+'</small>':'';
+  return '<tr data-key="'+key+'"><th scope="row">'+company20(k)+unitText+'<div class="from25">'+from+'</div></th><td class="stats25">'+head+rows.map(v=>line(v,source,url)).join('')+'</td><td class="why25">'+quote23(explain)+'</td></tr>'
+ }
+ function loanRow(k,i){
   const key=k+i,fy=i==='FY',hk=k==='VFIN',j=fy?4:i;
   const prev=['三季报','四季报','一季报','二季报'][j-4];
   const id=hk?(fy?'Vwarn':'Vwarn2'):'P25'+k+j;
   const url=metrics[k][hk?(fy?1:i):j][2];
   const date=hk?(fy?'2026.02.13':'2026.08.05'):dates[k][j-4];
   const from=k==='FINV'&&j<=6&&!fy?'<time>'+date+'</time><small>'+prev+'</small>'+summaryLink24(id,j===4?'全年 131–137':'全年 115–129'):noGuide[key]?'<span class="none25">'+noGuide[key]+'</span>':'<time>'+date+'</time><small>'+(hk?'单独盈利警告':prev)+'</small>';
-  return '<tr data-key="'+key+'"><th scope="row">'+company20(k)+'<div class="from25">'+from+'</div></th><td class="stats25">'+head+loans[key].map(v=>line(v,id,url)).join('')+'</td><td class="why25">'+quote23(entries[key])+'</td></tr>'
+  return {k,key,from,source:id,url,rows:loans[key],explain:entries[key]}
  }
- const periods=[
+ const periods=name==='助贷'?[
   [4,'2025 年第四季度','四家给出季度区间。奇富、嘉银和小赢符合预期，宜人收入低于下限。乐信预告交易额和净利润环比下降，季报单列放款额。',['QFIN','JFIN','XYF','YRD','LX','FINV']],
   [1,'2025 年下半年','维信金科单独发布的是全年盈利警告，全年对照见下表。',['VFIN']],
   ['FY','2025 年全年','嘉银撮合额达标，调整后营业利润低于下限。维信预告的两项亏损均在区间内。',['QFIN','JFIN','XYF','LX','FINV','VFIN']],
@@ -3088,12 +3101,11 @@ function joint25(){
   [6,'2026 年第二季度','奇富净利润和调整后净利润均低于下限。嘉银交易额处于下限，小赢撮合及发放额在区间内。',['QFIN','JFIN','XYF','LX','FINV','YRD']],
   [2,'2026 年上半年','维信单独预警后，净利润未超过预告上限，调整后净利润落在区间内。',['VFIN']],
   [7,'2026 年第三季度','奇富两项利润均在区间内。乐信预警后录得净亏损，信也内地交易额同比下降 66.8%。',['QFIN','LX','FINV','JFIN','XYF']]
- ];
- const sections=periods.map(([i,title,desc,keys])=>'<section id="r25'+i+'" class="periodGroup24"><h4>'+title+'</h4><p class="lead23">'+desc+'</p><table class="grid20 matched25" aria-label="'+title+'"><thead><tr><th>公司及预告来源</th><th>'+head+'</th><th>公司解释及原文</th></tr></thead><tbody>'+keys.map(k=>row(k,i)).join('')+'</tbody></table></section>').join('');
- const nav=periods.map(([i,t])=>jumpLoan('r25'+i,t.replace(' 年第',' Q').replace('季度','').replace('一','1').replace('二','2').replace('三','3').replace('四','4').replace(' 年',''))).join('');
- return loanBlock('practice','业绩披露','<section id="guides23" class="group24"><div class="title25"><h3>业绩预告、实际表现及变动原因</h3><span>单位为人民币亿元</span></div><div class="nav25">'+nav+'</div><div id="causes23">'+sections+
- '<p class="missing25">宜人智科的<a href="https://ir.yiren.com/Quarterly-Results" target="_blank" rel="noopener">季度业绩页</a>截至 2026.12.21 未列示三季度业绩。</p>'+
- '<section class="periodGroup24"><h4>2026 年尚待公布的业绩</h4><p class="pending25">'+summaryLink24('P25YRDH2','宜人在一季报中预计下半年盈利能力进一步改善，未给出具体区间。')+summaryLink24('P25QFIN8','奇富预计四季度净利润 2.1–3.1 亿元，Non-GAAP 净利润 2.5–3.5 亿元。')+summaryLink24('P25LX8','乐信预计四季度放款额环比下降、净亏损环比收窄。')+summaryLink24('P25FINV8','信也预计四季度资金仍偏紧，维持全年收入 115–129 亿元的指引。')+'</p></section></div></section>')
+ ].map(([i,t,d,keys])=>[i,t,d,keys.map(k=>loanRow(k,i)),t.replace(' 年第',' Q').replace('季度','').replace('一','1').replace('二','2').replace('三','3').replace('四','4').replace(' 年','')]):peerPeriods26(name);
+ const sections=periods.map(([i,title,desc,rows])=>'<section id="r25'+i+'" class="periodGroup24"><h4>'+title+'</h4><p class="lead23">'+desc+'</p><table class="grid20 matched25" aria-label="'+title+'"><thead><tr><th>公司及预告来源</th><th>'+head+'</th><th>公司解释及原文</th></tr></thead><tbody>'+rows.map(renderRow).join('')+'</tbody></table></section>').join('');
+ const nav=periods.map(([i,,,,label])=>jumpLoan('r25'+i,label)).join('');
+ const unit=name==='双减'?'金额单位见公司栏':name==='电子烟'?'单位为人民币亿元，每股收益除外':'单位为人民币亿元';
+ return loanBlock('practice','业绩披露','<section id="guides23" class="group24"><div class="title25"><h3>业绩预告、实际表现及变动原因</h3><span>'+unit+'</span></div><div class="nav25">'+nav+'</div><div id="causes23">'+sections+'</div></section>')
 }
 
 const vcPositive='https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0806/2025080601203_c.pdf';
