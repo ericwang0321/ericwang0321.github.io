@@ -864,6 +864,19 @@ const link=(url,label)=>'<a target="_blank" rel="noopener noreferrer" href="'+e(
 const R=Object.fromEntries(D.records.map(x=>[x.record_id,x])), S=Object.fromEntries(D.sources.map(x=>[x.source_id,x])), C=D.companies;
 const F=Object.fromEntries(D.framework.map(x=>[x.id,x]));
 const groups=['助贷','双减','电子烟'];
+const loanRules = [
+ {label:'9 号文',title:'《关于加强商业银行互联网助贷业务管理 提升金融服务质效的通知》',published:'2025-04-03',effective:'2025-10-01'},
+ {label:'2 号文',title:'《个人贷款业务明示综合融资成本规定》',published:'2026-03-15',effective:'2026-08-01'}
+];
+const loanRuleEvents = Object.fromEntries(loanRules.flatMap(rule =>
+ [[rule.published,'公布'],[rule.effective,'施行']].map(([day,action]) =>
+  [day,{label:rule.label+action,title:rule.title,heading:rule.label+action+' '+rule.title}])
+));
+function policyHeading(p){
+ const rule=p.industry==='助贷' && loanRuleEvents[p.date];
+ return rule?rule.heading:p.title;
+}
+
 const overview=[{"name":"双减","label":"双减意见公布","date":"2021-07-24","head":"有公司取消原定财报，有公司先交代怎么退出","why":"新东方、好未来取消了原定财报和电话会，高途仍报业绩但暂停短期指引。有道公开了转让申请，51Talk出售内地业务，东方甄选则在停止学科培训后开始试做直播电商。","refs":["EDU-03","TAL-03","GOTU-02","DAO-02","COE-01","EAST-02"]},{"name":"电子烟","label":"电子烟管理办法公布","date":"2022-03-11","head":"雾芯谈业绩，劲嘉交代牌照进度","why":"雾芯的实际收入和利润低于此前预测。思摩尔分开披露内销和出口，劲嘉从说明会谈申领许可证，到中报确认两家子公司拿到许可。","refs":["RLX-01","RLX-02","SMOORE-04","JINJIA-01","JINJIA-05"]},{"name":"助贷","label":"商业银行互联网助贷新规公布","date":"2025-04-03","head":"有公司下调指引，也有公司直接收紧放贷","why":"信也下调全年收入预期，嘉银下调全年撮合额预期。维信金科披露新规后收紧信贷，宜人智科四季度收入低于预期，并提到服务费下降和主动压降撮合规模。","refs":["FINV-05","JFIN-07","VFIN-01","YRD-02","YRD-03"]}];
 const short={Q:'量化披露',S:'具体说明',G:'原则表述',D:'公司明确表示暂不提供',F:'没有相关披露',V:'没有相关披露',A:'不适用'};
 const labels=[['overview','总览'],['policies','三个政策'],['compare','披露对比'],['companies','公司披露']];
@@ -977,7 +990,7 @@ function companyTimeline(c,rs){
   if(item.policy){
    const p=item.policy;
    const main=isMainPolicy(p,c.industry);
-   return '<li class="timeline-policy'+(main?' timeline-policy-main':'')+'"><div class="timeline-date"><time datetime="'+e(p.date)+'">'+e(p.date)+'</time>'+'</div><details class="event"><summary><span><small>'+(main?'主要政策公布 · 上方为公布前，下方从公布当天起':'政策 · '+e(p.kind))+'</small><strong>'+e(p.title)+'</strong></span></summary><div class="timeline-policy-detail"><p>'+e(p.description)+'</p>'+link(p.source_url,'查看政策原文')+'</div></details></li>';
+   return '<li class="timeline-policy'+(main?' timeline-policy-main':'')+'"><div class="timeline-date"><time datetime="'+e(p.date)+'">'+e(p.date)+'</time>'+'</div><details class="event"><summary><span><small>'+(main?'主要政策公布 · 上方为公布前，下方从公布当天起':p.industry==='助贷'&&loanRuleEvents[p.date]?'政策':'政策 · '+e(p.kind))+'</small><strong>'+e(policyHeading(p))+'</strong></span></summary><div class="timeline-policy-detail"><p>'+e(p.description)+'</p>'+link(p.source_url,'查看政策原文')+'</div></details></li>';
   }
   const r=item.records[0];
   return '<li class="timeline-company"><div class="timeline-date"><time datetime="'+e(item.date)+'">'+e(item.date)+'</time>'+'</div><details class="event"><summary><span><small>公司披露 · '+e(r.document_type)+'</small><strong>'+(item.records.some(x=>adversePolicyRecords.has(x.record_id))?highlightPolicyText(r.document_title):e(r.document_title))+'</strong>'+'</span></summary>'+item.records.map(x=>record(x,false,adversePolicyRecords.has(x.record_id))).join('')+'</details></li>';
@@ -1248,10 +1261,10 @@ const reportStages={
  ],
  '助贷':[
   ['','新规公布前的风险提示及业绩指引','2022-09-23','2025-04-03','2017 年现金贷整顿已限制核心风控外包及无资质增信。2025 年专项新规公布前的经营数据及业绩指引为后续比较提供基准。'],
-  ['2025-04-03','银行互联网助贷新规公布','2025-04-03','2025-10-01','新规要求银行总行统一管理合作机构，并将增信服务费纳入借款人综合融资成本。'],
-  ['2025-10-01','助贷新规实施及业务调整','2025-10-01','2026-03-15','公司披露主要涉及合作银行管理、贷款定价、贷款撮合规模及业绩指引调整。'],
-  ['2026-03-15','融资成本披露细则公布','2026-03-15','2026-08-01','融资成本披露要求进一步明确。各公司同期集中披露 2025 年第四季度及全年业绩。'],
-  ['2026-08-01','融资成本明示规定施行','2026-08-01',null,'个人贷款综合融资成本明示规定自 8 月起施行。']
+  ['2025-04-03',loanRuleEvents['2025-04-03'].heading,'2025-04-03','2025-10-01','新规要求银行总行统一管理合作机构，并将增信服务费纳入借款人综合融资成本。'],
+  ['2025-10-01',loanRuleEvents['2025-10-01'].heading,'2025-10-01','2026-03-15','公司披露主要涉及合作银行管理、贷款定价、贷款撮合规模及业绩指引调整。'],
+  ['2026-03-15',loanRuleEvents['2026-03-15'].heading,'2026-03-15','2026-08-01','融资成本披露要求进一步明确。各公司同期集中披露 2025 年第四季度及全年业绩。'],
+  ['2026-08-01',loanRuleEvents['2026-08-01'].heading,'2026-08-01',null,'']
  ]
 };
 const reportRecordIds=new Set(`
@@ -1715,7 +1728,7 @@ const cashLoan2017={date:'2017-12-01',title:'《关于规范整顿“现金贷�
 const peerMilestones={
  '双减':{'2021-07-24':'双减意见正式公布','2021-08-18':'北京公布配套措施','2021-09-09':'非营利登记通知'},
  '电子烟':{'2021-03-22':'条例修订征求意见','2021-11-26':'条例修订公布','2021-12-02':'管理办法草案','2022-03-11':'管理办法公布','2022-04-08':'国标发布','2022-05-01':'管理办法施行','2022-06-15':'交易平台上线','2022-10-01':'过渡期结束、国标实施','2022-10-25':'消费税公告','2022-11-01':'消费税开始征收'},
- '助贷':{'2025-04-03':'银行互联网助贷新规公布','2025-10-01':'银行互联网助贷新规施行','2026-03-15':'综合融资成本明示规定公布'}
+ '助贷':Object.fromEntries(Object.entries(loanRuleEvents).map(([date,rule])=>[date,rule.heading]))
 };
 const additionalPolicies={"双减":[{"date":"2021-07-30","kind":"业务分类","title":"教育部办公厅明确义务教育阶段校外培训学科类和非学科类范围","source_url":"https://www.moe.gov.cn/srcsite/A29/202107/t20210730_547807.html"},{"date":"2021-08-18","kind":"地方配套","title":"北京市发布《关于进一步减轻义务教育阶段学生作业负担和校外培训负担的措施》","source_url":"https://www.beijing.gov.cn/zhengce/zhengcefagui/202108/t20210818_2470436.html"},{"date":"2021-09-07","kind":"收费监管","title":"三部门发布《关于加强义务教育阶段学科类校外培训收费监管的通知》","source_url":"https://www.moe.gov.cn/jyb_xwfb/moe_1777/moe_1779/202109/t20210907_560020.html"},{"date":"2021-10-28","kind":"预收费监管","title":"六部门发布《关于加强校外培训机构预收费监管工作的通知》","source_url":"https://www.moe.gov.cn/srcsite/A29/202110/t20211028_575840.html"},{"date":"2022-12-29","kind":"非学科类监管","title":"十三部门发布《关于规范面向中小学生的非学科类校外培训的意见》","source_url":"https://www.moe.gov.cn/srcsite/A29/202212/t20221229_1036959.html"},{"date":"2024-02-08","kind":"征求意见","title":"教育部就《校外培训管理条例（征求意见稿）》公开征求意见","source_url":"https://hudong.moe.gov.cn/jyb_xwfb/s248/202402/t20240208_1114758.html"}],"电子烟":[{"date":"2024-08-27","kind":"交易管理","title":"国家烟草专卖局修订《电子烟交易管理细则》","source_url":"https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=101180"},{"date":"2026-02-05","kind":"供需管理","title":"国家烟草专卖局印发《关于落实电子烟产业政策进一步推动供需动态平衡的通知》","source_url":"https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=104986"},{"date":"2026-07-03","kind":"综合修订","title":"国家烟草专卖局发布电子烟产业政策与投资、技术审评、追溯、进出口、企业设立及电子证照七项文件修订","source_url":"https://api3.cls.cn/share/article/2416167?app=&os=CailianpressWeb&sv=835"}],"助贷":[]};
 const relevantPolicyDates={"双减":["2021-05-21","2021-07-23","2021-07-24","2021-07-30","2021-08-18","2021-09-07","2021-09-09","2021-10-28","2022-12-29","2023-10-15","2024-02-08"],"电子烟":["2019-11-01","2021-03-22","2021-11-26","2021-12-02","2022-03-11","2022-04-08","2022-05-01","2022-06-15","2022-10-01","2022-10-25","2022-11-01","2024-08-27","2026-02-05","2026-07-03"],"助贷":["2017-12-01","2020-07-17","2021-02-19","2022-07-15","2025-04-03","2025-10-01","2026-03-15","2026-08-01"]};
@@ -1857,8 +1870,9 @@ function policyPriceComparison(name, companies, dates) {
  }).join('');
  const eventKey=milestones.map((d,i)=>{
   const sourceLabel='来源';
+  const rule=name==='助贷' && loanRuleEvents[d.date];
   const main=isKey(name,d.date);
-  return '<li class="policy-entry'+(main?' policy-entry-key':'')+'"><button type="button" data-peer-event="'+i+'" aria-pressed="false"><span class="policy-entry-meta"><b>'+(i+1)+'</b><time datetime="'+e(d.date)+'">'+e(d.date)+'</time><span>'+e(d.kind)+'</span></span><span class="policy-entry-title">'+e(d.title)+'</span></button>'+link(d.source_url,sourceLabel)+'</li>';
+  return '<li class="policy-entry'+(main?' policy-entry-key':'')+'"><button type="button" data-peer-event="'+i+'" aria-pressed="false"><span class="policy-entry-meta"><b>'+(i+1)+'</b><time datetime="'+e(d.date)+'">'+e(d.date)+'</time><span>'+e(rule?rule.label:d.kind)+'</span></span><span class="policy-entry-title">'+e(rule?rule.title:d.title)+'</span></button>'+link(d.source_url,sourceLabel)+'</li>';
  }).join('');
  return '<div class="policy-layout"><section class="policy-chronology" id="chronology" data-policy="'+e(name)+'" aria-label="政策时间线"><header><h2>政策时间线</h2><p>选择政策节点可查看各公司同期股价表现。</p><div class="mobile-step"><button type="button" aria-label="上一项政策" data-step="-1">‹</button><span aria-live="polite"></span><button type="button" aria-label="下一项政策" data-step="1">›</button></div></header><ol class="peer-events">'+eventKey+'</ol></section>'+header+
  '<div class="peer-hover-bar" role="group" aria-label="图表日期和行情"><time></time><div class="peer-hover-values"></div></div><div class="peer-frame"><div class="peer-plot" tabindex="0" role="region" aria-label="股价走势图"><svg viewBox="0 0 '+canvasWidth+' 422" role="group" aria-label="'+e(name)+'各公司股价走势，起点 100"><rect x="'+peerLeft+'" y="8" width="'+peerWidth+'" height="379" fill="transparent"/><g class="peer-grid">'+ticks+'</g>'+paths+marks+'<g class="peer-cursor" aria-hidden="true"></g></svg></div></div>'+
@@ -1915,7 +1929,7 @@ function showPeerQuote(panel, selection) {
    '<td colspan="3">'+label+'</td>')+'</tr>').join('');
  const stage=event?reportStages[state.industry].find(([, ,start,end])=>day>=start&&(!end||day<end)):null;
  const responseLink=stage?'<a class="peer-response-jump" href="#disclosures-'+e(stage[2])+'">查看本阶段相关披露</a>':'';
- const heading='<div class="policy-reaction-heading"><time datetime="'+e(day)+'">'+e(day)+'</time><strong>'+e(event?event.title:focusedCompany?focusedCompany.caption+' · 交易日行情':'交易日行情')+'</strong>'+responseLink+'</div>';
+ const heading='<div class="policy-reaction-heading"><time datetime="'+e(day)+'">'+e(day)+'</time><strong>'+e(event?policyHeading(event):focusedCompany?focusedCompany.caption+' · 交易日行情':'交易日行情')+'</strong>'+responseLink+'</div>';
  const table = rows ? '<table><thead><tr><th scope="col">公司</th><th scope="col" class="ticker-column">股票代码</th><th scope="col">收盘日期</th><th scope="col">当日<span class="long-col">涨跌幅</span></th><th scope="col"><span class="long-col">随后 5 个交易日累计涨跌幅</span><span class="short-col">后5日累计</span></th>'+
   '</tr></thead><tbody>'+rows+'</tbody></table>' : '<p>请选择要显示的公司。</p>';
  const readout=panel.querySelector('.peer-readout');
@@ -2782,8 +2796,9 @@ function annualGrid24(year){
  return '<section id="fy'+year+'" class="group24"><h3>'+year+' 财年年报</h3><p class="lead23">'+lead+'</p>'+grid20(names,rows,'filing23')+'</section>'
 }
 function loanAnnual20(){
- return '<div class="laws24"><p><b>9 号文</b><span>《关于加强商业银行互联网助贷业务管理 提升金融服务质效的通知》</span><time>2025.04.03 公布　2025.10.01 施行</time></p>'+
- '<p><b>2 号文</b><span>《个人贷款业务明示综合融资成本规定》</span><time>2026.03.15 公布　2026.08.01 施行</time></p></div>'+
+ return '<div class="laws24">'+loanRules.map(rule=>
+  '<p><b>'+e(rule.label)+'</b><span>'+e(rule.title)+'</span><time>'+rule.published.replaceAll('-','.')+' 公布　'+rule.effective.replaceAll('-','.')+' 施行</time></p>'
+ ).join('')+'</div>'+
  annualGrid24(2024)+annualGrid24(2025)+
  '<div id="separate"><h3>专项公告</h3><p class="alert24"><strong>未发现专门回应 9 号文或 2 号文的独立公告。</strong></p><p class="scopeLoan"><b>核查范围</b>　2025.04.03–2026.12.21　上表六家美股公司的 6-K 及奇富科技、维信金科的港交所公告。</p></div>'
 }
