@@ -3126,7 +3126,6 @@ function practiceView(name){
 const vcPositive='https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0806/2025080601203_c.pdf';
 const vcWarning='https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0805/2026080501039_c.pdf';
 const vc25Interim='https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0825/2025082502130_c.pdf';
-const vcPreviews=[link(vcPositive,'2025-08-06 正面盈利预告')+'　预计上半年净利润不少于 2 亿元，主要原因是贷款额增加。',link(vcAlert,'2026-02-13 盈利警告')+'　'+early.VFIN[1],link(vcWarning,'2026-08-05 盈利警告')+'　预计上半年净利润不超过 1,500 万元，提及 9 号文的持续影响及市场流动性偏紧。'];
 const valLoan=v=>v==null?'—':(v/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
 const growth=(a,b)=>a==null||b==null||b===0?null:100*(a-b)/Math.abs(b);
 function pct(a,b){
@@ -3153,8 +3152,6 @@ const quarterTags=(k,i)=>metrics[k][i][6]||seriesConfig[state.industry].dates[i]
 const terms=(k,i)=>k==='VFIN'?['2025 上半年','2025 下半年','2026 上半年'][i]:quarterTags(k,i);
 const issuer=k=>lendingNames[k]||peerNames[k];
 const money=(k,i)=>metrics[k][i]?.[7]||'人民币';
-const initialGuides={EDU:'本季收入预计同比增长 19%–24%。',GOTU:'本季收入预计为 18.16–18.56 亿元。',COE:'本季收入预计为 5.95–6.00 亿元。'};
-const previousGuide=(k,i)=>early[k]?.[i-1]||metrics[k][i-1]?.[5]||(i===1&&initialGuides[k]);
 const whyNow=(k,i)=>metrics[k][i][4]||reasons[k][k==='VFIN'?i:i-1];
 const amountLoan=v=>v!=null&&v!==0&&Math.abs(v)<10?(v/100).toFixed(4):valLoan(v);
 function compareLoan(k,i){
@@ -3169,15 +3166,10 @@ function reportLoan(k,i){
  return link(data[2],data[3]+' '+label)+(k==='COE'&&i===6?' · 持续经营收入':'')
 }
 function disclosureLoan(k,i){
- const data=metrics[k][i],alert=data[8],guide=previousGuide(k,i),hk=k==='VFIN';
- const prior=guide&&metrics[k][i-1]&&(!peerNames[k]||!['EDU','TAL'].includes(k)||i===2);
- const before=hk?vcPreviews[i]:alert?link(alert[0],alert[0].includes('hkex')?'港交所预告':'年度预告')+'　'+alert[1]:guide&&((prior?link(metrics[k][i-1][2],'上期财报')+'　':'')+guide.replace(/下一季|下季/g,'本季'));
- const next=early[k]?.[i]||data[5];
- const line=(label,value)=>value?'<p><b>'+label+'</b>'+value+'</p>':'';
- const date=hk&&i===0?'2025-08-25':data[3];
+ const date=k==='VFIN'&&i===0?'2025-08-25':metrics[k][i][3];
  return '<h3 id="loanTitle">'+issuer(k)+'　'+terms(k,i)+'</h3>'+
  '<div class="loanMeta">'+(peerNames[k]?'':date+'　')+reportLoan(k,i)+'</div>'+
- compareLoan(k,i)+line(hk?'业绩预告':alert?'事前披露':'上期指引',before)+line('当期说明',whyNow(k,i))+line('后续指引',next)
+ compareLoan(k,i)
 }
 function quarterLoan(c){
  const cfg=seriesConfig[state.industry];
